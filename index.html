@@ -2202,8 +2202,10 @@
   .player-info-top { display: flex; align-items: center; gap: 14px; }
 
   /* ===================== 쉬운 사용: 아래 메뉴 · 홈 버튼 · 한 번에 하나씩 쓰기 ===================== */
-  #view-player-app, #view-coach-app { padding-bottom: 84px; }
-  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: #fff; padding: 6px max(12px, calc(50vw - 360px)) calc(6px + env(safe-area-inset-bottom)); }
+  #view-player-app, #view-coach-app { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  /* 아래 메뉴는 화면 맨 아래에 고정. iOS에서 스크롤·키보드 뒤 화면 중간에 떠 보이지 않도록
+     자체 합성 레이어로 고정하고, 반투명 흐림(backdrop-filter)은 쓰지 않는다 */
+  .tabs { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: 100%; margin: 0; z-index: 40; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: #fff; padding: 6px max(12px, calc(50vw - 360px)) calc(6px + env(safe-area-inset-bottom)); -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
   .tab-btn, .tab-btn.active { flex-direction: column; gap: 3px; min-height: 54px; font-size: 14px; border-radius: 12px; background: none; box-shadow: none; }
   .tab-btn .glyph { width: 24px; height: 24px; }
   .tab-btn.active { color: var(--key-deep); }
@@ -2337,7 +2339,7 @@
   .stat-big, .axis-value, .mini-num, .board-score .nums, #form-card .score-inputs .input, .invite-code { font-family: var(--num); font-weight: 700; letter-spacing: 0; }
   .stat-big { font-size: 40px; line-height: 1; } .axis-value { font-size: 26px; line-height: 1; } .mini-num { font-size: 26px; line-height: 1; }
 
-  .tabs { background: rgba(14, 26, 21, .94); border-top-color: transparent; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .tabs { background: #0E1A15; border-top-color: transparent; }
   .tab-btn.active { background: none; color: #fff; box-shadow: none; }
   .tab-btn.active .glyph { color: var(--key-bright); }
 
@@ -5916,6 +5918,40 @@
       return node && !node.classList.contains('hidden');
     });
     document.body.style.overflow = anyOpen ? 'hidden' : '';
+    if (!anyOpen) scheduleViewportResync(120); // 시트·입력창이 닫히면 iOS 화면 위치를 다시 맞춘다
+  }
+  /* iOS는 키보드가 내려간 뒤에도 화면(visual viewport)을 키보드가 있던 위치에 둔 채 남겨 둘 때가 있다.
+     그러면 position: fixed인 아래 메뉴가 화면 중간에 그려진다. 화면이 어긋나 있으면 아주 작게
+     스크롤했다 되돌려 화면 기준을 다시 잡는다. */
+  let viewportResyncTimers = [];
+  function resyncViewport() {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    if (Math.abs(vv.scale - 1) > 0.01) return; // 손가락으로 확대한 상태는 건드리지 않는다
+    if (vv.height < window.innerHeight - 80) return; // 키보드가 아직 올라와 있다
+    if (vv.offsetTop < 1) return; // 이미 제자리
+    const y = window.scrollY;
+    try {
+      window.scrollTo({ top: y > 0 ? y - 1 : y + 1, behavior: 'instant' });
+      window.scrollTo({ top: y, behavior: 'instant' });
+    } catch (e) {
+      window.scrollTo(0, y > 0 ? y - 1 : y + 1);
+      window.scrollTo(0, y);
+    }
+  }
+  function scheduleViewportResync(delay) {
+    viewportResyncTimers.forEach(clearTimeout);
+    const d = delay === undefined ? 80 : delay;
+    viewportResyncTimers = [setTimeout(resyncViewport, d), setTimeout(resyncViewport, d + 350)];
+  }
+  function bindViewportResync() {
+    const vv = window.visualViewport;
+    if (vv) vv.addEventListener('resize', () => scheduleViewportResync(60));
+    document.addEventListener('focusout', (e) => {
+      const t = e.target;
+      if (!t || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      scheduleViewportResync(250);
+    });
   }
   function openSheet(id) {
     const node = $(id);
@@ -9501,10 +9537,7 @@
       b.onclick = () => { coachFbState = b.dataset.fbstate; coachShown = 10; renderCoachPendingTab(); };
     });
     const sel = $('coach-player-filter');
-    fillSelect(sel, [['', '전체 선수'], ...state.players.map((p) => {
-      const n = allPending.filter((e) => e.playerId === p.id).length;
-      return [p.id, n ? `${p.name} (대기 ${n})` : p.name];
-    })], coachPlayerFilter);
+    fillSelect(sel, [['', '전체 선수'], ...state.players.map((p) => [p.id, p.name || '선수'])], coachPlayerFilter);
     sel.onchange = () => { coachPlayerFilter = sel.value; coachShown = 10; renderCoachPendingTab(); };
 
     const box = $('coach-list');
@@ -10633,6 +10666,7 @@
     initSkillGroup($('m-skills'), () => formScores);
     initCondFaces();
     bindEvents();
+    bindViewportResync();
     $('view-player-app').appendChild($('form-card')); // 어느 탭에서든 열리게 탭 밖으로
     initWizard();
     initJoin();
