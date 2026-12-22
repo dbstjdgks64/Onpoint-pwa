@@ -341,7 +341,13 @@ begin
       (c.created_at at time zone 'Asia/Seoul')::date as team_created_day,
       case
         when char_length(trim(c.name)) <= 1 then '○ 코치 팀'
-        else left(trim(c.name), 1) || repeat('○', least(greatest(char_length(trim(c.name)) - 1, 1), 3)) || ' 코치 팀'
+        when char_length(trim(c.name)) = 2 then left(trim(c.name), 1) || '○ 코치 팀'
+        when char_length(trim(c.name)) = 3 then left(trim(c.name), 1) || '○' || right(trim(c.name), 1) || ' 코치 팀'
+        else
+          left(trim(c.name), greatest(1, ((char_length(trim(c.name)) - 1) / 2)))
+          || '○'
+          || substr(trim(c.name), greatest(1, ((char_length(trim(c.name)) - 1) / 2)) + 2)
+          || ' 코치 팀'
       end as label,
       (select count(*)::int from public.coach_members m where m.coach_code = c.invite_code and m.status <> 'removed') as coaches,
       (select count(*)::int from public.players p where p.coach_code = c.invite_code) as total_players,
