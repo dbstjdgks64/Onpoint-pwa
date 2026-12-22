@@ -667,11 +667,13 @@
         const foot = el("envFoot");
         bar.textContent = "";
         foot.textContent = "";
+        foot.hidden = false;
         el("envTracked").textContent = tracked > 0 ? "집계 " + nfNum(tracked) + "명" : "";
 
         if (tracked === 0) {
           legend.hidden = true;
           empty.hidden = false;
+          foot.hidden = true;
           const seg = document.createElement("span");
           seg.className = "env-seg empty-full";
           seg.style.flex = "1 1 100%";
