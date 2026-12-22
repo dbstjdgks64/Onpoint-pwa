@@ -4,730 +4,454 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#0F172A" />
-  <title>ONPOINT 관리자 통계</title>
+  <meta name="theme-color" content="#F2F4F6" />
+  <title>ONPOINT 통계</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <style>
     :root {
-      --bg: #F8FAFC;
+      --bg: #F2F4F6;
       --card: #FFFFFF;
-      --ink: #0F172A;
-      --ink-2: #334155;
-      --muted: #64748B;
-      --line: #E2E8F0;
-      --line-soft: #F1F5F9;
-      --accent: #1D4ED8;
-      --accent-2: #2563EB;
-      --accent-soft: #DBEAFE;
-      --accent-tint: #EFF6FF;
-      --green: #15803D;
-      --green-soft: #DCFCE7;
-      --amber: #B45309;
-      --amber-soft: #FEF3C7;
-      --red: #B91C1C;
-      --red-soft: #FEE2E2;
-      --radius: 16px;
-      --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 4px 14px rgba(15, 23, 42, .04);
+      --ink: #191F28;
+      --ink-2: #4E5968;
+      --muted: #8B95A1;
+      --line: #F2F4F6;
+      --seg: #E5E8EB;
+      --bar: #E5E8EB;
+      --blue: #3182F6;
+      --blue-soft: #E8F3FF;
+      --green: #00C471;
+      --green-ink: #00A862;
+      --amber: #FF9F0A;
+      --amber-ink: #ED8B00;
+      --red: #F04452;
+      --red-soft: #FDEDEE;
+      --radius: 24px;
+      --shadow: 0 2px 12px rgba(0, 0, 0, .03);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 1.4;
+      letter-spacing: -.01em;
       font-variant-numeric: tabular-nums;
+      word-break: keep-all;
     }
-    button { font-family: inherit; }
+    button { font-family: inherit; letter-spacing: inherit; color: inherit; }
+    button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     [hidden] { display: none !important; }
 
     main {
-      max-width: 1100px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 0 20px calc(48px + env(safe-area-inset-bottom));
+      padding: 0 20px calc(40px + env(safe-area-inset-bottom));
     }
 
     /* ---------- Top bar ---------- */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(248, 250, 252, .92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-      margin: 0 -20px 18px;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 20px 2px 14px;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .brand-mark {
-      width: 40px; height: 40px; flex: 0 0 40px;
-      border-radius: 12px;
-      background: var(--ink);
-      color: #fff;
-      display: grid; place-items: center;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, .18);
-    }
-    .brand-mark svg { width: 22px; height: 22px; display: block; }
-    .brand {
-      font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2;
-      white-space: nowrap;
-    }
-    .brand span { color: var(--accent); }
-    .brand-sub { margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-
-    .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .seg {
-      display: inline-flex;
-      background: #E2E8F0;
-      border-radius: 10px;
-      padding: 3px;
-      gap: 2px;
-    }
-    .seg-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background .12s ease, color .12s ease;
-    }
-    .seg-btn[aria-pressed="true"] {
-      background: #fff;
-      color: var(--ink);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, .14);
-    }
-    .btn {
+    .brand { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+    .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+    .brand-tag { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .actions { display: flex; align-items: center; gap: 2px; }
+    .ghost-btn {
       display: inline-flex; align-items: center; gap: 6px;
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink-2);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background .12s ease, border-color .12s ease, transform .08s ease;
+      border: 0; background: transparent; color: var(--ink-2);
+      font-size: 13px; font-weight: 600;
+      padding: 8px 10px; border-radius: 10px;
+      cursor: pointer; white-space: nowrap;
+      transition: background .15s ease, color .15s ease, transform .08s ease;
     }
-    .btn svg { width: 14px; height: 14px; flex: 0 0 14px; }
-    .btn:hover { background: var(--line-soft); }
-    .btn:active { transform: scale(.97); }
-    .btn:disabled { opacity: .5; cursor: default; }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-2); }
+    .ghost-btn svg { width: 16px; height: 16px; flex: 0 0 16px; display: block; }
+    .ghost-btn:hover { background: rgba(25, 31, 40, .05); color: var(--ink); }
+    .ghost-btn:active { transform: scale(.96); }
+    .ghost-btn:disabled { opacity: .45; cursor: default; }
+    .icon-btn { width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 999px; }
 
-    /* ---------- States ---------- */
-    .state {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      text-align: center;
-      padding: 48px 20px;
-      margin-top: 24px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-    .state strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 6px; }
-
-    /* ---------- Attention ---------- */
-    .attention {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      border-radius: 14px;
-      padding: 13px 16px;
-      margin-bottom: 16px;
-      border: 1px solid transparent;
-    }
-    .attention.warn { background: #FFFBEB; border-color: #FDE68A; }
-    .attention.danger { background: #FEF2F2; border-color: #FECACA; }
-    .attention.ok { background: #F0FDF4; border-color: #BBF7D0; }
-    .attention-icon {
-      width: 26px; height: 26px; flex: 0 0 26px;
-      border-radius: 8px;
-      display: grid; place-items: center;
-      font-weight: 800; font-size: 14px;
-      margin-top: 1px;
-    }
-    .attention.warn .attention-icon { background: var(--amber-soft); color: var(--amber); }
-    .attention.danger .attention-icon { background: var(--red-soft); color: var(--red); }
-    .attention.ok .attention-icon { background: var(--green-soft); color: var(--green); }
-    .attention-title { font-size: 14px; font-weight: 800; letter-spacing: -.01em; }
-    .attention.warn .attention-title { color: var(--amber); }
-    .attention.danger .attention-title { color: var(--red); }
-    .attention.ok .attention-title { color: var(--green); }
-    .attention-desc { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-top: 2px; line-height: 1.45; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 12px; font-weight: 700;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 3px 9px;
-      color: var(--ink-2);
-    }
-    .chip.alert { border-color: #FECACA; color: var(--red); }
-    .chip.pending { border-color: #FDE68A; color: var(--amber); }
-
-    /* ---------- Section headers ---------- */
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 22px 2px 10px;
-    }
-    .section-head:first-of-type { margin-top: 4px; }
-    .section-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
-    .section-sub { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
-    .section-meta { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; white-space: nowrap; }
-
-    /* ---------- KPI grid ---------- */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px 16px 14px;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; }
-    .kpi-label { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
-    .kpi-value {
-      margin-top: 8px;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -.03em;
-      line-height: 1.1;
-      color: var(--ink);
-      display: flex;
-      align-items: baseline;
-      gap: 4px;
-      white-space: nowrap;
-    }
-    .kpi-value .unit { font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
-    .kpi-sub { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.45; }
-    .kpi-sub b { color: var(--ink-2); font-weight: 700; }
-    .kpi-sub .warn-text { color: var(--red); font-weight: 700; }
-    .kpi-sub .amber-text { color: var(--amber); font-weight: 700; }
-    .kpi-card.accent { border-color: #BFDBFE; background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%); }
-    .kpi-card.alert-card { border-color: #FECACA; background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F7 100%); }
-
-    .delta {
-      display: inline-flex; align-items: center; gap: 2px;
-      font-size: 11.5px; font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-      letter-spacing: -.01em;
-    }
-    .delta.up { background: var(--green-soft); color: var(--green); }
-    .delta.down { background: var(--red-soft); color: var(--red); }
-    .delta.flat { background: var(--line-soft); color: var(--muted); }
-
-    /* ---------- Split row: funnel + activity summary ---------- */
-    .split {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
+    /* ---------- Layout ---------- */
+    .stack { display: flex; flex-direction: column; gap: 16px; transition: opacity .15s ease; }
+    #content.is-loading { opacity: .55; pointer-events: none; }
     .card {
       background: var(--card);
-      border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 18px;
+      padding: 28px;
       min-width: 0;
     }
-    .card-title { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; }
-    .card-sub { margin: 3px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .card-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
 
-    .funnel { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 13px; }
-    .funnel-step { display: grid; gap: 6px; }
-    .funnel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-    .funnel-name { font-size: 13px; font-weight: 700; color: var(--ink-2); }
-    .funnel-name small { font-weight: 600; color: var(--muted); font-size: 11.5px; margin-left: 4px; }
-    .funnel-val { font-size: 13px; font-weight: 800; color: var(--ink); white-space: nowrap; }
-    .funnel-val small { font-weight: 700; color: var(--muted); font-size: 11.5px; margin-left: 5px; }
-    .funnel-track { height: 10px; border-radius: 999px; background: var(--line-soft); overflow: hidden; }
-    .funnel-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width .35s ease; min-width: 2px; }
-    .funnel-step:nth-child(2) .funnel-fill { background: #2563EB; }
-    .funnel-step:nth-child(3) .funnel-fill { background: #3B82F6; }
-    .funnel-step:nth-child(4) .funnel-fill { background: #0EA5E9; }
-    .funnel-fill.zero { min-width: 0; width: 0 !important; }
+    /* ---------- Hero ---------- */
+    .hero { padding: 26px 28px 28px; }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .seg {
+      position: relative; display: inline-flex; align-items: center;
+      background: var(--seg); border-radius: 999px; padding: 4px;
+    }
+    .seg-thumb {
+      position: absolute; top: 4px; bottom: 4px; left: 0; width: 52px;
+      border-radius: 999px; background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+      transition: transform .25s cubic-bezier(.22, 1, .36, 1), width .25s cubic-bezier(.22, 1, .36, 1);
+    }
+    .seg-btn {
+      position: relative; z-index: 1;
+      border: 0; background: transparent; color: var(--ink-2);
+      font-size: 13.5px; font-weight: 700; padding: 7px 16px;
+      border-radius: 999px; cursor: pointer; white-space: nowrap;
+      transition: color .15s ease;
+    }
+    .seg-btn[aria-pressed="true"] { color: var(--ink); }
+    .stamp { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+    .hero-label { margin-top: 26px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+    .hero-value-row { display: flex; align-items: baseline; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+    .hero-num { font-size: 44px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; color: var(--ink); }
+    .hero-unit { font-size: 20px; font-weight: 700; color: var(--ink-2); margin-left: 2px; }
+    .delta-wrap { margin-left: 10px; align-self: center; }
+    .delta {
+      display: inline-flex; align-items: center; font-size: 13px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap; letter-spacing: -.01em;
+    }
+    .delta.up { background: var(--blue-soft); color: var(--blue); }
+    .delta.down { background: var(--red-soft); color: var(--red); }
+    .delta.flat { background: var(--bg); color: var(--muted); }
+    .hero-sub { margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--muted); line-height: 1.5; }
 
-    .summary-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-    .tile {
-      border: 1px solid var(--line-soft);
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 12px;
-      min-width: 0;
+    /* ---------- Ring gauges ---------- */
+    .rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+    .ring-item { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+    .ring { position: relative; width: 112px; height: 112px; }
+    .ring svg { width: 100%; height: 100%; display: block; }
+    .ring-track { fill: none; stroke: var(--bg); stroke-width: 10; }
+    .ring-arc {
+      fill: none; stroke: var(--blue); stroke-width: 10; stroke-linecap: round;
+      transform: rotate(-90deg); transform-origin: 60px 60px;
+      stroke-dasharray: 314.159; stroke-dashoffset: 314.159;
+      transition: stroke-dashoffset .8s cubic-bezier(.22, 1, .36, 1);
     }
-    .tile-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 20px; }
-    .tile-label { font-size: 12px; font-weight: 700; color: var(--muted); }
-    .tile-val { margin-top: 6px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; }
-    .tile-val small { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 2px; }
-    .tile-sub { margin-top: 5px; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+    .ring-arc.amber { stroke: var(--amber); }
+    .ring-val {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-size: 21px; font-weight: 800; letter-spacing: -.03em; color: var(--ink);
+    }
+    .ring-label { margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--ink); }
+    .ring-sub { margin-top: 4px; font-size: 12px; font-weight: 500; color: var(--muted); }
+    .status-row {
+      display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
+      gap: 8px 22px; margin-top: 22px; padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px; color: var(--muted); font-weight: 500;
+    }
+    .stat { display: inline-flex; align-items: center; white-space: nowrap; }
+    .stat b { color: var(--ink); font-weight: 700; margin-left: 5px; }
+    .stat b.danger { color: var(--red); }
+    .stat small { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+    .sdot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px; }
+    .sdot.healthy, .sdot.green { background: var(--green); }
+    .sdot.pending, .sdot.amber { background: var(--amber); }
+    .sdot.alert, .sdot.red { background: var(--red); }
+    .sdot.blue { background: var(--blue); }
 
-    /* ---------- Charts ---------- */
-    .charts {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
+    /* ---------- Funnel ---------- */
+    .funnel { display: flex; flex-direction: column; gap: 18px; margin-top: 22px; }
+    .fstep-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .fname { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+    .fval { font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .fval b { font-weight: 800; }
+    .fval span { color: var(--muted); font-weight: 600; }
+    .ftrack { height: 12px; border-radius: 999px; background: var(--bg); overflow: hidden; }
+    .ffill { height: 100%; border-radius: 999px; width: 0; transition: width .7s cubic-bezier(.22, 1, .36, 1); }
+
+    /* ---------- Trend ---------- */
+    .toggle { display: inline-flex; background: var(--bg); border-radius: 999px; padding: 3px; gap: 2px; }
+    .toggle button {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 12.5px; font-weight: 700; padding: 6px 11px;
+      border-radius: 999px; cursor: pointer; white-space: nowrap;
+      transition: background .15s ease, color .15s ease;
     }
-    .chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .chart-total { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; padding-top: 2px; }
-    .chart-caption {
-      margin: 12px 0 2px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink-2);
-      min-height: 18px;
-    }
-    .chart-wrap {
-      position: relative;
-      height: 150px;
-      margin-top: 8px;
-      padding-right: 30px;
-    }
-    .grid-line {
-      position: absolute;
-      left: 0;
-      right: 30px;
-      border-top: 1px solid var(--line-soft);
-    }
-    .grid-line.base { border-top-color: var(--line); }
-    .grid-label {
-      position: absolute;
-      right: 0;
-      transform: translateY(-50%);
-      font-size: 10.5px;
-      font-style: normal;
-      font-weight: 700;
-      color: #94A3B8;
-      text-align: right;
-      width: 26px;
-    }
-    .bars {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: flex-end;
-      gap: 4px;
-      height: 100%;
-    }
+    .toggle button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .07); }
+    .trend-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 20px; min-height: 20px; }
+    .trend-caption { font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+    .trend-total { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+    .chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 168px; margin-top: 12px; }
     .bar-btn {
-      flex: 1 1 0;
-      min-width: 4px;
-      height: 100%;
-      border: 0;
-      background: transparent;
-      padding: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      cursor: pointer;
+      flex: 1 1 0; min-width: 0; height: 100%;
+      display: flex; align-items: flex-end; justify-content: center;
+      border: 0; background: transparent; padding: 0; border-radius: 8px; cursor: pointer;
     }
     .bar-fill {
-      width: 100%;
-      max-width: 30px;
-      min-height: 0;
-      border-radius: 5px 5px 2px 2px;
-      background: #BFDBFE;
-      transition: background .12s ease, height .18s ease;
+      display: block; width: 100%; max-width: 38px;
+      border-radius: 6px 6px 2px 2px; background: var(--bar);
+      transition: height .4s cubic-bezier(.22, 1, .36, 1), background .15s ease;
     }
-    .bar-btn[aria-pressed="true"] .bar-fill { background: var(--accent); }
-    .bar-btn:hover .bar-fill { background: var(--accent-2); }
-    .axis-labels {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 6px;
-      padding-right: 30px;
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .bar-btn:hover .bar-fill { background: #B9D3F8; }
+    .bar-btn[aria-pressed="true"] .bar-fill { background: var(--blue); }
+    .chart-axis { display: flex; gap: 8px; margin-top: 8px; }
+    .axis-cell { flex: 1 1 0; min-width: 0; text-align: center; font-size: 11.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
 
-    /* ---------- Team health ---------- */
-    .status-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 11.5px; font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
+    /* ---------- Team list ---------- */
+    .team-list { margin-top: 14px; }
+    .team-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) 88px 104px;
+      align-items: center; gap: 16px;
+      padding: 16px 0; border-bottom: 1px solid var(--line);
     }
-    .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .pill.alert { background: var(--red-soft); color: var(--red); }
-    .pill.pending { background: var(--amber-soft); color: var(--amber); }
-    .pill.healthy { background: var(--green-soft); color: var(--green); }
-    .pill.alert::before { display: none; }
+    .team-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+    .team-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+    .team-main .sdot { margin-top: 6px; }
+    .team-text { min-width: 0; }
+    .team-name {
+      font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .team-meta { margin-top: 3px; font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+    .team-bar { height: 6px; border-radius: 999px; background: var(--bg); overflow: hidden; }
+    .team-bar i { display: block; height: 100%; border-radius: 999px; background: var(--blue); }
+    .team-fig { text-align: right; font-size: 15px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+    .fig-amber { color: var(--amber-ink); }
+    .fig-red { color: var(--red); }
+    .fig-green { color: var(--green-ink); }
+    .fig-ink { color: var(--ink); }
+    .fig-muted { color: var(--muted); font-weight: 600; }
+    .team-empty { padding: 28px 0 12px; text-align: center; font-size: 13.5px; color: var(--muted); }
 
-    .table-card { padding: 0; overflow: hidden; }
-    .table-wrap { overflow-x: auto; }
-    table.health {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-    table.health th {
-      text-align: left;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 12px 12px 10px;
-      border-bottom: 1px solid var(--line);
-      background: #FCFDFE;
-      white-space: nowrap;
-      vertical-align: bottom;
-    }
-    table.health th.num, table.health td.num { text-align: right; }
-    table.health th button {
-      border: 0;
-      background: transparent;
-      padding: 0;
-      font: inherit;
-      color: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      white-space: nowrap;
-    }
-    table.health th button:hover { color: var(--ink); }
-    table.health th .arrow { font-size: 9px; opacity: .9; }
-    table.health td {
-      padding: 12px;
-      border-bottom: 1px solid var(--line-soft);
-      vertical-align: middle;
-      font-weight: 600;
-      color: var(--ink-2);
-      white-space: nowrap;
-    }
-    table.health tr:last-child td { border-bottom: 0; }
-    table.health tbody tr:hover td { background: #FBFDFF; }
-    .team-cell { display: flex; flex-direction: column; gap: 2px; }
-    .team-cell b { font-size: 13.5px; font-weight: 800; color: var(--ink); }
-    .team-cell small { font-size: 11px; font-weight: 600; color: var(--muted); }
-    .cell-main { font-weight: 800; color: var(--ink); }
-    .cell-sub { font-size: 11px; font-weight: 600; color: var(--muted); }
-    .cell-stack { display: flex; flex-direction: column; gap: 2px; align-items: flex-end; }
-    .cell-stack.left { align-items: flex-start; }
-    .over-badge {
-      display: inline-block;
-      font-size: 10.5px; font-weight: 800;
-      color: var(--red);
-      background: var(--red-soft);
-      border-radius: 6px;
-      padding: 1px 5px;
-      margin-left: 4px;
-    }
-    .rate-bar { width: 64px; height: 5px; border-radius: 999px; background: var(--line-soft); overflow: hidden; margin-left: auto; margin-top: 4px; }
-    .rate-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
-    .rate-bar.low i { background: var(--amber); }
-    .rate-bar.zero i { background: var(--line); }
-    .activity-text { font-weight: 700; color: var(--ink-2); }
-    .activity-text.overdue { color: var(--red); }
+    .footnote { margin: 2px 0 0; text-align: center; font-size: 12px; font-weight: 500; color: var(--muted); line-height: 1.5; }
 
-    .team-cards { display: none; padding: 12px; gap: 10px; }
-    .team-card {
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--green);
-      border-radius: 12px;
-      padding: 13px 13px 11px;
-      background: #fff;
+    /* ---------- States ---------- */
+    .state-card {
+      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 52px 24px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.6;
     }
-    .team-card.status-alert { border-left-color: var(--red); }
-    .team-card.status-pending { border-left-color: #F59E0B; }
-    .tc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .tc-name { font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; }
-    .tc-sub { margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
-    .tc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 11px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line-soft);
-    }
-    .tc-grid > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .tc-grid span { font-size: 10.5px; font-weight: 700; color: var(--muted); }
-    .tc-grid b { font-size: 14px; font-weight: 800; color: var(--ink); white-space: nowrap; }
-    .tc-foot { margin-top: 9px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
-    .tc-foot b { color: var(--ink-2); font-weight: 700; }
+    .state-card strong { display: block; margin-bottom: 6px; font-size: 17px; font-weight: 700; color: var(--ink); }
 
-    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px; }
-
-    .note {
-      margin: 14px 2px 0;
-      font-size: 11.5px;
-      color: #94A3B8;
-      font-weight: 600;
-      line-height: 1.55;
-    }
-
-    /* ---------- Toast ---------- */
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(24px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(12px);
-      background: var(--ink);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 11px 16px;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, .28);
-      opacity: 0;
-      pointer-events: none;
+      position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(10px);
+      background: var(--ink); color: #fff; font-size: 13px; font-weight: 600;
+      padding: 11px 18px; border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, .2);
+      opacity: 0; pointer-events: none;
       transition: opacity .18s ease, transform .18s ease;
-      z-index: 50;
-      white-space: nowrap;
-      max-width: calc(100vw - 32px);
+      z-index: 50; white-space: nowrap; max-width: calc(100vw - 32px);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* ---------- Skeleton ---------- */
+    .sk {
+      background: linear-gradient(90deg, #F2F4F6 25%, #E9ECEF 37%, #F2F4F6 63%);
+      background-size: 400% 100%;
+      animation: shimmer 1.4s ease infinite;
+      border-radius: 8px;
+    }
+    .sk-ring {
+      width: 112px; height: 112px; border-radius: 50%;
+      background: linear-gradient(90deg, #F2F4F6 25%, #E9ECEF 37%, #F2F4F6 63%);
+      background-size: 400% 100%;
+      animation: shimmer 1.4s ease infinite;
+    }
+    .sk-rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; justify-items: center; }
+    @keyframes shimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sk, .sk-ring { animation: none; }
+      .ring-arc, .ffill, .bar-fill, .seg-thumb { transition: none; }
+    }
+
     /* ---------- Responsive ---------- */
-    @media (max-width: 960px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .split { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      main { padding: 0 14px calc(36px + env(safe-area-inset-bottom)); }
+      .topbar { padding: 16px 2px 10px; }
+      .card { padding: 24px; border-radius: 22px; }
+      .hero { padding: 22px 24px 24px; }
+      .hero-num { font-size: 40px; }
+      .hero-label { margin-top: 22px; }
+      .ring { width: 96px; height: 96px; }
+      .ring-val { font-size: 18px; }
+      .sk-ring { width: 96px; height: 96px; }
+      .rings { gap: 6px; margin-top: 20px; }
+      .ring-label { margin-top: 12px; font-size: 13px; }
+      .ring-sub { font-size: 11.5px; }
+      .status-row { gap: 8px 16px; font-size: 12px; }
+      .chart-bars { height: 150px; }
+      .trend-meta { margin-top: 18px; }
     }
-    @media (max-width: 820px) {
-      main { padding: 0 14px calc(40px + env(safe-area-inset-bottom)); }
-      .topbar { margin: 0 -14px 14px; padding: 10px 14px; }
-      .brand-sub { display: none; }
-      .table-wrap { display: none; }
-      .team-cards { display: grid; }
-      .table-card { padding: 0; background: transparent; border: 0; box-shadow: none; }
-      .charts { grid-template-columns: 1fr; }
-      .section-meta { display: none; }
-    }
-    @media (max-width: 520px) {
-      .toolbar { width: 100%; }
-      .seg { flex: 1 1 auto; }
-      .seg-btn { flex: 1 1 0; text-align: center; }
-      .toolbar .btn { flex: 1 1 auto; justify-content: center; }
-      .kpi-grid { gap: 10px; }
-      .kpi-card { padding: 13px 13px 12px; }
-      .kpi-value { font-size: 24px; }
-      .summary-tiles { grid-template-columns: 1fr 1fr; }
-      .tc-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 430px) {
+      .team-row { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+      .team-bar { display: none; }
+      .ghost-btn { padding: 8px; }
     }
     @media (max-width: 350px) {
-      .kpi-grid { grid-template-columns: 1fr; }
+      .ring { width: 80px; height: 80px; }
+      .ring-val { font-size: 15px; }
+      .brand-tag { display: none; }
+      .seg-btn { padding: 7px 12px; }
     }
   </style>
 </head>
 <body>
   <main>
     <header class="topbar">
-      <div class="brand-wrap">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 17l5-6 4 3 5-8 4 5"></path>
-            <path d="M3 21h18"></path>
-          </svg>
-        </div>
-        <div>
-          <div class="brand">ONPOINT <span>관리자 통계</span></div>
-          <div class="brand-sub">익명 집계 대시보드 · 개인정보 미포함</div>
-        </div>
+      <div class="brand">
+        <span class="brand-name">ONPOINT</span>
+        <span class="brand-tag">통계</span>
       </div>
-      <div class="toolbar">
-        <div class="seg" role="group" aria-label="조회 기간">
-          <button class="seg-btn" type="button" data-days="0" aria-pressed="true">전체</button>
-          <button class="seg-btn" type="button" data-days="7" aria-pressed="false">7일</button>
-          <button class="seg-btn" type="button" data-days="30" aria-pressed="false">30일</button>
-        </div>
-        <button id="refreshBtn" class="btn" type="button" title="최신 데이터로 새로고침">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"></path><path d="M21 3v6h-6"></path></svg>
-          <span>새로고침</span>
-        </button>
-        <button id="copyBtn" class="btn btn-primary" type="button" title="회의·메신저 공유용 요약을 복사">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      <div class="actions">
+        <button id="copyBtn" class="ghost-btn" type="button" title="회의·메신저 공유용 요약 복사">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M5 15h-.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"></path></svg>
           <span>요약 복사</span>
         </button>
-        <button id="csvBtn" class="btn" type="button" title="팀 건강도 CSV 다운로드">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+        <button id="csvBtn" class="ghost-btn" type="button" title="팀 현황 CSV 다운로드">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
           <span>CSV</span>
+        </button>
+        <button id="refreshBtn" class="ghost-btn icon-btn" type="button" aria-label="새로고침" title="새로고침">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"></path><path d="M21 3v6h-6"></path></svg>
         </button>
       </div>
     </header>
 
-    <section id="stateCard" class="state" hidden></section>
+    <section id="stateCard" class="state-card" hidden></section>
 
-    <div id="content" hidden>
-      <section id="attention" class="attention" hidden>
-        <div class="attention-icon" id="attentionIcon" aria-hidden="true">!</div>
-        <div style="min-width:0">
-          <div class="attention-title" id="attentionTitle"></div>
-          <div class="attention-desc" id="attentionDesc"></div>
-          <div class="chip-row" id="attentionChips"></div>
-        </div>
+    <div id="skeleton" class="stack" aria-hidden="true">
+      <section class="card">
+        <div class="sk" style="width:170px;height:38px;border-radius:999px"></div>
+        <div class="sk" style="width:84px;height:13px;margin-top:28px"></div>
+        <div class="sk" style="width:150px;height:44px;margin-top:12px"></div>
+        <div class="sk" style="width:250px;max-width:100%;height:13px;margin-top:14px"></div>
       </section>
-
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">핵심 지표</h2>
-          <p class="section-sub" id="snapshotSub">전체 누적 기준</p>
-        </div>
-        <div class="section-meta" id="metaStamp"></div>
-      </div>
-
-      <section class="kpi-grid" aria-label="핵심 지표">
-        <article class="kpi-card accent">
-          <div class="kpi-head"><span class="kpi-label">총 사용자</span><span id="deltaUsers"></span></div>
-          <div class="kpi-value"><span id="kpiUsers">0</span><span class="unit">명</span></div>
-          <div class="kpi-sub" id="kpiUsersSub">오늘 +0명 · 코치 0 · 선수 0 · 팀 0</div>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-head"><span class="kpi-label">선수 활성화율</span></div>
-          <div class="kpi-value"><span id="kpiActivation">0</span><span class="unit">%</span></div>
-          <div class="kpi-sub" id="kpiActivationSub">첫 일지 작성 0명 / 전체 선수 0명</div>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-head"><span class="kpi-label">WAU · 최근 7일 기록</span></div>
-          <div class="kpi-value"><span id="kpiWau">0</span><span class="unit">명</span></div>
-          <div class="kpi-sub" id="kpiWauSub">참여율 0% · 2주 연속 기록 0명</div>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-head"><span class="kpi-label">피드백 응답률</span><span id="deltaFbRate"></span></div>
-          <div class="kpi-value"><span id="kpiFbRate">0</span><span class="unit">%</span></div>
-          <div class="kpi-sub" id="kpiFbRateSub">일지 0건 중 응답 0건</div>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-head"><span class="kpi-label" id="kpiSpeedLabel">평균 피드백 소요시간</span></div>
-          <div class="kpi-value"><span id="kpiSpeed">0</span><span class="unit">시간</span></div>
-          <div class="kpi-sub" id="kpiSpeedSub">일지 작성 → 첫 피드백</div>
-        </article>
-
-        <article class="kpi-card" id="pendingCard">
-          <div class="kpi-head"><span class="kpi-label">미응답 대기</span></div>
-          <div class="kpi-value"><span id="kpiPending">0</span><span class="unit">건</span></div>
-          <div class="kpi-sub" id="kpiPendingSub">48시간 초과 0건</div>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-head"><span class="kpi-label">미션 완료율</span></div>
-          <div class="kpi-value"><span id="kpiMission">0</span><span class="unit">%</span></div>
-          <div class="kpi-sub" id="kpiMissionSub">완료 0 / 미션 부여 0</div>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-head"><span class="kpi-label">주간 리포트 발송률</span></div>
-          <div class="kpi-value"><span id="kpiReport">0</span><span class="unit">%</span></div>
-          <div class="kpi-sub" id="kpiReportSub">이번 주 0명 발송</div>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-head"><span class="kpi-label">알림 구독률</span></div>
-          <div class="kpi-value"><span id="kpiPush">0</span><span class="unit">%</span></div>
-          <div class="kpi-sub" id="kpiPushSub">선수 0 · 코치 0 · 기기 0대</div>
-        </article>
+      <section class="card">
+        <div class="sk" style="width:96px;height:16px"></div>
+        <div class="sk-rings"><div class="sk-ring"></div><div class="sk-ring"></div><div class="sk-ring"></div></div>
+        <div class="sk" style="height:12px;margin-top:24px"></div>
       </section>
+      <section class="card">
+        <div class="sk" style="width:76px;height:16px"></div>
+        <div class="sk" style="height:12px;margin-top:24px;border-radius:999px"></div>
+        <div class="sk" style="height:12px;margin-top:18px;border-radius:999px"></div>
+        <div class="sk" style="height:12px;margin-top:18px;border-radius:999px"></div>
+        <div class="sk" style="height:12px;margin-top:18px;border-radius:999px;width:70%"></div>
+      </section>
+      <section class="card">
+        <div class="sk" style="width:56px;height:16px"></div>
+        <div class="sk" style="height:150px;margin-top:24px;border-radius:12px"></div>
+      </section>
+      <section class="card">
+        <div class="sk" style="width:76px;height:16px"></div>
+        <div class="sk" style="height:18px;margin-top:24px"></div>
+        <div class="sk" style="height:18px;margin-top:22px"></div>
+        <div class="sk" style="height:18px;margin-top:22px"></div>
+      </section>
+    </div>
 
-      <div class="split">
-        <section class="card">
-          <h3 class="card-title">선수 활성화 퍼널</h3>
-          <p class="card-sub">가입 선수가 첫 일지를 쓰고, 매주 기록하고, 피드백까지 받는 흐름</p>
-          <ol class="funnel" id="funnel"></ol>
-        </section>
-
-        <section class="card">
-          <h3 class="card-title" id="activityTitle">활동 요약</h3>
-          <p class="card-sub" id="activitySub">전체 기간 누적</p>
-          <div class="summary-tiles" id="activityTiles"></div>
-        </section>
-      </div>
-
-      <div class="charts">
-        <section class="card">
-          <div class="chart-head">
-            <div>
-              <h3 class="card-title">일별 신규 가입</h3>
-              <p class="card-sub">선수 + 승인 코치</p>
-            </div>
-            <span class="chart-total" id="signupTotal"></span>
+    <div id="content" class="stack" hidden>
+      <!-- 1. Header + Hero summary -->
+      <section class="card hero">
+        <div class="hero-top">
+          <div class="seg" id="periodSeg" role="group" aria-label="조회 기간">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button class="seg-btn" type="button" data-days="0" aria-pressed="true">전체</button>
+            <button class="seg-btn" type="button" data-days="7" aria-pressed="false">7일</button>
+            <button class="seg-btn" type="button" data-days="30" aria-pressed="false">30일</button>
           </div>
-          <p class="chart-caption" id="signupCaption"></p>
-          <div class="chart-wrap" id="signupChart"></div>
-          <div class="axis-labels"><span id="signupStart"></span><span>오늘</span></div>
-        </section>
-
-        <section class="card">
-          <div class="chart-head">
-            <div>
-              <h3 class="card-title">일별 일지 작성</h3>
-              <p class="card-sub">선수 기록 건수</p>
-            </div>
-            <span class="chart-total" id="entryTotal"></span>
-          </div>
-          <p class="chart-caption" id="entryCaption"></p>
-          <div class="chart-wrap" id="entryChart"></div>
-          <div class="axis-labels"><span id="entryStart"></span><span>오늘</span></div>
-        </section>
-      </div>
-
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">팀 건강도</h2>
-          <p class="section-sub">최근 활동·미응답 대기·활성화 기준 · 익명 팀 표기</p>
+          <span class="stamp" id="metaStamp"></span>
         </div>
-        <div class="status-pills" id="statusPills"></div>
-      </div>
-
-      <section class="card table-card">
-        <div class="table-wrap">
-          <table class="health" id="healthTable">
-            <thead>
-              <tr>
-                <th><button type="button" data-sort="label">팀 <span class="arrow"></span></button></th>
-                <th><button type="button" data-sort="status">상태 <span class="arrow"></span></button></th>
-                <th class="num"><button type="button" data-sort="players">선수 <span class="arrow"></span></button></th>
-                <th class="num"><button type="button" data-sort="activation_rate">활성률 <span class="arrow"></span></button></th>
-                <th class="num"><button type="button" data-sort="entries_7d">7일 일지 <span class="arrow"></span></button></th>
-                <th class="num"><button type="button" data-sort="feedback_rate">피드백 응답률 <span class="arrow"></span></button></th>
-                <th class="num"><button type="button" data-sort="pending_entries">대기 <span class="arrow"></span></button></th>
-                <th class="num"><button type="button" data-sort="days_since_active">최근 활동 <span class="arrow"></span></button></th>
-              </tr>
-            </thead>
-            <tbody id="healthBody"></tbody>
-          </table>
+        <div class="hero-label">전체 사용자</div>
+        <div class="hero-value-row">
+          <span class="hero-num" id="heroUsers">0</span><span class="hero-unit">명</span>
+          <span id="heroDelta" class="delta-wrap"></span>
         </div>
-        <div class="team-cards" id="teamCards"></div>
+        <div class="hero-sub" id="heroSub"></div>
       </section>
 
-      <div class="legend" id="statusLegend"></div>
+      <!-- 2. Core health — 3 ring gauges -->
+      <section class="card">
+        <div class="card-head"><h2 class="card-title">핵심 건강도</h2></div>
+        <div class="rings">
+          <div class="ring-item">
+            <div class="ring" id="ringActivation" role="img">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="ring-arc" id="arcActivation" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="ring-val" id="valActivation">0%</div>
+            </div>
+            <div class="ring-label">활성화율</div>
+            <div class="ring-sub" id="subActivation"></div>
+          </div>
+          <div class="ring-item">
+            <div class="ring" id="ringFeedback" role="img">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="ring-arc amber" id="arcFeedback" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="ring-val" id="valFeedback">0%</div>
+            </div>
+            <div class="ring-label">피드백 응답률</div>
+            <div class="ring-sub" id="subFeedback"></div>
+          </div>
+          <div class="ring-item">
+            <div class="ring" id="ringMission" role="img">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="ring-arc" id="arcMission" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="ring-val" id="valMission">0%</div>
+            </div>
+            <div class="ring-label">미션 완료율</div>
+            <div class="ring-sub" id="subMission"></div>
+          </div>
+        </div>
+        <div class="status-row">
+          <span class="stat" id="statPending"></span>
+          <span class="stat" id="statReport"></span>
+          <span class="stat" id="statPush"></span>
+        </div>
+      </section>
 
-      <p class="note">이름·연락처·일지 내용·피드백 본문·계정 ID는 표시하지 않으며 숫자 집계와 익명 팀 표기만 포함합니다. 팀별 건강도는 기간과 무관하게 현재 상태 기준(7일 일지·활성률·대기·최근 활동)이며, 48시간 초과 대기 또는 7일 이상 미활동 팀은 '주의', 미응답 일지가 있는 팀은 '대기', 나머지는 '정상'입니다.</p>
+      <!-- 3. Player journey funnel -->
+      <section class="card">
+        <div class="card-head"><h2 class="card-title">선수 여정</h2></div>
+        <div class="funnel" id="funnel"></div>
+      </section>
+
+      <!-- 4. Trend -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">추이</h2>
+          <div class="toggle" id="chartToggle" role="group" aria-label="추이 지표">
+            <button type="button" data-chart="entries" aria-pressed="true">일지</button>
+            <button type="button" data-chart="signups" aria-pressed="false">가입</button>
+          </div>
+        </div>
+        <div class="trend-meta">
+          <span class="trend-caption" id="trendCaption"></span>
+          <span class="trend-total" id="trendTotal"></span>
+        </div>
+        <div class="chart-bars" id="trendBars"></div>
+        <div class="chart-axis" id="trendAxis"></div>
+      </section>
+
+      <!-- 5. Teams -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">팀 현황</h2>
+          <div class="toggle" id="sortToggle" role="group" aria-label="팀 정렬">
+            <button type="button" data-sort="pending" aria-pressed="true">대기 순</button>
+            <button type="button" data-sort="players" aria-pressed="false">선수 순</button>
+            <button type="button" data-sort="recent" aria-pressed="false">최신 순</button>
+          </div>
+        </div>
+        <div class="team-list" id="teamList"></div>
+      </section>
+
+      <p class="footnote" id="footStamp"></p>
     </div>
   </main>
 
@@ -739,21 +463,19 @@
       const cfg = window.ONPOINT_CONFIG || {};
       const key = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
       const nf = new Intl.NumberFormat("ko-KR");
+      const RING_C = 2 * Math.PI * 50;
       const STATUS_LABEL = { alert: "주의", pending: "대기", healthy: "정상" };
       const STATUS_RANK = { alert: 0, pending: 1, healthy: 2 };
+      const FUNNEL_COLORS = ["#3182F6", "#4E97F5", "#78B2F9", "#A6CCFB"];
 
       let currentDays = 0;
+      let currentChart = "entries";
+      let currentSort = "pending";
       let data = null;
-      let sortKey = null;
-      let sortDir = "desc";
+      let loading = false;
       let toastTimer = null;
 
       const el = (id) => document.getElementById(id);
-      const stateCard = el("stateCard");
-      const content = el("content");
-      const refreshBtn = el("refreshBtn");
-      const copyBtn = el("copyBtn");
-      const csvBtn = el("csvBtn");
 
       function num(v, fallback) {
         const n = Number(v);
@@ -768,7 +490,6 @@
         const n = Math.round(num(v) * 10) / 10;
         return Number.isInteger(n) ? String(n) : n.toFixed(1);
       }
-      function signed(n) { const v = num(n); return (v > 0 ? "+" : "") + nfNum(v); }
       function parseDay(iso) {
         if (!iso) return null;
         const p = String(iso).split("-");
@@ -776,12 +497,15 @@
         const t = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
         return Number.isFinite(t) ? t : null;
       }
-      function fmtDate(iso, todayIso) {
-        if (!iso) return "기록 없음";
-        if (iso === todayIso) return "오늘";
-        const p = String(iso).split("-");
-        if (p.length !== 3) return iso;
+      function fmtDate(iso) {
+        const p = String(iso || "").split("-");
+        if (p.length !== 3) return iso || "";
         return Number(p[1]) + "월 " + Number(p[2]) + "일";
+      }
+      function fmtShort(iso) {
+        const p = String(iso || "").split("-");
+        if (p.length !== 3) return "";
+        return Number(p[1]) + "/" + Number(p[2]);
       }
       function daysBetween(fromIso, toIso) {
         const a = parseDay(fromIso), b = parseDay(toIso);
@@ -802,15 +526,17 @@
         return (s === "alert" || s === "pending") ? s : "healthy";
       }
 
-      function showState(title, desc) {
-        content.hidden = true;
-        stateCard.hidden = false;
-        stateCard.textContent = "";
+      function showError(title, desc) {
+        el("skeleton").hidden = true;
+        el("content").hidden = true;
+        const box = el("stateCard");
+        box.hidden = false;
+        box.textContent = "";
         const st = document.createElement("strong");
         st.textContent = title;
         const p = document.createElement("div");
         p.textContent = desc;
-        stateCard.append(st, p);
+        box.append(st, p);
       }
 
       function showToast(msg) {
@@ -821,38 +547,55 @@
         toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
       }
 
-      /* ---------- Delta chips ---------- */
-      function makeDelta(cur, prev, opts) {
-        opts = opts || {};
-        if (prev === null || prev === undefined) return null;
-        const c = num(cur), p = num(prev);
-        const diff = Math.round((c - p) * 10) / 10;
-        const span = document.createElement("span");
-        span.className = "delta";
-        let text;
-        if (diff === 0) {
-          span.classList.add("flat");
-          text = "－ 0";
-        } else {
-          const up = diff > 0;
-          span.classList.add(up ? "up" : "down");
-          const arrow = up ? "▲" : "▼";
-          if (opts.points) {
-            text = arrow + " " + (Number.isInteger(Math.abs(diff)) ? Math.abs(diff) : Math.abs(diff).toFixed(1)) + "%p";
-          } else if (p > 0) {
-            text = arrow + " " + Math.round(Math.abs(diff) / p * 100) + "%";
-          } else {
-            text = arrow + " " + nfNum(Math.abs(diff));
-          }
-          span.title = "이전 동일 기간 " + nfNum(p) + " → 이번 기간 " + nfNum(c);
-        }
-        if (!span.title) span.title = "이전 기간과 동일 (" + nfNum(p) + ")";
-        span.textContent = text;
-        return span;
+      /* ---------- Ring gauges ---------- */
+      function setRing(id, pct) {
+        const arc = el("arc" + id);
+        if (!arc) return;
+        const p = Math.max(0, Math.min(100, num(pct)));
+        arc.style.strokeDasharray = String(RING_C);
+        arc.style.strokeDashoffset = String(RING_C * (1 - p / 100));
+        arc.style.opacity = p > 0 ? "1" : "0";
       }
-      function setDelta(container, chip) {
-        container.textContent = "";
-        if (chip) container.appendChild(chip);
+      function setStat(node, dotClass, label, value, extra, danger) {
+        node.textContent = "";
+        const dot = document.createElement("i");
+        dot.className = "sdot " + dotClass;
+        node.append(dot, document.createTextNode(label));
+        const b = document.createElement("b");
+        b.textContent = value;
+        if (danger) b.className = "danger";
+        node.append(b);
+        if (extra) {
+          const s = document.createElement("small");
+          s.textContent = extra;
+          node.append(s);
+        }
+      }
+      function renderRings(d) {
+        const t = d.totals || {};
+        const act = pctText(t.activation_rate);
+        const fb = pctText(t.feedback_rate);
+        const ms = pctText(t.mission_rate);
+        setRing("Activation", t.activation_rate);
+        setRing("Feedback", t.feedback_rate);
+        setRing("Mission", t.mission_rate);
+        el("valActivation").textContent = act;
+        el("valFeedback").textContent = fb;
+        el("valMission").textContent = ms;
+        el("subActivation").textContent = "첫 일지 " + nfNum(t.activated_players) + " / " + nfNum(t.players) + "명";
+        el("subFeedback").textContent = "평균 " + hoursText(t.avg_response_hours) + "시간";
+        el("subMission").textContent = "완료 " + nfNum(t.missions_done) + " / " + nfNum(t.missions_total) + "건";
+        el("ringActivation").setAttribute("aria-label", "활성화율 " + act);
+        el("ringFeedback").setAttribute("aria-label", "피드백 응답률 " + fb);
+        el("ringMission").setAttribute("aria-label", "미션 완료율 " + ms);
+
+        const over48 = num(t.pending_over_48h);
+        setStat(el("statPending"), over48 > 0 ? "red" : "amber", "대기 피드백",
+          nfNum(t.pending_entries) + "건", "(48h+ " + nfNum(over48) + ")", over48 > 0);
+        setStat(el("statReport"), "green", "주간 리포트",
+          nfNum(t.reports_sent_this_week) + "명", "(" + pctText(t.report_week_rate) + ")");
+        setStat(el("statPush"), "blue", "알림 구독",
+          nfNum(num(t.push_players) + num(t.push_coaches)) + "명", "(" + pctText(t.push_coverage_rate) + ")");
       }
 
       /* ---------- Funnel ---------- */
@@ -860,473 +603,229 @@
         const t = d.totals || {};
         const players = num(t.players);
         const steps = [
-          { name: "가입 선수", note: "전체", value: players },
-          { name: "첫 일지 작성", note: "활성화", value: num(t.activated_players) },
-          { name: "최근 7일 기록", note: "WAU", value: num(t.wau_players) },
-          { name: "피드백 수령", note: "1건 이상", value: num(t.feedback_received_players) }
+          { name: "가입 선수", value: players },
+          { name: "첫 일지 작성", value: num(t.activated_players) },
+          { name: "최근 7일 기록", value: num(t.wau_players) },
+          { name: "피드백 수령", value: num(t.feedback_received_players) }
         ];
-        const ol = el("funnel");
-        ol.textContent = "";
-        steps.forEach((s, i) => {
-          const li = document.createElement("li");
-          li.className = "funnel-step";
-          const top = document.createElement("div");
-          top.className = "funnel-top";
-          const name = document.createElement("span");
-          name.className = "funnel-name";
-          name.textContent = s.name;
-          const sm = document.createElement("small");
-          sm.textContent = s.note;
-          name.appendChild(sm);
-          const val = document.createElement("span");
-          val.className = "funnel-val";
-          val.textContent = nfNum(s.value) + "명";
-          const vs = document.createElement("small");
-          const againstPlayers = players > 0 ? Math.round(s.value / players * 100) : 0;
-          vs.textContent = "선수 대비 " + againstPlayers + "%";
-          if (i > 0) {
-            const prevVal = steps[i - 1].value;
-            const stepPct = prevVal > 0 ? Math.round(s.value / prevVal * 100) : 0;
-            vs.textContent += " · 전 단계 " + stepPct + "%";
-          }
-          val.appendChild(vs);
-          top.append(name, val);
-          const track = document.createElement("div");
-          track.className = "funnel-track";
-          const fill = document.createElement("div");
-          fill.className = "funnel-fill" + (s.value > 0 ? "" : " zero");
-          const w = players > 0 ? Math.max(s.value > 0 ? 2 : 0, Math.round(s.value / players * 100)) : 0;
-          fill.style.width = Math.min(100, w) + "%";
-          track.appendChild(fill);
-          li.append(top, track);
-          ol.appendChild(li);
-        });
-      }
-
-      /* ---------- Activity summary ---------- */
-      function renderActivity(d) {
-        const p = d.period || {};
-        const t = d.totals || {};
-        const days = num(d.days);
-        const prevDays = days > 0 ? days + "일" : "";
-        el("activityTitle").textContent = days > 0 ? ("최근 " + days + "일 활동") : "활동 요약";
-        el("activitySub").textContent = days > 0
-          ? ("직전 " + prevDays + " 대비 변화 포함")
-          : "전체 기간 누적";
-
-        const players = num(t.players);
-        const activeRate = players > 0 ? Math.round(num(p.active_players) / players * 100) : 0;
-        const tiles = [
-          {
-            label: "신규 가입", value: num(p.new_users), unit: "명",
-            sub: "선수 " + nfNum(p.new_players) + " · 코치 " + nfNum(p.new_coaches),
-            cur: p.new_users, prev: p.prev_new_users
-          },
-          {
-            label: "작성 일지", value: num(p.entries), unit: "건",
-            sub: "활동 선수 " + nfNum(p.active_players) + "명 · 선수 대비 " + activeRate + "%",
-            cur: p.entries, prev: p.prev_entries
-          },
-          {
-            label: "활동 선수", value: num(p.active_players), unit: "명",
-            sub: "전체 선수 " + nfNum(players) + "명 중 " + activeRate + "%",
-            cur: p.active_players, prev: p.prev_active_players
-          },
-          {
-            label: "작성 피드백", value: num(p.feedback), unit: "건",
-            sub: "코치 " + nfNum(p.feedback_coaches) + "명 · 응답률 " + pctText(p.period_feedback_rate),
-            cur: p.feedback, prev: p.prev_feedback
-          }
-        ];
-
-        const box = el("activityTiles");
+        const box = el("funnel");
         box.textContent = "";
-        tiles.forEach((tile) => {
-          const div = document.createElement("div");
-          div.className = "tile";
+        steps.forEach((s, i) => {
+          const row = document.createElement("div");
+          row.className = "fstep";
           const head = document.createElement("div");
-          head.className = "tile-head";
-          const label = document.createElement("span");
-          label.className = "tile-label";
-          label.textContent = tile.label;
-          head.appendChild(label);
-          if (days > 0) {
-            const chip = makeDelta(tile.cur, tile.prev);
-            if (chip) head.appendChild(chip);
-          }
-          const val = document.createElement("div");
-          val.className = "tile-val";
-          val.textContent = nfNum(tile.value);
-          const unit = document.createElement("small");
-          unit.textContent = tile.unit;
-          val.appendChild(unit);
-          const sub = document.createElement("div");
-          sub.className = "tile-sub";
-          sub.textContent = tile.sub;
-          div.append(head, val, sub);
-          box.appendChild(div);
+          head.className = "fstep-head";
+          const name = document.createElement("span");
+          name.className = "fname";
+          name.textContent = s.name;
+          const val = document.createElement("span");
+          val.className = "fval";
+          const cnt = document.createElement("b");
+          cnt.textContent = nfNum(s.value) + "명";
+          const pct = document.createElement("span");
+          pct.textContent = " · " + (players > 0 ? Math.round(s.value / players * 100) : 0) + "%";
+          val.append(cnt, pct);
+          head.append(name, val);
+          const track = document.createElement("div");
+          track.className = "ftrack";
+          const fill = document.createElement("div");
+          fill.className = "ffill";
+          fill.style.background = FUNNEL_COLORS[i] || "#3182F6";
+          const w = players > 0 ? Math.max(s.value > 0 ? 3 : 0, Math.min(100, (s.value / players) * 100)) : 0;
+          fill.style.width = "0%";
+          track.appendChild(fill);
+          row.append(head, track);
+          box.appendChild(row);
+          requestAnimationFrame(() => { fill.style.width = w + "%"; });
         });
       }
 
-      /* ---------- Charts ---------- */
-      function niceMax(val) {
-        if (val <= 5) return 5;
-        if (val <= 10) return 10;
-        if (val <= 20) return 20;
-        if (val <= 50) return Math.ceil(val / 10) * 10;
-        if (val <= 100) return Math.ceil(val / 20) * 20;
-        return Math.ceil(val / 50) * 50;
-      }
+      /* ---------- Trend ---------- */
+      function renderTrend(d) {
+        const isEntries = currentChart === "entries";
+        const rows = isEntries
+          ? (Array.isArray(d.daily_entries) ? d.daily_entries : [])
+          : (Array.isArray(d.daily_signups) ? d.daily_signups : []);
+        const key = isEntries ? "entries" : "new_total";
+        const unit = isEntries ? "건" : "명";
+        const word = isEntries ? "일지" : "신규";
+        const barsBox = el("trendBars");
+        const axisBox = el("trendAxis");
+        const caption = el("trendCaption");
+        const totalEl = el("trendTotal");
+        barsBox.textContent = "";
+        axisBox.textContent = "";
 
-      function renderChart(container, captionEl, rows, valueKey, labelFn) {
-        container.textContent = "";
+        const total = rows.reduce((a, r) => a + num(r[key]), 0);
+        totalEl.textContent = "합계 " + nfNum(total) + unit;
+
         if (!rows.length) {
-          captionEl.textContent = "표시할 기간 데이터가 없습니다.";
+          caption.textContent = "표시할 기간 데이터가 없습니다";
           return;
         }
-        const maxRaw = rows.reduce((m, r) => Math.max(m, num(r[valueKey])), 0);
-        const yMax = niceMax(maxRaw);
-        const yMid = Math.round(yMax / 2);
 
-        [
-          { y: 0, label: String(yMax), cls: "" },
-          { y: 50, label: String(yMid), cls: "" },
-          { y: 100, label: "0", cls: " base" }
-        ].forEach((g) => {
-          const line = document.createElement("div");
-          line.className = "grid-line" + g.cls;
-          line.style.top = g.y + "%";
-          const lbl = document.createElement("em");
-          lbl.className = "grid-label";
-          lbl.style.top = g.y + "%";
-          lbl.textContent = g.label;
-          container.append(line, lbl);
-        });
-
-        const bars = document.createElement("div");
-        bars.className = "bars";
+        const gap = rows.length > 14 ? "3px" : "8px";
+        barsBox.style.gap = gap;
+        axisBox.style.gap = gap;
+        const maxVal = rows.reduce((m, r) => Math.max(m, num(r[key])), 0);
         const selectedIdx = rows.length - 1;
 
-        function selectBar(idx) {
-          bars.querySelectorAll(".bar-btn").forEach((b, i) => {
-            b.setAttribute("aria-pressed", i === idx ? "true" : "false");
-          });
-          if (rows[idx]) captionEl.textContent = labelFn(rows[idx]);
+        function setCaption(r) {
+          caption.textContent = fmtDate(r.day) + " · " + word + " " + nfNum(r[key]) + unit;
+        }
+        function ariaText(r) {
+          let s = fmtDate(r.day) + " · " + word + " " + nfNum(r[key]) + unit;
+          if (!isEntries && r.cum_total !== undefined && r.cum_total !== null) {
+            s += " (누적 " + nfNum(r.cum_total) + "명)";
+          }
+          return s;
         }
 
+        const barEls = [];
         rows.forEach((r, idx) => {
-          const v = num(r[valueKey]);
-          const pct = v > 0 ? Math.max(4, Math.round(v / yMax * 100)) : 0;
+          const v = num(r[key]);
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "bar-btn";
-          btn.setAttribute("aria-label", labelFn(r));
+          btn.setAttribute("aria-label", ariaText(r));
           btn.setAttribute("aria-pressed", idx === selectedIdx ? "true" : "false");
           const fill = document.createElement("span");
           fill.className = "bar-fill";
-          fill.style.height = Math.min(100, pct) + "%";
+          const pct = maxVal > 0 ? (v / maxVal) * 100 : 0;
+          fill.style.height = v > 0 ? Math.max(2, pct) + "%" : "4px";
           btn.appendChild(fill);
-          btn.addEventListener("click", () => selectBar(idx));
-          btn.addEventListener("mouseenter", () => selectBar(idx));
-          btn.addEventListener("focus", () => selectBar(idx));
-          bars.appendChild(btn);
+          function pick() {
+            barEls.forEach((b, i) => b.setAttribute("aria-pressed", i === idx ? "true" : "false"));
+            setCaption(r);
+          }
+          btn.addEventListener("click", pick);
+          btn.addEventListener("mouseenter", pick);
+          btn.addEventListener("focus", pick);
+          barEls.push(btn);
+          barsBox.appendChild(btn);
         });
 
-        container.appendChild(bars);
-        selectBar(selectedIdx);
+        const labelIdx = rows.length <= 7
+          ? rows.map((_, i) => i)
+          : [0, Math.floor((rows.length - 1) / 2), rows.length - 1];
+        rows.forEach((r, idx) => {
+          const cell = document.createElement("div");
+          cell.className = "axis-cell";
+          if (labelIdx.indexOf(idx) !== -1) {
+            const s = document.createElement("span");
+            s.textContent = fmtShort(r.day);
+            cell.appendChild(s);
+          }
+          axisBox.appendChild(cell);
+        });
+
+        setCaption(rows[selectedIdx]);
       }
 
-      function renderCharts(d) {
-        const sRows = Array.isArray(d.daily_signups) ? d.daily_signups : [];
-        const eRows = Array.isArray(d.daily_entries) ? d.daily_entries : [];
-        const sSum = sRows.reduce((a, r) => a + num(r.new_total), 0);
-        const eSum = eRows.reduce((a, r) => a + num(r.entries), 0);
-        el("signupTotal").textContent = "기간 합계 " + nfNum(sSum) + "명";
-        el("entryTotal").textContent = "기간 합계 " + nfNum(eSum) + "건";
-        el("signupStart").textContent = sRows.length ? fmtDate(sRows[0].day, "") : "";
-        el("entryStart").textContent = eRows.length ? fmtDate(eRows[0].day, "") : "";
-
-        renderChart(
-          el("signupChart"), el("signupCaption"), sRows, "new_total",
-          (r) => fmtDate(r.day, "") + " · 신규 " + nfNum(r.new_total) + "명 · 누적 " + nfNum(r.cum_total) + "명"
-        );
-        renderChart(
-          el("entryChart"), el("entryCaption"), eRows, "entries",
-          (r) => fmtDate(r.day, "") + " · 일지 " + nfNum(r.entries) + "건"
-        );
-      }
-
-      /* ---------- Attention strip ---------- */
-      function renderAttention(d) {
-        const t = d.totals || {};
-        const teams = Array.isArray(d.teams) ? d.teams : [];
-        const alerts = teams.filter((tm) => teamStatus(tm) === "alert");
-        const pendings = teams.filter((tm) => teamStatus(tm) === "pending");
-        const over48 = num(t.pending_over_48h);
-        const box = el("attention");
-        const chips = el("attentionChips");
-        chips.textContent = "";
-
-        if (!alerts.length && !pendings.length && over48 === 0) {
-          box.hidden = false;
-          box.className = "attention ok";
-          el("attentionIcon").textContent = "✓";
-          el("attentionTitle").textContent = "모든 팀 정상 운영 중";
-          el("attentionDesc").textContent = "48시간 초과 미응답 0건 · 7일 이상 미활동 팀 없음";
-          return;
+      /* ---------- Teams ---------- */
+      function teamFigure(tm) {
+        const pending = num(tm.pending_entries);
+        const over48 = num(tm.pending_over_48h);
+        const activated = num(tm.activated_players);
+        const rate = num(tm.feedback_rate);
+        if (pending > 0) {
+          return { text: "대기 " + nfNum(pending), cls: over48 > 0 ? "fig-red" : "fig-amber" };
         }
-
-        const serious = alerts.length > 0 || over48 > 0;
-        box.hidden = false;
-        box.className = "attention " + (serious ? "danger" : "warn");
-        el("attentionIcon").textContent = "!";
-        el("attentionTitle").textContent =
-          "주의 필요 팀 " + alerts.length + "곳 · 대기 팀 " + pendings.length + "곳 · 48시간 초과 대기 " + over48 + "건";
-
-        const parts = [];
-        if (alerts.length) parts.push("7일 이상 미활동 또는 48시간 초과 미응답 팀이 있습니다.");
-        if (pendings.length) parts.push("미응답 일지가 있는 팀이 " + pendings.length + "곳 있습니다.");
-        if (over48 > 0) parts.push("48시간 넘게 피드백을 기다리는 일지 " + over48 + "건을 먼저 확인하세요.");
-        el("attentionDesc").textContent = parts.join(" ");
-
-        teams.filter((tm) => teamStatus(tm) !== "healthy").forEach((tm) => {
-          const c = document.createElement("span");
-          c.className = "chip " + teamStatus(tm);
-          let txt = safeTeamLabel(tm) + " · " + STATUS_LABEL[teamStatus(tm)];
-          if (num(tm.pending_over_48h) > 0) txt += " · 48h+ " + nfNum(tm.pending_over_48h);
-          else if (num(tm.pending_entries) > 0) txt += " · 대기 " + nfNum(tm.pending_entries);
-          else txt += " · " + relDay(tm, d.today || "");
-          c.textContent = txt;
-          chips.appendChild(c);
-        });
+        if (activated > 0 || rate > 0) {
+          return { text: "응답 " + pctText(rate), cls: rate >= 80 ? "fig-green" : "fig-ink" };
+        }
+        return { text: "기록 없음", cls: "fig-muted" };
       }
 
-      /* ---------- Team health ---------- */
-      function sortedTeams(d) {
-        const teams = (Array.isArray(d.teams) ? d.teams : []).slice();
-        if (!sortKey) return teams;
-        const dir = sortDir === "asc" ? 1 : -1;
-        teams.sort((a, b) => {
-          let va, vb;
-          if (sortKey === "label") {
-            va = safeTeamLabel(a); vb = safeTeamLabel(b);
-            return va.localeCompare(vb, "ko") * dir;
-          }
-          if (sortKey === "status") {
-            va = STATUS_RANK[teamStatus(a)]; vb = STATUS_RANK[teamStatus(b)];
-          } else {
-            va = num(a[sortKey]); vb = num(b[sortKey]);
-          }
-          if (va === vb) return safeTeamLabel(a).localeCompare(safeTeamLabel(b), "ko");
-          return (va < vb ? -1 : 1) * dir;
-        });
-        return teams;
+      function sortTeams(list) {
+        const arr = list.slice();
+        if (currentSort === "players") {
+          arr.sort((a, b) => (num(b.players) - num(a.players)) || safeTeamLabel(a).localeCompare(safeTeamLabel(b), "ko"));
+        } else if (currentSort === "recent") {
+          arr.sort((a, b) => {
+            const da = a.last_active_day || "";
+            const db = b.last_active_day || "";
+            if (da !== db) return da < db ? 1 : -1;
+            return safeTeamLabel(a).localeCompare(safeTeamLabel(b), "ko");
+          });
+        } else {
+          arr.sort((a, b) =>
+            (STATUS_RANK[teamStatus(a)] - STATUS_RANK[teamStatus(b)]) ||
+            (num(b.pending_over_48h) - num(a.pending_over_48h)) ||
+            (num(b.pending_entries) - num(a.pending_entries)) ||
+            (num(b.players) - num(a.players)) ||
+            safeTeamLabel(a).localeCompare(safeTeamLabel(b), "ko")
+          );
+        }
+        return arr;
       }
 
-      function rateBar(rate) {
-        const wrap = document.createElement("div");
-        const r = Math.max(0, Math.min(100, num(rate)));
-        wrap.className = "rate-bar" + (r <= 0 ? " zero" : (r < 50 ? " low" : ""));
-        const i = document.createElement("i");
-        i.style.width = r + "%";
-        wrap.appendChild(i);
-        return wrap;
-      }
-
-      function renderTeamTable(d) {
-        const today = d.today || "";
-        const tbody = el("healthBody");
-        tbody.textContent = "";
-        const cards = el("teamCards");
-        cards.textContent = "";
-        const teams = sortedTeams(d);
-
+      function renderTeams(d) {
+        const box = el("teamList");
+        box.textContent = "";
+        const teams = sortTeams(Array.isArray(d.teams) ? d.teams : []);
         if (!teams.length) {
-          const tr = document.createElement("tr");
-          const td = document.createElement("td");
-          td.colSpan = 8;
-          td.textContent = "아직 등록된 팀이 없습니다.";
-          tr.appendChild(td);
-          tbody.appendChild(tr);
           const empty = document.createElement("div");
-          empty.className = "state";
-          empty.style.marginTop = "0";
-          empty.textContent = "아직 등록된 팀이 없습니다.";
-          cards.appendChild(empty);
+          empty.className = "team-empty";
+          empty.textContent = "아직 등록된 팀이 없습니다";
+          box.appendChild(empty);
           return;
         }
-
+        const today = d.today || "";
         teams.forEach((tm) => {
           const status = teamStatus(tm);
-          const label = safeTeamLabel(tm);
+          const figInfo = teamFigure(tm);
+          const row = document.createElement("div");
+          row.className = "team-row";
 
-          /* Desktop row */
-          const tr = document.createElement("tr");
+          const main = document.createElement("div");
+          main.className = "team-main";
+          const dot = document.createElement("span");
+          dot.className = "sdot " + status;
+          dot.setAttribute("aria-label", "상태 " + STATUS_LABEL[status]);
+          const text = document.createElement("div");
+          text.className = "team-text";
+          const nm = document.createElement("div");
+          nm.className = "team-name";
+          nm.textContent = safeTeamLabel(tm);
+          const meta = document.createElement("div");
+          meta.className = "team-meta";
+          meta.textContent = "선수 " + nfNum(tm.players) + "명 · " + relDay(tm, today);
+          text.append(nm, meta);
+          main.append(dot, text);
 
-          const tdTeam = document.createElement("td");
-          const teamCell = document.createElement("div");
-          teamCell.className = "team-cell";
-          const bName = document.createElement("b");
-          bName.textContent = label;
-          const small = document.createElement("small");
-          small.textContent = "코치 " + nfNum(tm.coaches) + " · 7일 활동 " + nfNum(tm.wau_players) + "명";
-          teamCell.append(bName, small);
-          tdTeam.appendChild(teamCell);
-          tr.appendChild(tdTeam);
+          const barWrap = document.createElement("div");
+          barWrap.className = "team-bar";
+          barWrap.setAttribute("aria-hidden", "true");
+          const bar = document.createElement("i");
+          bar.style.width = Math.max(0, Math.min(100, num(tm.feedback_rate))) + "%";
+          barWrap.appendChild(bar);
 
-          const tdStatus = document.createElement("td");
-          const pill = document.createElement("span");
-          pill.className = "pill " + status;
-          pill.textContent = STATUS_LABEL[status];
-          tdStatus.appendChild(pill);
-          tr.appendChild(tdStatus);
+          const fig = document.createElement("div");
+          fig.className = "team-fig " + figInfo.cls;
+          fig.textContent = figInfo.text;
 
-          const tdPlayers = document.createElement("td");
-          tdPlayers.className = "num";
-          tdPlayers.textContent = nfNum(tm.players) + "명";
-          tr.appendChild(tdPlayers);
-
-          const tdAct = document.createElement("td");
-          tdAct.className = "num";
-          const actStack = document.createElement("div");
-          actStack.className = "cell-stack";
-          const actMain = document.createElement("span");
-          actMain.className = "cell-main";
-          actMain.textContent = pctText(tm.activation_rate);
-          const actSub = document.createElement("span");
-          actSub.className = "cell-sub";
-          actSub.textContent = nfNum(tm.activated_players) + "/" + nfNum(tm.players) + "명";
-          actStack.append(actMain, actSub, rateBar(tm.activation_rate));
-          tdAct.appendChild(actStack);
-          tr.appendChild(tdAct);
-
-          const td7 = document.createElement("td");
-          td7.className = "num";
-          td7.textContent = nfNum(tm.entries_7d) + "건";
-          tr.appendChild(td7);
-
-          const tdFb = document.createElement("td");
-          tdFb.className = "num";
-          const fbStack = document.createElement("div");
-          fbStack.className = "cell-stack";
-          const fbMain = document.createElement("span");
-          fbMain.className = "cell-main";
-          fbMain.textContent = pctText(tm.feedback_rate);
-          const fbSub = document.createElement("span");
-          fbSub.className = "cell-sub";
-          fbSub.textContent = "일지 대비";
-          fbStack.append(fbMain, fbSub, rateBar(tm.feedback_rate));
-          tdFb.appendChild(fbStack);
-          tr.appendChild(tdFb);
-
-          const tdPending = document.createElement("td");
-          tdPending.className = "num";
-          const pendMain = document.createElement("span");
-          pendMain.className = "cell-main";
-          pendMain.textContent = nfNum(tm.pending_entries) + "건";
-          tdPending.appendChild(pendMain);
-          if (num(tm.pending_over_48h) > 0) {
-            const over = document.createElement("span");
-            over.className = "over-badge";
-            over.textContent = "48h+ " + nfNum(tm.pending_over_48h);
-            tdPending.appendChild(over);
-          }
-          tr.appendChild(tdPending);
-
-          const tdRecent = document.createElement("td");
-          tdRecent.className = "num";
-          const recent = document.createElement("span");
-          recent.className = "activity-text" + (num(tm.days_since_active) >= 7 && tm.last_active_day ? " overdue" : "");
-          recent.textContent = relDay(tm, today);
-          const recentSub = document.createElement("div");
-          recentSub.className = "cell-sub";
-          recentSub.textContent = tm.last_active_day ? tm.last_active_day : "일지 없음";
-          tdRecent.append(recent, recentSub);
-          tr.appendChild(tdRecent);
-
-          tbody.appendChild(tr);
-
-          /* Mobile card */
-          const card = document.createElement("article");
-          card.className = "team-card status-" + status;
-          const head = document.createElement("div");
-          head.className = "tc-head";
-          const name = document.createElement("span");
-          name.className = "tc-name";
-          name.textContent = label;
-          const p2 = document.createElement("span");
-          p2.className = "pill " + status;
-          p2.textContent = STATUS_LABEL[status];
-          head.append(name, p2);
-          const sub = document.createElement("div");
-          sub.className = "tc-sub";
-          sub.textContent = "코치 " + nfNum(tm.coaches) + "명 · 선수 " + nfNum(tm.players) + "명 · 활성 " + nfNum(tm.activated_players) + "명";
-          const grid = document.createElement("div");
-          grid.className = "tc-grid";
-          [
-            ["활성률", pctText(tm.activation_rate)],
-            ["7일 일지", nfNum(tm.entries_7d) + "건"],
-            ["응답률", pctText(tm.feedback_rate)],
-            ["대기", nfNum(tm.pending_entries) + "건" + (num(tm.pending_over_48h) > 0 ? " · 48h+" : "")]
-          ].forEach((pair) => {
-            const cell = document.createElement("div");
-            const s = document.createElement("span");
-            s.textContent = pair[0];
-            const v = document.createElement("b");
-            v.textContent = pair[1];
-            if (pair[0] === "대기" && num(tm.pending_over_48h) > 0) v.style.color = "var(--red)";
-            cell.append(s, v);
-            grid.appendChild(cell);
-          });
-          const foot = document.createElement("div");
-          foot.className = "tc-foot";
-          const footLabel = document.createElement("b");
-          footLabel.textContent = "최근 활동";
-          foot.append(footLabel, document.createTextNode(" · " + relDay(tm, today) + (tm.last_active_day ? " (" + tm.last_active_day + ")" : "")));
-          card.append(head, sub, grid, foot);
-          cards.appendChild(card);
+          row.append(main, barWrap, fig);
+          box.appendChild(row);
         });
       }
 
-      function renderStatusSummary(d) {
-        const teams = Array.isArray(d.teams) ? d.teams : [];
-        const counts = { alert: 0, pending: 0, healthy: 0 };
-        teams.forEach((tm) => { counts[teamStatus(tm)] += 1; });
-        const pills = el("statusPills");
-        pills.textContent = "";
-        ["alert", "pending", "healthy"].forEach((s) => {
-          const p = document.createElement("span");
-          p.className = "pill " + s;
-          p.textContent = STATUS_LABEL[s] + " " + counts[s];
-          pills.appendChild(p);
-        });
-        const legend = el("statusLegend");
-        legend.textContent = "";
-        [
-          ["alert", "주의", "48시간 초과 대기 또는 7일 이상 미활동"],
-          ["pending", "대기", "피드백 대기 일지 있음"],
-          ["healthy", "정상", "대기 없음 · 최근 7일 내 활동"]
-        ].forEach((row) => {
-          const p = document.createElement("span");
-          p.className = "pill " + row[0];
-          p.textContent = row[1];
-          const desc = document.createElement("span");
-          desc.style.cssText = "font-size:11.5px;font-weight:600;color:var(--muted);margin-right:10px";
-          desc.textContent = row[2];
-          legend.append(p, desc);
+      /* ---------- Period control ---------- */
+      function syncPeriodButtons() {
+        document.querySelectorAll(".seg-btn").forEach((b) => {
+          b.setAttribute("aria-pressed", Number(b.dataset.days || 0) === currentDays ? "true" : "false");
         });
       }
-
-      function updateSortArrows() {
-        document.querySelectorAll("#healthTable th button").forEach((btn) => {
-          const arrow = btn.querySelector(".arrow");
-          if (!arrow) return;
-          if (btn.dataset.sort === sortKey) {
-            arrow.textContent = sortDir === "asc" ? "▲" : "▼";
-          } else {
-            arrow.textContent = "";
-          }
-        });
+      function movePeriodThumb() {
+        const seg = el("periodSeg");
+        if (!seg) return;
+        const thumb = seg.querySelector(".seg-thumb");
+        const active = seg.querySelector('.seg-btn[aria-pressed="true"]');
+        if (!thumb || !active) return;
+        const w = active.offsetWidth;
+        if (!w) return;
+        thumb.style.width = w + "px";
+        thumb.style.transform = "translateX(" + active.offsetLeft + "px)";
       }
 
       /* ---------- Render all ---------- */
@@ -1334,145 +833,75 @@
         data = d;
         const t = d.totals || {};
         const p = d.period || {};
-        const today = d.today || "";
         const days = num(d.days);
-        const hasPrev = p.prev_new_users !== null && p.prev_new_users !== undefined;
+        const stamp = (d.generated_at_kst || d.today || "");
 
-        stateCard.hidden = true;
-        content.hidden = false;
+        el("stateCard").hidden = true;
+        el("skeleton").hidden = true;
+        el("content").hidden = false;
 
-        const winLabel = days === 7 ? "최근 7일" : (days === 30 ? "최근 30일" : "전체 누적");
-        el("snapshotSub").textContent = days > 0
-          ? (winLabel + " 활동 + 전체 누적 스냅샷")
-          : "전체 누적 스냅샷";
-        el("metaStamp").textContent = "기준 " + (d.generated_at_kst || today) + " KST";
+        el("metaStamp").textContent = "기준 " + stamp + " KST";
+        el("heroUsers").textContent = nfNum(t.users);
+        el("heroSub").textContent =
+          "오늘 +" + nfNum(t.joined_today) + "명 · 팀 " + nfNum(t.teams) +
+          " · 코치 " + nfNum(t.coaches) + " · 선수 " + nfNum(t.players);
 
-        /* KPI 1: users */
-        el("kpiUsers").textContent = nfNum(t.users);
-        el("kpiUsersSub").textContent =
-          "오늘 +" + nfNum(t.joined_today) + "명 · 코치 " + nfNum(t.coaches) + " · 선수 " + nfNum(t.players) + " · 팀 " + nfNum(t.teams);
-        if (days > 0 && hasPrev) {
-          setDelta(el("deltaUsers"), makeDelta(p.new_users, p.prev_new_users));
-        } else {
-          setDelta(el("deltaUsers"), null);
+        const deltaBox = el("heroDelta");
+        deltaBox.textContent = "";
+        if (days > 0 && p.prev_new_users !== null && p.prev_new_users !== undefined) {
+          const cur = num(p.new_users);
+          const prev = num(p.prev_new_users);
+          const diff = cur - prev;
+          const chip = document.createElement("span");
+          chip.className = "delta " + (diff > 0 ? "up" : (diff < 0 ? "down" : "flat"));
+          chip.textContent = diff > 0 ? "▲ " + nfNum(diff) : (diff < 0 ? "▼ " + nfNum(-diff) : "－ 0");
+          chip.title = "직전 " + days + "일 " + nfNum(prev) + "명 → 최근 " + days + "일 " + nfNum(cur) + "명";
+          chip.setAttribute("aria-label", "최근 " + days + "일 신규 사용자, 직전 기간 대비 " + nfNum(diff) + "명");
+          deltaBox.appendChild(chip);
         }
 
-        /* KPI 2: activation */
-        el("kpiActivation").textContent = pctText(t.activation_rate).replace("%", "");
-        el("kpiActivationSub").textContent =
-          "첫 일지 작성 " + nfNum(t.activated_players) + "명 / 전체 선수 " + nfNum(t.players) + "명";
-
-        /* KPI 3: WAU */
-        el("kpiWau").textContent = nfNum(t.wau_players);
-        el("kpiWauSub").textContent =
-          "참여율 " + pctText(t.wau_rate) + " · 2주 연속 기록 " + nfNum(t.retained_2w_players) + "명";
-
-        /* KPI 4: feedback rate */
-        el("kpiFbRate").textContent = pctText(t.feedback_rate).replace("%", "");
-        el("kpiFbRateSub").textContent =
-          "일지 " + nfNum(t.entries) + "건 중 응답 " + nfNum(t.entries - num(t.pending_entries)) + "건";
-        if (days > 0 && hasPrev && p.prev_feedback_rate !== null && p.prev_feedback_rate !== undefined) {
-          setDelta(el("deltaFbRate"), makeDelta(p.period_feedback_rate, p.prev_feedback_rate, { points: true }));
-        } else {
-          setDelta(el("deltaFbRate"), null);
-        }
-
-        /* KPI 5: response speed */
-        if (days > 0) {
-          el("kpiSpeedLabel").textContent = "평균 피드백 소요시간 · " + (days === 7 ? "7일" : "30일");
-          el("kpiSpeed").textContent = hoursText(p.avg_response_hours);
-          el("kpiSpeedSub").textContent = winLabel + " 작성 일지 기준 · 일지 → 첫 피드백";
-        } else {
-          el("kpiSpeedLabel").textContent = "평균 피드백 소요시간";
-          el("kpiSpeed").textContent = hoursText(t.avg_response_hours);
-          el("kpiSpeedSub").textContent = "일지 작성 → 첫 피드백 (전체)";
-        }
-
-        /* KPI 6: pending */
-        const over48 = num(t.pending_over_48h);
-        el("kpiPending").textContent = nfNum(t.pending_entries);
-        const pendingSub = el("kpiPendingSub");
-        pendingSub.textContent = "";
-        const overSpan = document.createElement("span");
-        overSpan.className = over48 > 0 ? "warn-text" : "";
-        overSpan.textContent = "48시간 초과 " + nfNum(over48) + "건";
-        pendingSub.appendChild(overSpan);
-        if (num(t.entries) > 0) {
-          pendingSub.appendChild(document.createTextNode(" · 대기율 " + Math.round(num(t.pending_entries) / num(t.entries) * 100) + "%"));
-        }
-        el("pendingCard").className = "kpi-card" + (over48 > 0 ? " alert-card" : "");
-
-        /* KPI 7: mission */
-        el("kpiMission").textContent = pctText(t.mission_rate).replace("%", "");
-        el("kpiMissionSub").textContent =
-          "완료 " + nfNum(t.missions_done) + " / 미션 부여 " + nfNum(t.missions_total);
-
-        /* KPI 8: weekly report */
-        el("kpiReport").textContent = pctText(t.report_week_rate).replace("%", "");
-        el("kpiReportSub").textContent =
-          "이번 주 " + nfNum(t.reports_sent_this_week) + "명 발송" + (t.report_week_key ? " · " + t.report_week_key : "");
-
-        /* KPI 9: push */
-        el("kpiPush").textContent = pctText(t.push_coverage_rate).replace("%", "");
-        el("kpiPushSub").textContent =
-          "선수 " + nfNum(t.push_players) + " · 코치 " + nfNum(t.push_coaches) + " · 기기 " + nfNum(t.push_devices) + "대";
-
-        renderAttention(d);
+        renderRings(d);
         renderFunnel(d);
-        renderActivity(d);
-        renderCharts(d);
-        renderStatusSummary(d);
-        renderTeamTable(d);
-        updateSortArrows();
+        renderTrend(d);
+        renderTeams(d);
+
+        el("footStamp").textContent = "익명 집계 · 개인정보 미포함 · 기준 " + stamp + " KST";
+        movePeriodThumb();
       }
 
       /* ---------- Summary text & CSV ---------- */
       function buildSummary(d) {
         const t = d.totals || {};
         const p = d.period || {};
-        const teams = Array.isArray(d.teams) ? d.teams : [];
+        const teams = sortTeams(Array.isArray(d.teams) ? d.teams : []);
         const days = num(d.days);
         const winLabel = days === 7 ? "최근 7일" : (days === 30 ? "최근 30일" : "전체 기간");
-        const alerts = teams.filter((tm) => teamStatus(tm) === "alert");
-        const pendings = teams.filter((tm) => teamStatus(tm) === "pending");
-        const hasPrev = p.prev_new_users !== null && p.prev_new_users !== undefined;
         const lines = [];
 
-        lines.push("[ONPOINT 관리자 통계] " + (d.generated_at_kst || d.today || "") + " KST · " + winLabel);
+        lines.push("[ONPOINT 통계] " + (d.generated_at_kst || d.today || "") + " KST · " + winLabel);
         lines.push("• 사용자 " + nfNum(t.users) + "명 (코치 " + nfNum(t.coaches) + " · 선수 " + nfNum(t.players) + " · 팀 " + nfNum(t.teams) + ") · 오늘 +" + nfNum(t.joined_today) + "명");
-        lines.push("• 활성화율 " + pctText(t.activation_rate) + " (" + nfNum(t.activated_players) + "/" + nfNum(t.players) + ") · WAU " + nfNum(t.wau_players) + "명 (" + pctText(t.wau_rate) + ") · 2주 연속 " + nfNum(t.retained_2w_players) + "명");
-        lines.push("• 일지 " + nfNum(t.entries) + "건 · 피드백 " + nfNum(t.feedback) + "건 · 응답률 " + pctText(t.feedback_rate) + " · 대기 " + nfNum(t.pending_entries) + "건 (48h+ " + nfNum(t.pending_over_48h) + ") · 평균 응답 " + hoursText(t.avg_response_hours) + "시간");
-        lines.push("• 미션 완료 " + pctText(t.mission_rate) + " (" + nfNum(t.missions_done) + "/" + nfNum(t.missions_total) + ") · 주간리포트 " + pctText(t.report_week_rate) + " (" + nfNum(t.reports_sent_this_week) + "명) · 알림 구독 " + pctText(t.push_coverage_rate) + " (선수 " + nfNum(t.push_players) + "·코치 " + nfNum(t.push_coaches) + "·기기 " + nfNum(t.push_devices) + ")");
-
+        lines.push("• 핵심 건강도: 활성화율 " + pctText(t.activation_rate) + " (" + nfNum(t.activated_players) + "/" + nfNum(t.players) + ") · 피드백 응답률 " + pctText(t.feedback_rate) + " (평균 " + hoursText(t.avg_response_hours) + "시간) · 미션 완료율 " + pctText(t.mission_rate) + " (" + nfNum(t.missions_done) + "/" + nfNum(t.missions_total) + ")");
+        lines.push("• 대기 피드백 " + nfNum(t.pending_entries) + "건 (48h+ " + nfNum(t.pending_over_48h) + ") · 주간 리포트 " + nfNum(t.reports_sent_this_week) + "명 (" + pctText(t.report_week_rate) + ") · 알림 구독 " + nfNum(num(t.push_players) + num(t.push_coaches)) + "명 (" + pctText(t.push_coverage_rate) + ")");
+        lines.push("• 선수 여정: 가입 " + nfNum(t.players) + "명 → 첫 일지 " + nfNum(t.activated_players) + "명 → 최근 7일 " + nfNum(t.wau_players) + "명 → 피드백 수령 " + nfNum(t.feedback_received_players) + "명");
         if (days > 0) {
-          lines.push("");
-          lines.push("[" + winLabel + "] 신규 +" + nfNum(p.new_users) + "명 · 일지 " + nfNum(p.entries) + "건 · 활동 선수 " + nfNum(p.active_players) + "명 · 피드백 " + nfNum(p.feedback) + "건 · 응답률 " + pctText(p.period_feedback_rate) + " · 평균 응답 " + hoursText(p.avg_response_hours) + "시간");
-          if (hasPrev) {
-            lines.push("  이전 동일 기간 대비: 신규 " + signed(num(p.new_users) - num(p.prev_new_users)) + "명 · 일지 " + signed(num(p.entries) - num(p.prev_entries)) + "건 · 활동 선수 " + signed(num(p.active_players) - num(p.prev_active_players)) + "명 · 피드백 " + signed(num(p.feedback) - num(p.prev_feedback)) + "건");
+          let extra = "• " + winLabel + ": 신규 +" + nfNum(p.new_users) + "명 · 일지 " + nfNum(p.entries) + "건 · 활동 선수 " + nfNum(p.active_players) + "명 · 피드백 " + nfNum(p.feedback) + "건 · 응답률 " + pctText(p.period_feedback_rate);
+          if (p.prev_new_users !== null && p.prev_new_users !== undefined) {
+            const diff = num(p.new_users) - num(p.prev_new_users);
+            extra += " (직전 기간 대비 " + (diff > 0 ? "+" : "") + nfNum(diff) + "명)";
           }
+          lines.push(extra);
         }
-
         lines.push("");
-        if (alerts.length || pendings.length) {
-          lines.push("확인 필요: 주의 " + alerts.length + "팀 · 대기 " + pendings.length + "팀 · 48시간 초과 대기 " + nfNum(t.pending_over_48h) + "건");
-          teams.filter((tm) => teamStatus(tm) !== "healthy").forEach((tm) => {
-            lines.push("  - " + safeTeamLabel(tm) + " [" + STATUS_LABEL[teamStatus(tm)] + "] 선수 " + nfNum(tm.players) + " · 7일 일지 " + nfNum(tm.entries_7d) + " · 대기 " + nfNum(tm.pending_entries) + (num(tm.pending_over_48h) > 0 ? " (48h+ " + nfNum(tm.pending_over_48h) + ")" : "") + " · 최근 활동 " + relDay(tm, d.today || ""));
-          });
-        } else {
-          lines.push("모든 팀 정상 · 48시간 초과 대기 0건");
-        }
-
-        lines.push("");
-        lines.push("팀별 현황 (" + teams.length + "팀):");
+        lines.push("팀 현황 (" + teams.length + "팀):");
         teams.forEach((tm) => {
-          lines.push("- " + safeTeamLabel(tm) + " [" + STATUS_LABEL[teamStatus(tm)] + "] 선수 " + nfNum(tm.players) + " · 활성률 " + pctText(tm.activation_rate) + " · 7일 일지 " + nfNum(tm.entries_7d) + " · 응답률 " + pctText(tm.feedback_rate) + " · 대기 " + nfNum(tm.pending_entries) + " · 최근 활동 " + relDay(tm, d.today || ""));
+          lines.push("- " + safeTeamLabel(tm) + " [" + STATUS_LABEL[teamStatus(tm)] + "] 선수 " + nfNum(tm.players) + "명 · " + teamFigure(tm).text + " · 최근 활동 " + relDay(tm, d.today || ""));
         });
         return lines.join("\n");
       }
 
       function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => Promise.resolve(fallbackCopy(text)));
         }
         return Promise.resolve(fallbackCopy(text));
       }
@@ -1497,10 +926,9 @@
         const s = String(v === null || v === undefined ? "" : v);
         return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
       }
-
       function downloadCsv() {
         if (!data) return;
-        const teams = sortedTeams(data);
+        const teams = sortTeams(Array.isArray(data.teams) ? data.teams : []);
         const header = ["팀", "상태", "코치", "선수", "활성선수", "활성률(%)", "7일일지", "피드백응답률(%)", "대기건수", "48시간초과대기", "최근활동일", "최근활동경과일"];
         const rows = teams.map((tm) => [
           safeTeamLabel(tm),
@@ -1526,23 +954,26 @@
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("팀 건강도 CSV를 저장했습니다");
+        showToast("팀 현황 CSV를 저장했습니다");
       }
 
       /* ---------- Load ---------- */
-      let loading = false;
       async function load() {
         if (!key) {
-          showState("전용 링크가 필요합니다", "링크 뒤의 #키가 포함된 전체 주소로 열어 주세요.");
-          return;
+          showError("전용 링크가 필요합니다", "링크 뒤의 #키가 포함된 전체 주소로 열어 주세요.");
+          return false;
         }
         if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
-          showState("설정 파일 오류", "Supabase 연결 정보를 불러오지 못했습니다.");
-          return;
+          showError("설정 파일 오류", "Supabase 연결 정보를 불러오지 못했습니다.");
+          return false;
         }
-        if (loading) return;
+        if (loading) return false;
         loading = true;
-        refreshBtn.disabled = true;
+        const reqDays = currentDays;
+        const hadData = !!data;
+        let ok = false;
+        el("refreshBtn").disabled = true;
+        if (hadData) el("content").classList.add("is-loading");
         try {
           const res = await fetch(cfg.supabaseUrl.replace(/\/$/, "") + "/rest/v1/rpc/onpoint_stats", {
             method: "POST",
@@ -1551,68 +982,94 @@
               "apikey": cfg.supabaseAnonKey,
               "Authorization": "Bearer " + cfg.supabaseAnonKey
             },
-            body: JSON.stringify({ p_key: key, p_days: currentDays })
+            body: JSON.stringify({ p_key: key, p_days: reqDays })
           });
           if (!res.ok) {
             if (res.status === 401 || res.status === 403) {
-              showState("접근할 수 없는 링크입니다", "키가 맞지 않거나 만료되었습니다.");
-              return;
+              if (hadData) showToast("접근할 수 없는 링크입니다");
+              else showError("접근할 수 없는 링크입니다", "키가 맞지 않거나 만료되었습니다.");
+              return false;
             }
             throw new Error("HTTP " + res.status);
           }
           const json = await res.json();
-          if (!json || typeof json !== "object" || !json.totals) {
-            throw new Error("invalid response");
+          if (!json || typeof json !== "object" || !json.totals) throw new Error("invalid response");
+          if (reqDays === currentDays) {
+            render(json);
+            ok = true;
           }
-          render(json);
         } catch (err) {
-          showState("통계를 불러오지 못했습니다", "잠시 뒤 새로고침을 눌러 주세요.");
+          if (!hadData) {
+            showError("통계를 불러오지 못했습니다", "잠시 뒤 새로고침을 눌러 주세요.");
+          } else if (reqDays === currentDays) {
+            showToast("통계를 불러오지 못했습니다");
+            currentDays = num(data.days);
+            syncPeriodButtons();
+            movePeriodThumb();
+          }
         } finally {
           loading = false;
-          refreshBtn.disabled = false;
+          el("refreshBtn").disabled = false;
+          el("content").classList.remove("is-loading");
         }
+        if (reqDays !== currentDays && key) load();
+        return ok;
       }
 
+      /* ---------- Events ---------- */
       document.querySelectorAll(".seg-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const nextDays = Number(btn.dataset.days || 0);
           if (nextDays === currentDays) return;
           currentDays = nextDays;
-          document.querySelectorAll(".seg-btn").forEach((b) => {
-            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-          });
+          syncPeriodButtons();
+          movePeriodThumb();
           load();
         });
       });
 
-      document.querySelectorAll("#healthTable th button").forEach((btn) => {
+      document.querySelectorAll("#chartToggle button").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const k = btn.dataset.sort;
-          if (sortKey === k) {
-            sortDir = sortDir === "asc" ? "desc" : "asc";
-          } else {
-            sortKey = k;
-            sortDir = (k === "label" || k === "status") ? "asc" : "desc";
-          }
-          if (data) {
-            renderTeamTable(data);
-            updateSortArrows();
-          }
+          const next = btn.dataset.chart;
+          if (next === currentChart) return;
+          currentChart = next;
+          document.querySelectorAll("#chartToggle button").forEach((b) => {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          if (data) renderTrend(data);
         });
       });
 
-      refreshBtn.addEventListener("click", () => {
-        load().then(() => { if (data) showToast("최신 데이터로 새로고침했습니다"); });
+      document.querySelectorAll("#sortToggle button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.dataset.sort;
+          if (next === currentSort) return;
+          currentSort = next;
+          document.querySelectorAll("#sortToggle button").forEach((b) => {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          if (data) renderTeams(data);
+        });
       });
 
-      copyBtn.addEventListener("click", () => {
+      el("refreshBtn").addEventListener("click", async () => {
+        const ok = await load();
+        if (ok) showToast("최신 데이터로 새로고침했습니다");
+      });
+
+      el("copyBtn").addEventListener("click", () => {
         if (!data) return;
         copyText(buildSummary(data)).then((ok) => {
           showToast(ok ? "요약을 복사했습니다" : "복사에 실패했습니다");
         });
       });
 
-      csvBtn.addEventListener("click", downloadCsv);
+      el("csvBtn").addEventListener("click", downloadCsv);
+
+      window.addEventListener("resize", movePeriodThumb);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(movePeriodThumb).catch(() => {});
+      }
 
       load();
     })();
