@@ -1,6 +1,6 @@
 /* ONPOINT service worker — network-first for fresh app code, cache fallback when offline. */
-const CACHE_NAME = 'onpoint-shell-v2';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'onpoint-shell-v29';
+const SHELL = ['./', './index.html', './manifest.json', './supabase.js', './config.js', './poster.webp', './turf.webp', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
