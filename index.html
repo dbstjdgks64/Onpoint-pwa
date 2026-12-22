@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ONPOINT · 축구 훈련 일지</title>
 <meta name="description" content="유소년 축구 훈련 일지, 코치 피드백, 미션 체크, 성장 리포트를 한 곳에서.">
-<meta name="theme-color" content="#0A1511">
+<meta name="theme-color" content="#0F172A">
 <meta name="color-scheme" content="light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2721,8 +2721,366 @@
   .m-list b { display: block; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; } .m-list small { display: block; font-size: 14px; line-height: 1.45; color: var(--quiet); margin-top: 2px; }
   .m-list li.done b { color: var(--quiet); text-decoration: line-through; }
 
-  .fresh { font-size: 14px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: #DC2F3E; margin-bottom: -4px; }
+  .fresh { font-size: 14px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: #B91C1C; margin-bottom: -4px; }
   #entries-list .entry-top { align-items: flex-start; } #entries-list .entry-actions { margin: -8px -10px -8px 0; flex: none; }
+
+  /* =====================================================================
+     v31 PRO ANALYTICS THEME — White + Deep Blue + Slate, sharp radii
+     ===================================================================== */
+  :root {
+    color-scheme: light;
+    --ground: #F8FAFC;
+    --card: #FFFFFF;
+    --fill: #F1F5F9;
+    --fill-2: #E2E8F0;
+    --text: #0F172A;
+    --body: #334155;
+    --quiet: #64748B;
+    --faint: #64748B;
+    --key: #1D4ED8;
+    --key-deep: #1D4ED8;
+    --key-dark: #1E3A8A;
+    --key-bright: #2563EB;
+    --on-key: #FFFFFF;
+    --tint: #EFF6FF;
+    --tint-2: #DBEAFE;
+    --green: #047857;
+    --amber: #B45309;
+    --red: #B91C1C;
+    --line: #E2E8F0;
+    --line-soft: #EEF2F7;
+    --line-red: #BFDBFE;
+    --chart-grid: #E2E8F0;
+    --chart-axis: #CBD5E1;
+    --chart-line: #1D4ED8;
+  }
+  body {
+    background: var(--ground);
+    background-image: none;
+    color: var(--text);
+    letter-spacing: -.005em;
+  }
+  .wrap { gap: 12px; }
+
+  /* Typography: tighter, analytic hierarchy */
+  .card-title { font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
+  .ob-q, .coach-head, .wz-q { font-weight: 800; letter-spacing: -.03em; }
+  .ob-q { font-size: 24px; }
+  .coach-head { font-size: 22px; }
+  .sheet-title, .sheet-section-title { font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+  .field-label, #form-card .field-label, #feedback-sheet .field-label {
+    font-size: 13px; font-weight: 600; color: #475569; letter-spacing: .02em;
+  }
+  #form-card .step-title, #form-card .skill-title {
+    font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -.01em;
+  }
+  .skill-hint { font-size: 12px; font-weight: 500; color: var(--quiet); }
+  .tab-btn, .tab-btn.active, .seg2 button, .mode-btn { font-weight: 700; letter-spacing: -.01em; }
+
+  /* Surfaces: flat, hairline, sharp corners */
+  .card, .entry, .player-card, .hero, .news, .ask > div { border-radius: 14px; }
+  .card, .entry, .player-card {
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+  }
+  .card { padding: 18px; gap: 14px; }
+  .entry, .player-card { padding: 16px; }
+  .hero { border-radius: 16px; }
+  .sheet { border-radius: 16px 16px 0 0; }
+  .ask > div { border-radius: 16px; }
+  #form-card { border-radius: 0; border: 0; box-shadow: none; }
+
+  /* Controls: 10px radius, solid deep blue */
+  .btn-main, #report-copy-btn, .fb-foot .btn-main {
+    background: #1D4ED8;
+    background-image: none;
+    box-shadow: none;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .btn-main:active, #report-copy-btn:active { background: #1E40AF; }
+  .btn-ghost, .btn-card, .pill, .score-btn, .pos-grid .pill, .mode-btn,
+  .board-tool, .board-field-btn, .trend-tabs button, .m-do, .system-banner-btn {
+    background: #FFFFFF;
+    background-image: none;
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px #CBD5E1;
+    border-radius: 10px;
+  }
+  .btn-ghost, .btn-card { font-weight: 600; }
+  .pill.active, .score-btn.active, .mode-btn.active, .pos-grid .pill.active,
+  .board-tool.active, .board-field-btn.active, .trend-tabs button.active {
+    background: #1D4ED8;
+    background-image: none;
+    color: #FFFFFF;
+    box-shadow: none;
+  }
+  .pos-grid .pill.active .pos-name { color: rgba(255, 255, 255, .9); }
+  .score-btn, .skill-btn { border-radius: 8px; }
+  .skill-btn.upto { background: #DBEAFE; color: #1D4ED8; box-shadow: inset 0 0 0 1px #BFDBFE; }
+  .go button, .go .match {
+    border-radius: 12px;
+    font-weight: 700;
+    background: #1D4ED8;
+    background-image: none;
+    color: #FFFFFF;
+    box-shadow: none;
+  }
+  .go .match { background: #0F172A; }
+
+  /* Inputs */
+  .input, .textarea, .copy-box {
+    background: #FFFFFF !important;
+    color: var(--text) !important;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  .input:focus, .textarea:focus, .copy-box.select-box:focus {
+    border-color: #1D4ED8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, .14);
+  }
+  .input::placeholder, .textarea::placeholder { color: #94A3B8; }
+  .sel {
+    background-color: #FFFFFF !important;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    box-shadow: none;
+    font-weight: 600;
+  }
+  .sel:focus-visible { outline: 2px solid #2563EB; outline-offset: 1px; }
+
+  /* Badges & tags: squared with hairline */
+  .badge { border-radius: 6px; font-weight: 600; letter-spacing: 0; }
+  .badge.green { background: #ECFDF5; color: #047857; box-shadow: inset 0 0 0 1px #A7F3D0; }
+  .badge.amber { background: #FFFBEB; color: #B45309; box-shadow: inset 0 0 0 1px #FDE68A; }
+  .badge.red { background: #FEF2F2; color: #B91C1C; box-shadow: inset 0 0 0 1px #FECACA; }
+  .badge.red-soft { background: #EFF6FF; color: #1D4ED8; box-shadow: inset 0 0 0 1px #BFDBFE; }
+  .badge.kind-team { background: #EFF6FF; color: #1D4ED8; box-shadow: inset 0 0 0 1px #DBEAFE; }
+  .badge.kind-solo { background: #F1F5F9; color: #334155; box-shadow: inset 0 0 0 1px #E2E8F0; }
+  .badge.kind-game { background: #0F172A; color: #FFFFFF; box-shadow: none; }
+  .badge.kind-practice { background: #E2E8F0; color: #475569; box-shadow: none; }
+  .badge.cond-1 { background: #FEF2F2; color: #B91C1C; box-shadow: inset 0 0 0 1px #FECACA; }
+  .badge.cond-2 { background: #FFFBEB; color: #B45309; box-shadow: inset 0 0 0 1px #FDE68A; }
+  .badge.cond-3 { background: #F1F5F9; color: #475569; box-shadow: inset 0 0 0 1px #E2E8F0; }
+  .badge.cond-4 { background: #EFF6FF; color: #1D4ED8; box-shadow: inset 0 0 0 1px #BFDBFE; }
+  .badge.cond-5 { background: #ECFDF5; color: #047857; box-shadow: inset 0 0 0 1px #A7F3D0; }
+  .cond-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 5px; flex: none; }
+
+  /* Condition 1–5: numeric score + segmented meter (replaces smiley faces) */
+  #cond-group { gap: 6px; }
+  #cond-group .score-btn, #form-card #cond-group .score-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 5px; min-height: 72px; padding: 8px 0 7px;
+    background: #FFFFFF;
+    box-shadow: inset 0 0 0 1px #CBD5E1;
+    border-radius: 10px;
+    color: var(--body);
+  }
+  .cond-num { font-size: 19px; font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+  .cond-bar { display: flex; align-items: center; gap: 2px; height: 4px; }
+  .cond-bar i { display: block; width: 7px; height: 4px; border-radius: 1px; background: #E2E8F0; }
+  .cond-bar i.on { background: #94A3B8; }
+  .cond-label { font-size: 12px; font-weight: 600; line-height: 1.1; color: var(--quiet); letter-spacing: 0; }
+  #cond-group .score-btn.active, #form-card #cond-group .score-btn.active {
+    background: #EFF6FF;
+    box-shadow: inset 0 0 0 1.5px #1D4ED8;
+  }
+  #cond-group .score-btn.active .cond-num,
+  #cond-group .score-btn.active .cond-label { color: #1D4ED8; }
+  #cond-group .score-btn.active .cond-bar i.on { background: #1D4ED8; }
+  #form-card.unpicked #cond-group .score-btn.active {
+    background: #F8FAFC; box-shadow: inset 0 0 0 1px #CBD5E1;
+  }
+  #form-card.unpicked #cond-group .score-btn.active .cond-num,
+  #form-card.unpicked #cond-group .score-btn.active .cond-label { color: var(--quiet); }
+  #form-card.unpicked #cond-group .score-btn.active .cond-bar i.on { background: #CBD5E1; }
+
+  /* Role selection */
+  .role-pick {
+    background: #FFFFFF; color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    min-height: 84px; padding: 14px 16px; margin-bottom: 10px;
+    gap: 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+  }
+  .role-pick:active { background: #EFF6FF; border-color: #BFDBFE; }
+  .role-pick .role-pick-ic {
+    width: 46px; height: 46px; border-radius: 10px;
+    background: #EFF6FF; color: #1D4ED8;
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+  }
+  .role-pick .role-pick-ic svg {
+    width: 24px; height: 24px; fill: none; stroke: currentColor;
+    stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .role-pick .role-pick-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .role-pick b { font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
+  .role-pick .role-pick-text span { font-size: 13px; font-weight: 500; color: var(--quiet); line-height: 1.4; }
+  .role-pick .role-pick-go { display: inline-flex; color: #94A3B8; flex: none; }
+  .role-pick .role-pick-go svg {
+    width: 18px; height: 18px; fill: none; stroke: currentColor;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* Gate buttons over the poster */
+  .gate-pick, .gate-pick.player, .gate-pick.coach { border-radius: 12px; letter-spacing: -.01em; }
+  .gate-pick.player { background: #FFFFFF; color: #0F172A; }
+  .gate-pick.coach {
+    background: rgba(15, 23, 42, .55);
+    border: 1px solid rgba(255, 255, 255, .55);
+    color: #FFFFFF;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .gate-how {
+    font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .72);
+    text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .28); padding-bottom: 2px;
+  }
+  #intro, .gate-full, .shot { background: #0F172A; }
+  #intro::after, .gate-full::after {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0) 52%, rgba(15, 23, 42, .78) 84%, #0F172A 97%);
+  }
+  #intro i, .gate-full > i { filter: saturate(.88) contrast(1.03); }
+
+  /* Bottom navigation */
+  .tabs { background: rgba(255, 255, 255, .96); border-top: 1px solid var(--line); }
+  .tab-btn, .tab-btn.active { border-radius: 8px; color: #64748B; }
+  .tab-btn { font-size: 12px; font-weight: 600; min-height: 52px; gap: 2px; }
+  .tab-btn .glyph { width: 22px; height: 22px; }
+  .tab-btn.active { color: #1D4ED8; box-shadow: inset 0 2px 0 0 #1D4ED8; }
+  .tab-btn.active .glyph { color: #1D4ED8; }
+
+  /* Hero blocks */
+  .hero { border: 1px solid rgba(255, 255, 255, .10); box-shadow: 0 8px 20px rgba(15, 23, 42, .16); }
+  #player-tab-write .hero.pitch { background: linear-gradient(160deg, #0F172A 0%, #1E3A8A 100%); }
+  #player-tab-write .hero.pitch::before {
+    background:
+      linear-gradient(180deg, rgba(15, 23, 42, .18) 0%, rgba(15, 23, 42, .72) 54%, #0F172A 100%),
+      var(--turf) 40% 27% / 165% auto no-repeat;
+    opacity: 1;
+  }
+  #view-coach-app .hero.pitch {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+    border-radius: 14px;
+  }
+  .hero-ovr { font-family: "Saira Extra Condensed", "Pretendard Variable", Pretendard, sans-serif; letter-spacing: 0; }
+  .hero-skill i::after { background: #93C5FD; }
+  .streak-pill { border-radius: 8px; }
+  .hero .streak-pill { background: rgba(15, 23, 42, .5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+  #view-coach-app .streak-pill { background: #EFF6FF; color: #1D4ED8; box-shadow: inset 0 0 0 1px #BFDBFE; }
+  .invite-box { border-radius: 10px; }
+  #view-coach-app .invite-box { background: #F1F5F9; border: 1px solid var(--line); }
+  #view-coach-app .invite-code { font-size: 36px; color: #1E3A8A; }
+  .invite-card, .player-info-card, .stat-tile, .axis-tile, .mini-stat, .entry-block,
+  .coach-note, .rx-box, .empty, .drill-line, .coach-wait, .crow-said, .fbv, .news {
+    border-radius: 10px;
+  }
+  .fbv { border-radius: 12px; background: #F8FAFC; border: 1px solid #DBEAFE; padding: 16px 16px 4px; }
+  .fbv-row { border-top-color: #E2E8F0; }
+  .fbv-state { border-radius: 6px; }
+  .fbv-state.done { background: #ECFDF5; color: #047857; box-shadow: inset 0 0 0 1px #A7F3D0; }
+  .fbv-say { font-size: 17px; letter-spacing: -.02em; }
+  .news { background: #1E3A8A; border-radius: 12px; }
+  .news b { font-size: 16px; }
+
+  /* Reminder card (내가 받은 피드백) */
+  #p-remind-box { border-radius: 14px; padding: 18px; gap: 6px; }
+  #p-remind-box .remind-kicker { color: #475569; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+  #p-remind-box .remind-kicker .glyph { color: #1D4ED8; }
+  #p-remind-box .remind-line { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); letter-spacing: -.01em; }
+  #p-remind-box .remind-sub { font-size: 14px; line-height: 1.5; color: var(--quiet); }
+  #p-remind-box .mission-remind-text { font-size: 17px; }
+
+  /* Tabular numerals for stats, dates, scores */
+  .stat-big, .axis-value, .mini-num, .hero-ovr, .hero-skill b, .board-score .nums,
+  .invite-code, .invite-card-code, .entry-date, .cond-num, .cal-day, .badge,
+  .ev-scores dd, .gist dd, .stat-unit, .mini-unit {
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-big { letter-spacing: -.03em; }
+  .bar-track { border-radius: 4px; height: 6px; background: #E2E8F0; }
+  .bar-fill { border-radius: 4px; background: #1D4ED8; }
+
+  /* Calendar / result marks */
+  .cal-res.green, .board-score .res b.green { background: #047857; color: #FFFFFF; }
+  .cal-res.amber, .board-score .res b.amber { background: #B45309; color: #FFFFFF; }
+  .cal-res.red, .board-score .res b.red { background: #B91C1C; color: #FFFFFF; }
+  .cal-day { border-radius: 8px; }
+  .cal-day.today { background: #EFF6FF; color: #1D4ED8; box-shadow: inset 0 0 0 1px #BFDBFE; }
+  .cal-empty { width: 6px; height: 6px; border-radius: 50%; border: 0; background: #CBD5E1; }
+  .cal-mark { width: 26px; height: 26px; }
+  .cal-mark svg { width: 24px; height: 24px; }
+  .board-score { border-radius: 10px; }
+  .board-score .res b { border-radius: 6px; }
+
+  /* Mission controls */
+  .m-do { border-radius: 8px; }
+  .m-do.done { background: #ECFDF5; color: #047857; box-shadow: inset 0 0 0 1px #A7F3D0; }
+  .m-do:focus-visible { outline: 2px solid #2563EB; outline-offset: 1px; }
+  .more-report > summary { border-radius: 10px; font-size: 15px; }
+  .toast {
+    background: #0F172A; color: #FFFFFF; border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .28);
+    font-size: 14px; font-weight: 600; letter-spacing: -.01em;
+  }
+
+  /* Segmented controls */
+  .seg2 { border-radius: 10px; background: #E2E8F0; padding: 3px; gap: 3px; }
+  .seg2 button { border-radius: 8px; font-size: 15px; min-height: 44px; }
+  .seg2 button.active { background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+  .seg2 button.active b { color: #1D4ED8; }
+
+  /* Onboarding & login screens */
+  .ob-help { font-size: 14px; color: #64748B; margin-bottom: 22px; }
+  .ob-form .input { border-radius: 10px; border-color: #CBD5E1; }
+  .ob-form .code-input { font-family: "Saira Extra Condensed", "Pretendard Variable", Pretendard, sans-serif; letter-spacing: .08em; }
+  .ob-form .pos-grid .pill { border-radius: 10px; }
+  .to-other { color: #64748B; font-size: 14px; }
+  .to-other b { color: #1D4ED8; }
+  .acc label { font-size: 14px; font-weight: 600; color: #334155; }
+  .pw-wrap button { font-size: 14px; color: #1D4ED8; }
+
+  /* Form wizard chrome */
+  .wz-bar i { height: 4px; border-radius: 2px; background: #E2E8F0; }
+  .wz-bar i.on { background: #1D4ED8; }
+  .wz-help { font-size: 14px; color: #64748B; }
+  .wz-foot .btn-main, .wz-foot .btn-ghost { border-radius: 10px; }
+  #form-card .step-num { border-radius: 6px; }
+  .step-num-input button { border-radius: 8px; background: #EFF6FF; color: #1D4ED8; }
+  #drill-group .pill .glyph { color: #475569; }
+  .pill.active .glyph { color: #FFFFFF; }
+
+  /* Tactics board */
+  .board-tool { border-radius: 10px; }
+  .board-field-toggle { border-radius: 10px; }
+  .board-field-btn { border-radius: 8px; }
+  .board-actions .btn-main, .board-actions .btn-ghost { border-radius: 10px; }
+
+  /* Empty states */
+  .empty-icon { color: #94A3B8; }
+  .empty-title { font-size: 15px; }
+  .empty-sub { font-size: 13px; }
+
+  /* Calm interactions (no bubbly scale bounce) */
+  .pill:active, .score-btn:active, .btn-main:active, .btn-ghost:active, .btn-card:active,
+  .mode-btn:active, .tab-btn:active, .role-pick:active, .go button:active,
+  .gate-pick:active, .player-card:active, .board-tool:active { transform: none; }
+
+
+  /* v31 fixes: wizard condition selector as 5-across segmented meter; borderless full-screen auth cards */
+  #form-card #cond-group { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  #form-card #cond-group .score-btn {
+    flex-direction: column; justify-content: center; gap: 5px;
+    min-height: 76px; padding: 8px 0 7px; border-radius: 10px;
+    font-size: 16px; font-weight: 700;
+  }
+  #view-player-onboarding > .card,
+  #view-coach-onboarding > .card,
+  #view-login > .card,
+  #view-role > .card { border: 0; box-shadow: none; border-radius: 0; }
 </style>
 </head>
 <body>
@@ -2801,14 +3159,14 @@
     <i aria-hidden="true"></i>
     <h1 class="mark" aria-label="ONPOINT"><b>ON</b><b>POINT</b></h1>
     <div class="gate-low">
-    <button type="button" class="gate-pick player" id="gate-join">처음이에요</button>
+    <button type="button" class="gate-pick player" id="gate-join">신규 등록</button>
     <button type="button" class="gate-pick coach" id="gate-login">로그인</button>
-    <div class="gate-links"><button type="button" class="gate-how" id="gate-how">앱처럼 설치하는 방법</button></div>
+    <div class="gate-links"><button type="button" class="gate-how" id="gate-how">앱 설치 안내</button></div>
     <details class="gate-install" id="gate-install-card">
-      <summary>폰에 앱처럼 설치하는 법</summary>
+      <summary>홈 화면 설치 안내</summary>
       <ul class="install-list">
-        <li><strong>아이폰:</strong> 사파리 아래 공유 버튼 → 홈 화면에 추가</li>
-        <li><strong>안드로이드:</strong> 크롬 오른쪽 위 ⋮ → 앱 설치</li>
+        <li><strong>iPhone · Safari:</strong> 공유 → 홈 화면에 추가</li>
+        <li><strong>Android · Chrome:</strong> ⋮ → 앱 설치</li>
       </ul>
       <button type="button" class="btn-card hidden" data-install-btn>
         <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
@@ -2822,7 +3180,7 @@
   <div id="view-loading" class="hidden">
     <section class="card loading-card">
       <span class="loading-spinner" aria-hidden="true"></span>
-      <p class="quiet-line" id="loading-text">ONPOINT를 불러오고 있어요…</p>
+      <p class="quiet-line" id="loading-text">ONPOINT 불러오는 중…</p>
     </section>
   </div>
 
@@ -2833,18 +3191,18 @@
         <img class="hero-pic" src="icon-192.png" alt="">
         <div>
           <h1 class="hero-title">ONPOINT</h1>
-          <p class="hero-sub">연결을 확인해 주세요</p>
+          <p class="hero-sub">연결 상태 확인</p>
         </div>
       </div>
     </section>
     <section class="card">
-      <h2 class="card-title">잠시 연결하지 못했어요</h2>
+      <h2 class="card-title">연결 오류가 발생했습니다</h2>
       <p class="quiet-line" id="error-message" role="alert"></p>
       <button type="button" class="btn-main" id="error-retry-btn">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
-        <span>다시 시도</span>
+        <span>재시도</span>
       </button>
-      <button type="button" class="btn-ghost" id="error-gate-btn">처음 화면으로</button>
+      <button type="button" class="btn-ghost" id="error-gate-btn">초기 화면으로</button>
     </section>
   </div>
 
@@ -2856,13 +3214,13 @@
           <img class="hero-pic" src="icon-192.png" alt="">
           <div>
             <h1 class="hero-title onboard-title">ONPOINT</h1>
-            <p class="hero-sub">선수 프로필 만들기</p>
+            <p class="hero-sub">선수 프로필 등록</p>
           </div>
         </div>
       </div>
       <div class="onboard-lead">
-        <p class="onboard-headline">내 선수 프로필을 만들고<br>첫 훈련을 기록해 보세요.</p>
-        <p class="onboard-desc">코치님이 알려준 초대 코드를 입력하면 담당 코치와 바로 연결돼요.</p>
+        <p class="onboard-headline">선수 프로필을 등록하고<br>첫 훈련을 기록하세요.</p>
+        <p class="onboard-desc">코치에게 발급받은 초대 코드로 담당 코치와 연결됩니다.</p>
       </div>
     </section>
 
@@ -2885,8 +3243,8 @@
         <p class="form-hint" id="pob-code-hint" style="margin-top:12px;text-align:center;"></p>
       </div>
       <div data-ob="4"><form class="acc" id="pob-acc-form" novalidate>
-          <label>아이디<input class="input" id="pob-id" type="text" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="영어와 숫자 4글자 이상"></label>
-          <label>비밀번호<span class="pw-wrap"><input class="input" id="pob-pw" type="password" maxlength="72" autocomplete="new-password" placeholder="6글자 이상"><button type="button" data-peek="pob-pw">보기</button></span></label>
+          <label>아이디<input class="input" id="pob-id" type="text" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="아이디 (영문·숫자 4~20자)"></label>
+          <label>비밀번호<span class="pw-wrap"><input class="input" id="pob-pw" type="password" maxlength="72" autocomplete="new-password" placeholder="6자 이상"><button type="button" data-peek="pob-pw">보기</button></span></label>
           <button type="submit" hidden></button>
         </form></div>
       <input id="pob-birthdate" type="hidden"><input id="pob-team" type="hidden"><input id="pob-number" type="hidden">
@@ -2901,12 +3259,20 @@
   <div id="view-role" class="hidden">
     <section class="card ob-form">
       <div class="ob-top"><button type="button" class="icon-btn" id="role-back-btn" aria-label="뒤로"><svg class="glyph" style="width:24px;height:24px;" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button></div>
-      <h1 class="ob-q">선수예요, 코치예요?</h1>
-      <p class="ob-help">누르면 바로 넘어가요.</p>
-      <button type="button" class="role-pick" id="gate-player-btn"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6 6 13 2 28l10 3 2-5v32h36V26l2 5 10-3-4-15L42 6q-10 9-20 0Z" fill="#2560F5"/><path d="M22 6q10 9 20 0l3 1.400q-13 12-26 0Z" fill="#fff"/></svg><span><b>선수</b><span>훈련과 경기를 기록해요</span></span></button>
-      <button type="button" class="role-pick" id="gate-coach-btn"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 26h32v10H44a16 16 0 1 1-18-10Z" fill="#101915"/><circle cx="28" cy="42" r="6" fill="#fff"/><path d="M40 18V8M50 19l5-8M30 19l-5-8" stroke="#101915" stroke-width="4"/></svg><span><b>코치</b><span>선수 기록을 보고 피드백해요</span></span></button>
+      <h1 class="ob-q">역할 선택</h1>
+      <p class="ob-help">이용할 역할을 선택하세요.</p>
+      <button type="button" class="role-pick" id="gate-player-btn">
+        <span class="role-pick-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4 4.5 6 3 10l3 1v8.5h12V11l3-1-1.5-4L15 4c-1 2.2-2.4 3.2-3 3.2S10 6.2 9 4Z"/><path d="M9 4c1 2.2 2.4 3.2 3 3.2s2-1 3-3.2"/></svg></span>
+        <span class="role-pick-text"><b>선수</b><span>훈련·경기 일지 · 성장 리포트</span></span>
+        <span class="role-pick-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <button type="button" class="role-pick" id="gate-coach-btn">
+        <span class="role-pick-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v2H9z"/><path d="m9 13 2 2 4-4.5"/><path d="M9 18h6"/></svg></span>
+        <span class="role-pick-text"><b>코치</b><span>선수 일지 검토 · 피드백 · 주간 리포트</span></span>
+        <span class="role-pick-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
       <div class="ob-gap"></div>
-      <button type="button" class="to-other" id="role-to-login" style="margin-top:auto;">이미 가입했나요? <b>로그인</b></button>
+      <button type="button" class="to-other" id="role-to-login" style="margin-top:auto;">기존 계정으로 <b>로그인</b></button>
     </section>
   </div>
 
@@ -2915,16 +3281,16 @@
     <section class="card ob-form">
       <div class="ob-top"><button type="button" class="icon-btn" id="login-back-btn" aria-label="뒤로"><svg class="glyph" style="width:24px;height:24px;" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button></div>
       <h1 class="ob-q">로그인</h1>
-      <p class="ob-help">가입할 때 만든 아이디와 비밀번호를 적어 주세요.</p>
+      <p class="ob-help">등록한 아이디와 비밀번호를 입력하세요.</p>
       <form class="acc" id="login-acc-form" novalidate>
-          <label>아이디<input class="input" id="login-id" type="text" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="영어와 숫자 4글자 이상"></label>
-          <label>비밀번호<span class="pw-wrap"><input class="input" id="login-pw" type="password" maxlength="72" autocomplete="current-password" placeholder="6글자 이상"><button type="button" data-peek="login-pw">보기</button></span></label>
+          <label>아이디<input class="input" id="login-id" type="text" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="아이디 (영문·숫자 4~20자)"></label>
+          <label>비밀번호<span class="pw-wrap"><input class="input" id="login-pw" type="password" maxlength="72" autocomplete="current-password" placeholder="6자 이상"><button type="button" data-peek="login-pw">보기</button></span></label>
           <button type="submit" hidden></button>
         </form>
       <p class="form-error hidden" id="login-error" role="alert"></p>
       <div class="ob-gap"></div>
       <button type="button" class="btn-main" id="login-btn"><span>로그인</span></button>
-      <button type="button" class="to-other" id="login-to-join">처음이에요? <b>가입하기</b></button>
+      <button type="button" class="to-other" id="login-to-join">계정이 없으신가요? <b>신규 등록</b></button>
     </section>
   </div>
 
@@ -2936,13 +3302,13 @@
           <img class="hero-pic" src="icon-192.png" alt="">
           <div>
             <h1 class="hero-title onboard-title">ONPOINT</h1>
-            <p class="hero-sub">코치 프로필 만들기</p>
+            <p class="hero-sub">코치 프로필 등록</p>
           </div>
         </div>
       </div>
       <div class="onboard-lead">
-        <p class="onboard-headline">우리 팀 선수들의 일지를<br>한 곳에서 확인하고 피드백해요.</p>
-        <p class="onboard-desc">프로필을 만들면 선수에게 공유할 6자리 초대 코드가 자동으로 발급돼요.</p>
+        <p class="onboard-headline">선수 일지를 한곳에서<br>검토하고 피드백하세요.</p>
+        <p class="onboard-desc">프로필을 등록하면 선수용 초대 코드가 자동 발급됩니다.</p>
       </div>
     </section>
 
@@ -2952,8 +3318,8 @@
       <p class="ob-help" id="cob-help"></p>
       <div data-ob="1"><input class="input" id="cob-name" type="text" maxlength="20" autocomplete="name" placeholder="예: 박영서" aria-label="코치 이름"></div>
       <div data-ob="2"><form class="acc" id="cob-acc-form" novalidate>
-          <label>아이디<input class="input" id="cob-id" type="text" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="영어와 숫자 4글자 이상"></label>
-          <label>비밀번호<span class="pw-wrap"><input class="input" id="cob-pw" type="password" maxlength="72" autocomplete="new-password" placeholder="6글자 이상"><button type="button" data-peek="cob-pw">보기</button></span></label>
+          <label>아이디<input class="input" id="cob-id" type="text" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="아이디 (영문·숫자 4~20자)"></label>
+          <label>비밀번호<span class="pw-wrap"><input class="input" id="cob-pw" type="password" maxlength="72" autocomplete="new-password" placeholder="6자 이상"><button type="button" data-peek="cob-pw">보기</button></span></label>
           <button type="submit" hidden></button>
         </form></div>
       <input id="cob-team" type="hidden"><input id="cob-age" type="hidden">
@@ -2982,10 +3348,10 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈</span>
       </button>
       <button type="button" class="tab-btn" data-player-tab="notes" role="tab" aria-selected="false">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg><span>내 기록</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg><span>기록</span>
       </button>
       <button type="button" class="tab-btn" data-player-tab="report" role="tab" aria-selected="false">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg><span>내 성장</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg><span>성장 분석</span>
       </button>
     </div>
 
@@ -3009,8 +3375,8 @@
         </div>
         <div class="hero-skills hidden" id="p-hero-skills"></div>
         <div class="go">
-          <button type="button" id="go-training"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#fff" stroke="#0F172A" stroke-width="1.8"/><path d="m16 10.5 5.200 3.800-2 6.200h-6.400l-2-6.200Z" fill="#0F172A"/><path d="M16 10.500V4M21.200 14.300l6.300-2M19.200 20.500l3.900 5.300M12.800 20.500l-3.900 5.300M10.800 14.300l-6.300-2" stroke="#0F172A" stroke-width="1.600"/></svg><span id="go-training-text">훈련 기록하기</span></button>
-          <button type="button" class="match" id="go-match"><svg viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0ZM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 15v4M8 20.500h8"/></svg><span>경기 기록하기</span></button>
+          <button type="button" id="go-training"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#fff" stroke="#0F172A" stroke-width="1.8"/><path d="m16 10.5 5.200 3.800-2 6.200h-6.400l-2-6.200Z" fill="#0F172A"/><path d="M16 10.500V4M21.200 14.300l6.300-2M19.200 20.500l3.900 5.300M12.800 20.500l-3.900 5.300M10.800 14.300l-6.300-2" stroke="#0F172A" stroke-width="1.600"/></svg><span id="go-training-text">훈련 기록</span></button>
+          <button type="button" class="match" id="go-match"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M12 4v15"/><path d="M6.5 9h2.5M6.5 13h2.5M15 9h2.5M15 13h2.5"/></svg><span>경기 기록</span></button>
         </div>
       </section>
 
@@ -3019,9 +3385,9 @@
       <section class="card remind-box" id="p-remind-box">
           <div class="remind-kicker">
             <svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-bell"></use></svg>
-            <span id="p-remind-title">지난번에 적은 것</span>
+            <span id="p-remind-title">내가 받은 피드백</span>
           </div>
-          <div class="remind-line" id="p-remind-received">첫 기록을 남기면 다음 훈련 때 여기서 다시 보여 줘요</div>
+          <div class="remind-line" id="p-remind-received">첫 일지를 저장하면 받은 피드백과 느낀 점이 여기에 표시됩니다</div>
           <div class="remind-sub hidden" id="p-remind-self"></div>
           <div class="mission-remind hidden" id="p-mission-remind"></div>
       </section>
@@ -3073,7 +3439,7 @@
             </div>
           </div>
           <div class="step-block" data-step="2">
-            <div class="step-head"><span class="step-title">오늘 한 훈련</span></div>
+            <div class="step-head"><span class="step-title">훈련 세션</span></div>
             <div class="pill-group" id="drill-group">
               <button type="button" class="pill" data-val="웜업"><svg class="glyph" aria-hidden="true"><use href="#glyph-d0"></use></svg>웜업</button>
               <button type="button" class="pill" data-val="론도"><svg class="glyph" aria-hidden="true"><use href="#glyph-d1"></use></svg>론도</button>
@@ -3084,26 +3450,26 @@
               <button type="button" class="pill" data-val="세트피스"><svg class="glyph" aria-hidden="true"><use href="#glyph-d6"></use></svg>세트피스</button>
               <button type="button" class="pill" data-val="피지컬"><svg class="glyph" aria-hidden="true"><use href="#glyph-d7"></use></svg>피지컬</button>
             </div>
-            <textarea class="textarea" id="f-training" placeholder="다른 훈련은 직접 적어도 돼요"></textarea>
+            <textarea class="textarea" id="f-training" placeholder="그 외 훈련은 직접 입력"></textarea>
           </div>
           <div data-step="2">
             <label class="field-label" for="f-min">훈련한 시간(분)</label>
             <input class="input" id="f-min" type="number" min="0" max="180" inputmode="numeric" placeholder="예: 90">
           </div>
           <div class="step-block" data-step="3">
-            <div class="step-head"><span class="step-title">오늘 배운 것</span></div>
-            <textarea class="textarea" id="f-received" placeholder="코치님이 알려준 것이나 스스로 알게 된 것"></textarea>
+            <div class="step-head"><span class="step-title">배운 점</span></div>
+            <textarea class="textarea" id="f-received" placeholder="코치 피드백 또는 새로 알게 된 점"></textarea>
           </div>
           <div class="step-block" data-step="3">
-            <div class="step-head"><span class="step-title">해 보니 어땠어요?</span></div>
-            <textarea class="textarea" id="f-thought" placeholder="예: 고개를 먼저 드니까 패스할 곳이 잘 보였어요"></textarea>
+            <div class="step-head"><span class="step-title">수행 소감</span></div>
+            <textarea class="textarea" id="f-thought" placeholder="예: 고개를 들고 받으니 패스 각이 빨리 보였다"></textarea>
           </div>
           <div class="step-block" data-step="3">
-            <div class="step-head"><span class="step-title">다음에 더 잘하고 싶은 것</span></div>
-            <textarea class="textarea" id="f-self" placeholder="예: 상대가 붙어도 빨리 패스하기"></textarea>
+            <div class="step-head"><span class="step-title">다음 개선 목표</span></div>
+            <textarea class="textarea" id="f-self" placeholder="예: 압박이 와도 빨리 패스하기"></textarea>
           </div>
           <div class="skill-block" data-step="4">
-            <div class="skill-title">오늘 내 점수 <span class="skill-hint">1~5점 · 비워도 돼요</span></div>
+            <div class="skill-title">4대 역량 자가 평가 <span class="skill-hint">1~5점 · 선택 항목</span></div>
             <div class="skill-rows" id="t-skills"></div>
           </div>
           <div class="row-2" data-step="4">
@@ -3117,7 +3483,7 @@
             </div>
           </div>
           <div data-step="4">
-              <span class="field-label">오늘 집중한 것</span>
+              <span class="field-label">집중 포인트</span>
               <div class="pill-group" id="tag-group">
                 <button type="button" class="pill" data-val="공수 조율">공수 조율</button>
                 <button type="button" class="pill" data-val="전진 패스">전진 패스</button>
@@ -3151,7 +3517,7 @@
             <input class="input" id="m-opponent" type="text" maxlength="40" autocomplete="off" placeholder="예: 유성 U-15">
           </div>
           <div data-step="1">
-            <span class="field-label">몇 대 몇 (우리 : 상대)</span>
+            <span class="field-label">스코어 (우리 : 상대)</span>
             <div class="score-inputs">
               <input class="input" id="m-score-for" type="number" min="0" max="20" inputmode="numeric" placeholder="0" aria-label="우리 팀 득점">
               <span class="score-colon">:</span>
@@ -3160,7 +3526,7 @@
           </div>
           <div data-step="1">
             <span class="field-label">경기 결과</span>
-            <p class="form-hint" style="margin-bottom:10px;">비겼지만 승부차기로 이겼으면 '승'을 눌러요.</p>
+            <p class="form-hint" style="margin-bottom:10px;">무승부 후 승부차기 승리라면 '승'을 선택합니다.</p>
             <div class="pill-group thirds" id="result-group">
               <button type="button" class="pill active" data-val="승">승</button>
               <button type="button" class="pill" data-val="무">무</button>
@@ -3201,20 +3567,20 @@
             </div>
           </div>
           <div class="skill-block" data-step="4">
-            <div class="skill-title">오늘 내 점수 <span class="skill-hint">1~5점 · 비워도 돼요</span></div>
+            <div class="skill-title">4대 역량 자가 평가 <span class="skill-hint">1~5점 · 선택 항목</span></div>
             <div class="skill-rows" id="m-skills"></div>
           </div>
           <div class="step-block" data-step="3">
             <div class="step-head"><span class="step-title">잘한 것</span></div>
-            <textarea class="textarea" id="m-good" placeholder="직접 적어도 돼요"></textarea>
+            <textarea class="textarea" id="m-good" placeholder="직접 입력"></textarea>
           </div>
           <div class="step-block" data-step="3">
             <div class="step-head"><span class="step-title">아쉬운 것</span></div>
-            <textarea class="textarea" id="m-bad" placeholder="직접 적어도 돼요"></textarea>
+            <textarea class="textarea" id="m-bad" placeholder="직접 입력"></textarea>
           </div>
           <div class="step-block" data-step="3">
             <div class="step-head"><span class="step-title">다음 경기까지 고칠 것</span></div>
-            <textarea class="textarea" id="m-next" placeholder="예: 공 받기 전에 주변 먼저 보기"></textarea>
+            <textarea class="textarea" id="m-next" placeholder="예: 공을 받기 전 주변 상황 먼저 확인"></textarea>
           </div>
         </div>
 
@@ -3225,14 +3591,14 @@
               <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
               <span>전술판 그리기</span>
             </button>
-            <p class="form-hint">선수 위치, 패스, 움직임을 손가락으로 그려요. 코치님도 같이 봐요.</p>
+            <p class="form-hint">수비 라인·패스·움직임을 그려 전술을 기록하세요. 코치도 함께 확인합니다.</p>
           </div>
           <div id="board-preview-row" class="board-preview-row hidden">
             <button type="button" class="board-thumb-btn" id="board-thumb-btn" aria-label="전술판 크게 보기">
               <img id="board-thumb-img" alt="전술판 미리보기">
             </button>
             <div class="board-preview-side">
-              <p class="board-preview-note">그림을 누르면 크게 보여요.</p>
+              <p class="board-preview-note">이미지를 누르면 확대됩니다.</p>
               <div class="board-preview-actions">
                 <button type="button" class="btn-ghost" id="board-edit-btn">
                   <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
@@ -3248,7 +3614,7 @@
         </div>
 
         <div class="wz-foot">
-          <button type="button" class="wz-save-now" id="wz-save-now">여기까지만 저장</button>
+          <button type="button" class="wz-save-now" id="wz-save-now">여기까지 저장</button>
           <button type="button" class="btn-ghost" id="wz-back">이전</button>
           <button type="button" class="btn-main" id="wz-next">다음</button>
           <button type="button" class="btn-main" id="save-btn">
@@ -3263,15 +3629,15 @@
     <div id="player-tab-notes" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
       <section class="card hidden" id="coach-banner" style="gap:12px;">
         <div class="card-head">
-          <h2 class="card-title">코치님 피드백</h2>
+          <h2 class="card-title">코치 피드백</h2>
           <span class="badge green" id="coach-badge">연결됨</span>
         </div>
-        <p class="quiet-line" id="coach-banner-text">코치 피드백이 일지마다 표시돼요.</p>
+        <p class="quiet-line" id="coach-banner-text">코치 피드백이 일지별로 표시됩니다.</p>
       </section>
       <div class="seg2 three" role="group" aria-label="피드백 상태">
         <button type="button" data-notes="all">전체</button>
-        <button type="button" data-notes="got">피드백 받음<b id="notes-got"></b></button>
-        <button type="button" data-notes="wait">기다리는 중<b id="notes-wait"></b></button>
+        <button type="button" data-notes="got">검토 완료<b id="notes-got"></b></button>
+        <button type="button" data-notes="wait">피드백 대기<b id="notes-wait"></b></button>
       </div>
       <div class="notes-tools"><select class="sel" id="filter-strip" aria-label="종류 고르기"></select><button type="button" class="search-toggle" id="search-toggle" aria-label="검색"><svg class="glyph" style="width:22px;height:22px;" aria-hidden="true"><use href="#glyph-search"></use></svg></button></div>
       <div class="search-wrap hidden" id="search-wrap">
@@ -3286,12 +3652,12 @@
       <section class="card" id="report-empty" style="gap:12px;">
         <div class="empty">
           <span class="empty-icon"><svg class="glyph" style="width:30px;height:30px;" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg></span>
-          <div class="empty-title">아직 성장 리포트가 없어요</div>
-          <div class="empty-sub">첫 기록을 남기면 내 점수 그래프가 여기에 그려져요.</div>
+          <div class="empty-title">성장 리포트 데이터가 없습니다</div>
+          <div class="empty-sub">첫 일지를 저장하면 역량 추이 그래프가 표시됩니다.</div>
         </div>
         <button type="button" class="btn-main" data-goto-write>
           <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
-          <span>첫 일지 쓰러 가기</span>
+          <span>첫 일지 작성</span>
         </button>
       </section>
       <div id="report-detail" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
@@ -3305,22 +3671,22 @@
         </section>
         <section class="card" id="report-calendar"></section>
         <section class="card" id="report-trend"></section>
-        <details class="more-report" open><summary>더 자세한 분석 보기</summary><div class="stack">
+        <details class="more-report" open><summary>상세 분석</summary><div class="stack">
         <section class="card" id="report-radar"></section>
                 <section class="card" id="report-analysis"></section>
         <section class="card">
-          <div class="card-head"><h2 class="card-title">자주 한 훈련</h2></div>
+          <div class="card-head"><h2 class="card-title">훈련 빈도</h2></div>
           <div class="bar-list" id="drill-bars"></div>
         </section>
         <section class="card">
-          <div class="card-head"><h2 class="card-title">내 기록 백업</h2></div>
-          <p class="quiet-line">내 일지 전체를 텍스트로 확인하고 복사해 둘 수 있어요.</p>
+          <div class="card-head"><h2 class="card-title">데이터 백업</h2></div>
+          <p class="quiet-line">일지 전체를 텍스트로 확인하고 복사할 수 있습니다.</p>
           <button type="button" class="btn-ghost" id="copy-json-btn">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>
-            <span>기록 텍스트로 보기</span>
+            <span>텍스트로 보기</span>
           </button>
           <div class="entry-block hidden" id="backup-box">
-            <div class="entry-block-label">내 일지 전체</div>
+            <div class="entry-block-label">백업 텍스트</div>
             <div class="entry-block-text" id="backup-text" style="user-select:text;-webkit-user-select:text;"></div>
           </div>
         </section>
@@ -3350,7 +3716,7 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-users"></use></svg><span>선수</span>
       </button>
       <button type="button" class="tab-btn" data-coach-tab="report" role="tab" aria-selected="false">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg><span>카톡 리포트</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg><span>주간 리포트</span>
       </button>
     </div>
 
@@ -3374,7 +3740,7 @@
           선수 연결 초대 코드
         </span>
         <div class="invite-code" id="c-hero-invite-code">ONP---</div>
-        <div class="invite-hint">선수가 가입할 때 이 코드를 넣으면 연결돼요.</div>
+        <div class="invite-hint">선수 가입 시 이 코드를 입력하면 연결됩니다.</div>
       </div>
     </section>
 
@@ -3383,8 +3749,8 @@
       <section class="card" id="coach-first-empty-card">
         <div class="empty">
           <span class="empty-icon"><svg class="glyph" style="width:30px;height:30px;" aria-hidden="true"><use href="#glyph-users"></use></svg></span>
-          <div class="empty-title">아직 연결된 선수가 없어요</div>
-          <div class="empty-sub">위 초대 코드를 선수에게 알려주세요. 선수가 코드를 입력해 연결하면 일지가 여기 도착해요.</div>
+          <div class="empty-title">연결된 선수가 없습니다</div>
+          <div class="empty-sub">초대 코드를 선수에게 공유하세요. 선수가 코드를 입력하면 일지가 여기에 도착합니다.</div>
         </div>
         <button type="button" class="btn-card" data-copy-invite>
           <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
@@ -3407,8 +3773,8 @@
       <section class="card" id="coach-players-empty-card">
         <div class="empty">
           <span class="empty-icon"><svg class="glyph" style="width:30px;height:30px;" aria-hidden="true"><use href="#glyph-users"></use></svg></span>
-          <div class="empty-title">아직 담당 선수가 없어요</div>
-          <div class="empty-sub">선수가 초대 코드로 연결하면 선수 카드와 성장 기록이 여기에 나타나요.</div>
+          <div class="empty-title">연결된 선수가 없습니다</div>
+          <div class="empty-sub">선수가 초대 코드로 등록하면 선수 카드와 성장 리포트가 표시됩니다.</div>
         </div>
       </section>
       <div id="coach-players-body" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
@@ -3425,27 +3791,27 @@
       <section class="card" id="report-empty-card">
         <div class="empty">
           <span class="empty-icon"><svg class="glyph" style="width:30px;height:30px;" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg></span>
-          <div class="empty-title">리포트를 만들 선수가 없어요</div>
-          <div class="empty-sub">선수가 초대 코드로 연결되면 주간 카톡 리포트를 미리 보고 복사할 수 있어요.</div>
+          <div class="empty-title">리포트 대상 선수가 없습니다</div>
+          <div class="empty-sub">선수가 초대 코드로 등록하면 주간 리포트를 미리 보고 복사할 수 있습니다.</div>
         </div>
       </section>
       <div id="report-body" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
         <section class="card" style="gap:12px;">
-          <h1 class="coach-head" style="margin:0;">누구 부모님께 보낼까요?</h1>
+          <h1 class="coach-head" style="margin:0;">리포트 발송 대상</h1>
           <select class="sel" id="report-player-pills" aria-label="선수 고르기" style="background-color:var(--fill);"></select>
         </section>
         <section class="card" id="report-preview" style="gap:14px;">
-          <p class="report-copy-label">이렇게 보내져요</p>
-                    <textarea class="copy-box select-box" id="report-copy-fallback" readonly rows="14" aria-label="카톡 리포트 복사용 텍스트"></textarea>
+          <p class="report-copy-label">발송 메시지 미리보기</p>
+                    <textarea class="copy-box select-box" id="report-copy-fallback" readonly rows="14" aria-label="주간 리포트 텍스트"></textarea>
           <div class="copy-actions">
             <button type="button" class="btn-card" id="report-copy-btn">
               <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
-              <span>카톡 문구 복사하기</span>
+              <span>리포트 문구 복사</span>
             </button>
           </div>
-          <button type="button" class="btn-card sent-btn" id="report-sent-btn" aria-pressed="false">발송 완료 체크</button>
+          <button type="button" class="btn-card sent-btn" id="report-sent-btn" aria-pressed="false">발송 완료 표시</button>
           <p class="quiet-line" id="report-sent-note"></p>
-          <details class="more-report" open><summary style="background:var(--fill);">숫자로 자세히 보기</summary><div class="stack">
+          <details class="more-report" open><summary style="background:var(--fill);">상세 수치</summary><div class="stack">
           <div class="report-head">
             <span class="inline-flex badge green" id="report-period">최근 7일</span>
           </div>
@@ -3473,11 +3839,11 @@
             <div class="entry-block-text" id="report-mission-text"></div>
           </div>
           <div class="report-block">
-            <div class="report-block-label">코치 핵심 피드백</div>
+            <div class="report-block-label">핵심 코칭 피드백</div>
             <div class="entry-block-text" id="report-feedback-text"></div>
           </div>
           <div class="report-block">
-            <div class="report-block-label">추천 연습</div>
+            <div class="report-block-label">권장 드릴</div>
             <div class="entry-block-text" id="report-drill-text"></div>
           </div>
           </div></details>
@@ -3535,7 +3901,7 @@
         <h3 class="sheet-section-title">코치 연결</h3>
         <div class="invite-card">
           <div class="invite-card-code" id="set-player-coach-code">ONP---</div>
-          <div class="invite-card-hint" id="set-player-coach-hint">담당 코치와 연결되어 있어요.</div>
+          <div class="invite-card-hint" id="set-player-coach-hint">담당 코치와 연결되어 있습니다.</div>
         </div>
       </section>
 
@@ -3559,7 +3925,7 @@
           <span>로그아웃</span>
         </button>
         <div class="inline-confirm hidden" id="player-reset-ask-box">
-          <p class="inline-confirm-text">로그아웃할까요? 기록은 그대로 남아 있고, 다시 로그인하면 보여요.</p>
+          <p class="inline-confirm-text">로그아웃하시겠습니까? 기록은 유지되며 다시 로그인하면 표시됩니다.</p>
           <div class="action-row">
             <button type="button" class="btn-ghost" id="player-reset-cancel-btn">취소</button>
             <button type="button" class="btn-main" id="player-reset-go-btn">로그아웃</button>
@@ -3604,7 +3970,7 @@
         <h3 class="sheet-section-title">선수 연결 초대 코드</h3>
         <div class="invite-card">
           <div class="invite-card-code" id="set-invite-code">ONP---</div>
-          <div class="invite-card-hint">선수에게 이 코드를 알려주면 내 팀에 연결돼요.</div>
+          <div class="invite-card-hint">선수에게 이 코드를 공유하면 팀에 연결됩니다.</div>
         </div>
         <button type="button" class="btn-card" id="coach-copy-invite-btn">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
@@ -3632,7 +3998,7 @@
           <span>로그아웃</span>
         </button>
         <div class="inline-confirm hidden" id="coach-reset-ask-box">
-          <p class="inline-confirm-text">로그아웃할까요? 기록은 그대로 남아 있고, 다시 로그인하면 보여요.</p>
+          <p class="inline-confirm-text">로그아웃하시겠습니까? 기록은 유지되며 다시 로그인하면 표시됩니다.</p>
           <div class="action-row">
             <button type="button" class="btn-ghost" id="coach-reset-cancel-btn">취소</button>
             <button type="button" class="btn-main" id="coach-reset-go-btn">로그아웃</button>
@@ -3660,7 +4026,7 @@
 <div class="sheet-backdrop hidden" id="feedback-sheet">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="feedback-sheet-title">
     <div class="sheet-head">
-      <h2 class="sheet-title" id="feedback-sheet-title">피드백 남기기</h2>
+      <h2 class="sheet-title" id="feedback-sheet-title">피드백 작성</h2>
       <button type="button" class="icon-btn" id="feedback-close-btn" aria-label="닫기">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
       </button>
@@ -3668,24 +4034,24 @@
     <div class="sheet-body">
       <div class="sheet-recap" id="feedback-recap"></div>
       <div>
-        <label class="field-label" for="fb-comment">어떤 말을 해 줄까요?</label>
-        <textarea class="textarea" id="fb-comment" data-quick="fb" maxlength="2000" placeholder="직접 적어도 돼요"></textarea>
+        <label class="field-label" for="fb-comment">코칭 코멘트</label>
+        <textarea class="textarea" id="fb-comment" data-quick="fb" maxlength="2000" placeholder="코칭 코멘트를 입력하세요"></textarea>
       </div>
       <div>
-        <label class="field-label" for="fb-drill-select">추천할 연습 <span class="skill-hint">안 골라도 돼요</span></label>
+        <label class="field-label" for="fb-drill-select">권장 드릴 <span class="skill-hint">선택 항목</span></label>
         <select class="sel" id="fb-drill-select"></select>
         <div class="pill-group hidden" id="fb-drill-chips" role="group" aria-label="추천 보강 드릴"></div>
         <input class="input" id="fb-drill-custom" type="text" maxlength="80" autocomplete="off" placeholder="직접 입력 (예: 약발 벽패스 100회)" style="margin-top:8px;">
       </div>
       <div>
-        <label class="field-label" for="fb-mission">다음 미션 <span class="skill-hint">안 줘도 돼요</span></label>
-        <textarea class="textarea" id="fb-mission" maxlength="1000" placeholder="직접 적어도 돼요"></textarea>
+        <label class="field-label" for="fb-mission">다음 미션 <span class="skill-hint">선택 항목</span></label>
+        <textarea class="textarea" id="fb-mission" maxlength="1000" placeholder="다음 미션을 입력하세요"></textarea>
       </div>
       <div class="fb-foot"><button type="button" class="btn-main" id="fb-save-btn">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>
-        <span>피드백 보내기</span>
+        <span>피드백 전송</span>
       </button>
-      <button type="button" class="fb-next" id="fb-next-btn">보내고 다음 일지 쓰기</button></div>
+      <button type="button" class="fb-next" id="fb-next-btn">전송 후 다음 일지</button></div>
     </div>
   </div>
 </div>
@@ -3702,8 +4068,8 @@
     <div class="board-body">
       <div class="board-toprow">
         <div class="board-field-toggle" id="board-field-group" role="group" aria-label="경기장 배경">
-          <button type="button" class="board-field-btn active" data-field="half" aria-pressed="true">하프코트</button>
-          <button type="button" class="board-field-btn" data-field="full" aria-pressed="false">풀코트</button>
+          <button type="button" class="board-field-btn active" data-field="half" aria-pressed="true">하프 코트</button>
+          <button type="button" class="board-field-btn" data-field="full" aria-pressed="false">풀 코트</button>
         </div>
       </div>
       <div class="board-canvas-wrap" id="board-canvas-wrap">
@@ -3712,7 +4078,7 @@
       <div class="board-tools" id="board-tools" role="group" aria-label="그리기 도구">
         <button type="button" class="board-tool active" data-tool="pass" aria-pressed="true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 6h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>패스선</span>
+          <span>패스</span>
         </button>
         <button type="button" class="board-tool" data-tool="move" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 17 7" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="3 2.6" stroke-linecap="round"/><path d="M11 6h8v8" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3724,11 +4090,11 @@
         </button>
         <button type="button" class="board-tool" data-tool="us" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/><text x="12" y="15.4" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">1</text></svg>
-          <span>우리팀</span>
+          <span>우리 팀</span>
         </button>
         <button type="button" class="board-tool" data-tool="opp" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.8"/></svg>
-          <span>상대팀</span>
+          <span>상대 팀</span>
         </button>
         <button type="button" class="board-tool" data-tool="ball" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/><path d="M12 9.2 14.6 11.1 13.6 14.2 H10.4 L9.4 11.1 Z" fill="#0F172A"/><path d="M12 9.2V5.5M14.6 11.1l3.1-1M13.6 14.2l2 2.6M10.4 14.2l-2 2.6M9.4 11.1l-3.1-1" fill="none" stroke="#0F172A" stroke-width="1.2" stroke-linecap="round"/></svg>
@@ -3750,7 +4116,7 @@
         </button>
         <button type="button" class="btn-main" id="board-apply-btn">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>
-          <span>적용하기</span>
+          <span>적용</span>
         </button>
       </div>
     </div>
@@ -3763,10 +4129,10 @@
     <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
   </button>
   <img id="board-viewer-img" alt="전술판 크게 보기">
-  <p class="image-viewer-caption">화면을 탭하면 닫혀요</p>
+  <p class="image-viewer-caption">화면을 누르면 닫힙니다</p>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite">저장했어요!</div>
+<div class="toast" id="toast" role="status" aria-live="polite">저장되었습니다</div>
 
 <script src="./supabase.js"></script>
 <script>
@@ -4167,7 +4533,7 @@
           id: '40000000-0000-4000-8000-000000000001',
           entry_id: '30000000-0000-4000-8000-000000000001', player_id: DEMO_PLAYER_ID,
           coach_code: DEMO_COACH_CODE, coach_name: '박영서',
-          comment: '수비 뒤 공간을 먼저 보는 시야가 좋았어요. 패스게임에서 받기 전 스캔을 더 일관되게 가져가요.',
+          comment: '수비 뒤 공간을 먼저 보는 시야가 좋았습니다. 패스게임에서 받기 전 스캔을 일관되게 가져가세요.',
           drill: '스캐닝 3초 루틴',
           mission: '다음 팀 훈련 전까지 벽패스 50회 × 2세트, 공을 받기 전 고개 돌려 시선 확보하기',
           mission_done: false, mission_done_at: null,
@@ -4177,7 +4543,7 @@
           id: '40000000-0000-4000-8000-000000000002',
           entry_id: '30000000-0000-4000-8000-000000000003', player_id: '20000000-0000-4000-8000-000000000002',
           coach_code: DEMO_COACH_CODE, coach_name: '박영서',
-          comment: '슈팅 준비 동작이 빨라졌어요. 마무리 전 디딤발 방향을 계속 의식해요.',
+          comment: '슈팅 준비 동작이 빨라졌습니다. 마무리 전 디딤발 방향을 계속 의식하세요.',
           drill: '약발 퍼스트 터치 30회',
           mission: '다음 훈련 전까지 약발 슈팅 30개',
           mission_done: true, mission_done_at: isoAgo(0, 2),
@@ -4254,7 +4620,7 @@
           const candidate = 'ONP' + String(Math.floor(Math.random() * 1000)).padStart(3, '0');
           if (!db.coaches.some((c) => c.invite_code === candidate)) { code = candidate; break; }
         }
-        if (!code) throw new AppError('초대 코드를 만들지 못했어요. 잠시 후 다시 시도해 주세요.', 'code_generation_failed');
+        if (!code) throw new AppError('초대 코드를 발급하지 못했습니다. 잠시 후 다시 시도하세요.', 'code_generation_failed');
         const now = nowIso();
         const row = {
           id: makeId(), name: input.name, team: input.team || '', age_groups: input.ageGroups || '',
@@ -4268,7 +4634,7 @@
       async createPlayer(input) {
         const db = readDemoDb();
         if (!db.coaches.some((c) => c.invite_code === input.coachCode)) {
-          throw new AppError('초대 코드를 찾을 수 없어요. 코치에게 코드를 다시 확인해 주세요.', 'invite_not_found');
+          throw new AppError('초대 코드를 찾을 수 없습니다. 코치에게 코드를 확인하세요.', 'invite_not_found');
         }
         const now = nowIso();
         const row = {
@@ -4284,7 +4650,7 @@
       async updateCoach(id, patch) {
         const db = readDemoDb();
         const row = db.coaches.find((c) => c.id === id);
-        if (!row) throw new AppError('코치 정보를 찾을 수 없어요.', 'not_found');
+        if (!row) throw new AppError('코치 정보를 찾을 수 없습니다.', 'not_found');
         if (patch.name !== undefined) row.name = patch.name;
         if (patch.team !== undefined) row.team = patch.team;
         if (patch.ageGroups !== undefined) row.age_groups = patch.ageGroups;
@@ -4296,7 +4662,7 @@
       async updatePlayer(id, patch) {
         const db = readDemoDb();
         const row = db.players.find((p) => p.id === id);
-        if (!row) throw new AppError('선수 정보를 찾을 수 없어요.', 'not_found');
+        if (!row) throw new AppError('선수 정보를 찾을 수 없습니다.', 'not_found');
         if (patch.name !== undefined) row.name = patch.name;
           if (patch.position !== undefined) row.position = patch.position;
         if (patch.team !== undefined) row.team = patch.team;
@@ -4348,7 +4714,7 @@
       async saveFeedback(input) {
         const db = readDemoDb();
         const entryRow = db.entries.find((e) => e.id === input.entryId);
-        if (!entryRow) throw new AppError('일지 정보를 찾을 수 없어요. 새로고침 후 다시 시도해 주세요.', 'entry_not_found');
+        if (!entryRow) throw new AppError('일지 정보를 찾을 수 없습니다. 새로고침 후 다시 시도하세요.', 'entry_not_found');
         const existing = db.feedback.find((f) => f.entry_id === input.entryId);
         const missionChanged = Boolean(existing && String(existing.mission || '') !== String(input.mission || ''));
         let missionDone = existing ? Boolean(existing.mission_done) : false;
@@ -4385,7 +4751,7 @@
       async setMissionDone(entryId, done) {
         const db = readDemoDb();
         const row = db.feedback.find((f) => f.entry_id === entryId);
-        if (!row) throw new AppError('피드백 정보를 찾을 수 없어요.', 'not_found');
+        if (!row) throw new AppError('피드백 정보를 찾을 수 없습니다.', 'not_found');
         const now = nowIso();
         row.mission_done = Boolean(done);
         row.mission_done_at = done ? now : null;
@@ -4435,21 +4801,21 @@
      ====================================================================== */
   function dbError(error) {
     const code = error && error.code;
-    let message = '서버 요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    let message = '서버 요청을 처리하지 못했습니다. 잠시 후 다시 시도하세요.';
     if (code === '42P01' || code === 'PGRST205' || code === 'PGRST106') {
-      message = 'Supabase 테이블을 찾을 수 없어요. supabase-schema.sql을 먼저 실행해 주세요.';
+      message = 'Supabase 테이블을 찾을 수 없습니다. supabase-schema.sql을 먼저 실행하세요.';
     } else if (code === '23503') {
-      message = '연결된 코치 또는 선수 정보를 찾을 수 없어요.';
+      message = '연결된 코치 또는 선수 정보를 찾을 수 없습니다.';
     } else if (code === '23505') {
-      message = '이미 같은 기록이 있어요.';
+      message = '이미 같은 기록이 있습니다.';
     } else if (code === '42501') {
-      message = '로그인이 풀렸거나 권한이 없어요. 다시 로그인해 주세요.';
+      message = '로그인이 해제되었거나 권한이 없습니다. 다시 로그인하세요.';
     } else if (code === '22P02') {
-      message = '입력 형식이 올바르지 않아요.';
+      message = '입력 형식이 올바르지 않습니다.';
     } else if (code === 'PGRST301' || code === 'PGRST302' || code === 'PGRST303') {
-      message = 'Supabase 설정(URL · anon key)을 확인해 주세요.';
+      message = 'Supabase 설정(URL · anon key)을 확인하세요.';
     } else if (/Failed to fetch|NetworkError|Load failed/i.test(String((error && error.message) || ''))) {
-      message = '서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.';
+      message = '서버에 연결하지 못했습니다. 인터넷 연결을 확인하세요.';
     }
     const wrapped = new AppError(message, code || 'db_error');
     wrapped.cause = error;
@@ -4461,7 +4827,7 @@
     let sb = null;
     try {
       if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-        api.initError = new AppError('Supabase 연결 모듈을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.', 'cdn_failed');
+        api.initError = new AppError('Supabase 연결 모듈을 불러오지 못했습니다. 인터넷 연결 확인 후 새로고침하세요.', 'cdn_failed');
         return api;
       }
       sb = window.supabase.createClient(configUrl, configKey, {
@@ -4470,13 +4836,13 @@
       });
       api.ready = true;
     } catch (err) {
-      api.initError = new AppError('config.js의 Supabase URL과 anon key를 확인해 주세요.', 'config_invalid');
+      api.initError = new AppError('config.js의 Supabase URL과 anon key를 확인하세요.', 'config_invalid');
       api.initError.cause = err;
       return api;
     }
 
     const requireClient = () => {
-      if (!sb) throw api.initError || new AppError('Supabase에 연결하지 못했어요.', 'not_connected');
+      if (!sb) throw api.initError || new AppError('Supabase에 연결하지 못했습니다.', 'not_connected');
       return sb;
     };
 
@@ -4484,16 +4850,16 @@
     const asEmail = (id) => `${String(id).trim().toLowerCase()}@users.onpoint.invalid`;
     api.signup = async function signup(input) {
       const { data, error } = await requireClient().functions.invoke('signup', { body: input });
-      if (error) throw new AppError('서버에 연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.', 'signup_failed');
-      if (!data || !data.ok) throw new AppError((data && data.message) || '가입하지 못했어요. 다시 시도해 주세요.', 'signup_' + ((data && data.code) || 'failed'));
+      if (error) throw new AppError('서버에 연결하지 못했습니다. 인터넷 연결 후 다시 시도하세요.', 'signup_failed');
+      if (!data || !data.ok) throw new AppError((data && data.message) || '가입하지 못했습니다. 다시 시도하세요.', 'signup_' + ((data && data.code) || 'failed'));
       await api.login(input.loginId, input.password);
     };
     api.login = async function login(id, password) {
       const { error } = await requireClient().auth.signInWithPassword({ email: asEmail(id), password });
       if (!error) return;
-      if (error.code === 'invalid_credentials' || error.status === 400) throw new AppError('아이디나 비밀번호가 맞지 않아요.', 'bad_login');
-      if (error.status === 429) throw new AppError('너무 많이 시도했어요. 조금 뒤에 다시 해 주세요.', 'too_many');
-      throw new AppError('서버에 연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.', 'login_failed');
+      if (error.code === 'invalid_credentials' || error.status === 400) throw new AppError('아이디 또는 비밀번호가 일치하지 않습니다.', 'bad_login');
+      if (error.status === 429) throw new AppError('시도 횟수가 많습니다. 잠시 후 다시 시도하세요.', 'too_many');
+      throw new AppError('서버에 연결하지 못했습니다. 인터넷 연결 후 다시 시도하세요.', 'login_failed');
     };
     api.logout = async function logout() {
       try { await requireClient().auth.signOut({ scope: 'local' }); } catch (e) { /* 이 기기에서는 어쨌든 로그아웃 */ }
@@ -4654,7 +5020,7 @@
       const client = requireClient();
       const { data, error } = await client.rpc('set_mission_done', { p_entry: entryId, p_done: Boolean(done) });
       if (error) throw dbError(error);
-      if (!data || !data.length) throw new AppError('피드백 정보를 찾을 수 없어요.', 'not_found');
+      if (!data || !data.length) throw new AppError('피드백 정보를 찾을 수 없습니다.', 'not_found');
       return feedbackFromRow(data[0]);
     };
 
@@ -4710,7 +5076,7 @@
 
   function friendlyError(err) {
     if (err && err.isAppError) return err.message;
-    return '요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    return '요청을 처리하지 못했습니다. 잠시 후 다시 시도하세요.';
   }
 
 
@@ -4878,8 +5244,8 @@
     resetWorkspaceState();
     showGate();
     showToast(kind === 'coach'
-      ? '저장된 코치 정보를 찾지 못해 처음 화면으로 돌아왔어요'
-      : '저장된 선수 정보를 찾지 못해 처음 화면으로 돌아왔어요');
+      ? '저장된 코치 정보를 찾지 못해 초기 화면으로 이동했습니다'
+      : '저장된 선수 정보를 찾지 못해 초기 화면으로 이동했습니다');
   }
 
   function resetWorkspaceState() {
@@ -4920,7 +5286,7 @@
   }
 
   function setView(name) {
-    document.querySelector('meta[name=theme-color]').content = name === 'gate' ? '#0A1511' : '#F2F5F3';
+    document.querySelector('meta[name=theme-color]').content = name === 'gate' ? '#0F172A' : '#F8FAFC';
     state.view = name;
     Object.keys(VIEW_IDS).forEach((key) => {
       const node = $(VIEW_IDS[key]);
@@ -4954,7 +5320,7 @@
     closeAllSheets();
     resetWorkspaceState();
     showGate();
-    showToast('로그아웃했어요');
+    showToast('로그아웃되었습니다');
   }
 
   /* ======================================================================
@@ -4971,8 +5337,8 @@
     const onEntryScreens = ['gate', 'loading', 'error', 'playerOnboarding', 'coachOnboarding'].includes(state.view);
     $('demo-banner-actions').classList.toggle('hidden', !onEntryScreens);
     $('demo-banner-text').innerHTML = onEntryScreens
-      ? '<strong>미리보기 모드</strong> · Supabase를 연결하기 전 화면을 먼저 둘러볼 수 있어요. 입력한 내용은 이 기기에만 저장돼요.'
-      : '<strong>미리보기 모드</strong> · 입력한 내용은 이 기기에만 저장돼요.';
+      ? '<strong>미리보기 모드</strong> · Supabase 연결 전 화면입니다. 입력 내용은 이 기기에만 저장됩니다.'
+      : '<strong>미리보기 모드</strong> · 입력 내용은 이 기기에만 저장됩니다.';
   }
 
   function isStandaloneMode() {
@@ -4998,7 +5364,7 @@
       deferredInstallPrompt = null;
       promptEvent.prompt();
       const choice = await promptEvent.userChoice;
-      if (choice && choice.outcome === 'accepted') showToast('홈 화면에 추가를 시작했어요');
+      if (choice && choice.outcome === 'accepted') showToast('홈 화면 추가를 시작했습니다');
       updateInstallUI();
     } catch (e) {
       updateInstallUI();
@@ -5082,7 +5448,7 @@
     beginRealtime();
     updateInstallUI();
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
-    if (welcome) showToast('ONPOINT에 오신 걸 환영해요!');
+    if (welcome) showToast('ONPOINT에 오신 것을 환영합니다');
   }
 
   function enterCoachApp(data, welcome) {
@@ -5101,7 +5467,7 @@
     beginRealtime();
     updateInstallUI();
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
-    if (welcome) showToast('ONPOINT COACH에 오신 걸 환영해요!');
+    if (welcome) showToast('ONPOINT COACH에 오신 것을 환영합니다');
   }
 
   async function enterDemoProfile(role) {
@@ -5109,12 +5475,12 @@
     try {
       if (role === 'player') {
         const data = await Backend.loadPlayer(DEMO_PLAYER_ID);
-        if (!data.player) throw new AppError('미리보기 샘플 데이터를 찾을 수 없어요.', 'demo_missing');
+        if (!data.player) throw new AppError('미리보기 샘플 데이터를 찾을 수 없습니다.', 'demo_missing');
         setStoredRole('player', DEMO_PLAYER_ID);
         enterPlayerApp(data);
       } else {
         const data = await Backend.loadCoach(DEMO_COACH_ID);
-        if (!data.coach) throw new AppError('미리보기 샘플 데이터를 찾을 수 없어요.', 'demo_missing');
+        if (!data.coach) throw new AppError('미리보기 샘플 데이터를 찾을 수 없습니다.', 'demo_missing');
         setStoredRole('coach', DEMO_COACH_ID);
         enterCoachApp(data);
       }
@@ -5125,7 +5491,7 @@
 
   async function boot() {
     if (!DEMO_MODE && !Backend.ready) {
-      showFatal(Backend.initError || new AppError('Supabase 연결을 준비하지 못했어요.', 'not_ready'), boot);
+      showFatal(Backend.initError || new AppError('Supabase 연결을 준비하지 못했습니다.', 'not_ready'), boot);
       return;
     }
     clearStoredRole(); // 예전 방식의 기기 저장은 쓰지 않는다
@@ -5159,8 +5525,8 @@
     obPosition = null;
     syncPosGroup($('pob-position-group'), obPosition);
     $('pob-code-hint').textContent = DEMO_MODE
-      ? '체험할 때는 ONP123을 적어 보세요.'
-      : '코드가 없으면 코치님께 물어보세요.';
+      ? '미리보기 모드 · 샘플 코드 ONP123'
+      : '초대 코드는 담당 코치에게 발급받습니다.';
     setView('playerOnboarding');
     pushLayer(() => setView('role'));
     showJoin(1);
@@ -5191,16 +5557,16 @@
     const coachCode = normalizeInviteCode($('pob-coach-code').value);
 
     if (!name) {
-      showFormError('pob-error', '이름을 입력해 주세요.');
+      showFormError('pob-error', '선수 이름을 입력하세요.');
       try { $('pob-name').focus(); } catch (e) {}
       return;
     }
     if (!obPosition || !POSITIONS.includes(obPosition)) {
-      showFormError('pob-error', '포지션을 선택해 주세요.');
+      showFormError('pob-error', '포지션을 선택하세요.');
       return;
     }
     if (!INVITE_RE.test(coachCode)) {
-      showFormError('pob-error', '코치 초대 코드는 ONP로 시작하는 6자리예요. 예: ONP123');
+      showFormError('pob-error', '초대 코드는 ONP로 시작하는 6자리입니다. 예: ONP123');
       try { $('pob-coach-code').focus(); } catch (e) {}
       return;
     }
@@ -5227,7 +5593,7 @@
     const team = $('cob-team').value.trim();
     const ageGroups = $('cob-age').value.trim();
     if (!name) {
-      showFormError('cob-error', '코치 이름을 입력해 주세요.');
+      showFormError('cob-error', '코치 이름을 입력하세요.');
       try { $('cob-name').focus(); } catch (e) {}
       return;
     }
@@ -5331,29 +5697,23 @@
   /* ======================================================================
      VISUALS — 유니폼, 표정, 달력, 전광판, 성장 추이
      ====================================================================== */
-  const COND_LABELS = ['', '힘듦', '피곤', '보통', '좋음', '최고'];
-  const FACE_COLORS = ['', '#F87171', '#FDBA74', '#FDE047', '#86EFAC', '#34D399'];
-  const FACE_MOUTHS = ['', 'M10 23q6-6 12 0', 'M11 22q5-3 10 0', 'M11 21h10', 'M10.500 19.500q5.500 5 11 0', 'M9.500 18.500h13q-1 7-6.500 7t-6.500-7Z'];
-  function faceSvg(v) {
-    const n = Math.min(5, Math.max(1, Math.round(Number(v) || 3)));
-    const eyes = n === 1
-      ? '<path d="m9 11 4 2-4 2M23 11l-4 2 4 2" fill="none" stroke="#1E293B" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>'
-      : n === 5
-        ? '<path d="M9 14q2-3.500 4 0M19 14q2-3.500 4 0" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>'
-        : '<circle cx="11" cy="13" r="1.800" fill="#1E293B"/><circle cx="21" cy="13" r="1.800" fill="#1E293B"/>';
-    return `<svg class="face" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="${FACE_COLORS[n]}"/>${eyes}<path d="${FACE_MOUTHS[n]}" fill="${n === 5 ? '#1E293B' : 'none'}" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const COND_LABELS = ['', '최하', '저하', '보통', '양호', '최상'];
+  /* 컨디션 1~5: 숫자 점수 + 5단계 미터. 감정 아이콘 대신 분석 앱 톤으로 표시한다 */
+  function condMeterHtml(n) {
+    let bars = '';
+    for (let i = 1; i <= 5; i++) bars += `<i${i <= n ? ' class="on"' : ''}></i>`;
+    return `<span class="cond-num">${n}</span><span class="cond-bar" aria-hidden="true">${bars}</span><span class="cond-label">${COND_LABELS[n]}</span>`;
   }
   function condBadgeEl(v) {
-    const n = Number(v);
-    const b = el('span', 'badge with-face cond-' + n);
-    b.innerHTML = faceSvg(n);
-    b.appendChild(document.createTextNode(`컨디션 ${COND_LABELS[n] || n}`));
+    const n = Math.min(5, Math.max(1, Math.round(Number(v) || 3)));
+    const b = el('span', 'badge cond-' + n);
+    b.innerHTML = `<i class="cond-dot" aria-hidden="true"></i>컨디션 ${n} · ${COND_LABELS[n]}`;
     return b;
   }
   function initCondFaces() {
     [...$('cond-group').children].forEach((b) => {
       const n = Number(b.dataset.val);
-      b.innerHTML = faceSvg(n) + `<span>${COND_LABELS[n]}</span>`;
+      b.innerHTML = condMeterHtml(n);
       b.setAttribute('aria-label', `컨디션 ${n}점 ${COND_LABELS[n]}`);
     });
   }
@@ -5361,14 +5721,15 @@
   const BALL_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#fff" stroke="#0F172A" stroke-width="1.800"/><path d="m16 10.500 5.200 3.800-2 6.200h-6.400l-2-6.200Z" fill="#0F172A"/><path d="M16 10.500V4M21.200 14.300l6.300-2M19.200 20.500l3.900 5.300M12.800 20.500l-3.900 5.300M10.800 14.300l-6.300-2" stroke="#0F172A" stroke-width="1.600"/></svg>';
 
   /* 등번호 유니폼. 골키퍼는 다른 색 */
+  /* 미니멀 저지 라인 아이콘: 얇은 스트로크 + 번호 */
   function kitSvg(player, size) {
     const pl = player || {};
     const gk = pl.position === 'GK';
-    const main = gk ? '#FACC15' : '#FFFFFF';
-    const trim = gk ? '#0F172A' : '#1D4ED8';
+    const fill = gk ? '#E2E8F0' : '#FFFFFF';
+    const stroke = gk ? '#0F172A' : '#1E3A8A';
     const num = normalizeNumber(pl.number) || pl.position || '';
-    const fs = num.length > 2 ? 17 : num.length === 2 ? 23 : 27;
-    return `<svg class="kit" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6 6 13 2 28l10 3 2-5v32h36V26l2 5 10-3-4-15L42 6q-10 9-20 0Z" fill="${main}" stroke="${trim}" stroke-width="2" stroke-linejoin="round"/><path d="M22 6q10 9 20 0l3 1.400q-13 12-26 0Z" fill="${trim}"/><path d="m2.800 25 10 3-.8 3-10-3ZM61.200 25l-10 3 .8 3 10-3Z" fill="${trim}"/><text x="32" y="${39 + fs * .22}" text-anchor="middle" font-size="${fs}" fill="${trim}">${esc(num)}</text></svg>`;
+    const fs = num.length > 2 ? 17 : num.length === 2 ? 22 : 26;
+    return `<svg class="kit" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><path d="M23 7 8.5 12.5 4 25.5l8 2.5v26h40v-26l8-2.5-4.5-13L41 7c-1.5 5-4.5 8-9 8s-7.5-3-9-8Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/><path d="M23 7c1.5 5 4.5 8 9 8s7.5-3 9-8" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/><text x="32" y="${39 + fs * .18}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${stroke}">${esc(num)}</text></svg>`;
   }
 
   function dateShift(ds, n) {
@@ -5410,7 +5771,7 @@
     const head = el('div', 'card-head');
     head.appendChild(el('h2', 'card-title', '이번 주'));
     head.appendChild(el('span', 'badge ' + (map.has(today) ? 'green' : 'red-soft'),
-      map.has(today) ? '오늘 기록 완료' : `${cnt}일 기록했어요`));
+      map.has(today) ? '오늘 기록 완료' : `${cnt}일 기록`));
     box.appendChild(head);
     const row = el('div', 'cal-week');
     days.forEach((d, i) => row.appendChild(dayEl(d, map.get(d), DOW[i])));
@@ -5509,24 +5870,24 @@
       box.appendChild(c);
     });
     const didToday = entries.some((e) => e.date === todayStr() && e.kind !== 'match');
-    $('go-training-text').textContent = didToday ? '훈련 하나 더 기록하기' : '훈련 기록하기';
+    $('go-training-text').textContent = didToday ? '훈련 기록 추가' : '훈련 기록';
   }
 
   /* 한 번에 하나씩 묻는 쓰기 화면. 입력칸은 그대로 두고 단계만 나눠 보여 준다 */
   const WIZARD = {
     training: [
-      ['오늘 컨디션은 어때요?', '컨디션을 누르면 다음으로 넘어가요.'],
-      ['오늘 무슨 훈련을 했어요?', '한 것을 모두 눌러요.'],
-      ['오늘 무엇을 배웠어요?', '다 안 채워도 저장돼요.'],
-      ['오늘 나는 어땠어요?', '5점이 가장 좋은 점수예요.'],
-      ['그림으로도 남길래요?', '안 그리고 바로 저장해도 돼요.']
+      ['오늘 컨디션', '1~5점 중 선택하면 다음 단계로 넘어갑니다.'],
+      ['훈련 세션', '진행한 훈련을 모두 선택하세요.'],
+      ['오늘의 학습 포인트', '작성한 항목만 저장됩니다.'],
+      ['4대 역량 자가 평가', '1~5점 · 선택 항목입니다.'],
+      ['전술 보드', '작성하지 않고 바로 저장할 수 있습니다.']
     ],
     match: [
-      ['어떤 경기였어요?', '점수를 넣으면 결과가 저절로 골라져요.'],
-      ['나는 어떻게 뛰었어요?', '포지션과 골, 도움을 남겨요.'],
-      ['경기에서 뭐가 기억나요?', '다 안 채워도 저장돼요.'],
-      ['오늘 나는 몇 점이에요?', '5점이 가장 좋은 점수예요.'],
-      ['그림으로도 남길래요?', '안 그리고 바로 저장해도 돼요.']
+      ['경기 정보', '스코어를 입력하면 결과가 자동으로 반영됩니다.'],
+      ['출전 정보', '포지션·출전 시간·기록을 입력하세요.'],
+      ['경기 리뷰', '작성한 항목만 저장됩니다.'],
+      ['4대 역량 자가 평가', '1~5점 · 선택 항목입니다.'],
+      ['전술 보드', '작성하지 않고 바로 저장할 수 있습니다.']
     ]
   };
   const LAST_STEP = 5;
@@ -5545,7 +5906,7 @@
       editingId = null;
       condPicked = Boolean(d.picked);
       updateFormLabels();
-      showToast('쓰던 기록을 불러왔어요');
+      showToast('임시 저장된 일지를 불러왔습니다');
     } else {
       $(mode === 'match' ? 'm-date' : 'f-date').value = date;
     }
@@ -5559,7 +5920,7 @@
     'm-good': ['패스', '첫 터치', '드리블', '슈팅', '수비', '많이 뛰기', '팀과 소통'],
     'm-bad': ['패스', '첫 터치', '드리블', '슈팅', '수비 위치', '체력', '집중력'],
     'fb-mission': ['벽패스 50회', '리프팅 100개', '약발 슈팅 30개', '줄넘기 500개', '받기 전에 고개 돌리기'],
-    'fb-comment': ['오늘 집중력이 좋았어요.', '첫 터치가 좋아졌어요.', '고개를 먼저 들어 보세요.', '패스 타이밍을 더 빠르게 해 봐요.', '수비 위치를 다시 확인해요.', '수고했어요!']
+    'fb-comment': ['오늘 집중력이 좋았습니다.', '첫 터치가 안정적입니다.', '볼 받기 전에 고개를 들고 주변을 확인하세요.', '패스 타이밍을 더 빠르게 가져가세요.', '수비 위치를 다시 점검하세요.', '수고했습니다.']
   };
   /* 누르면 글칸에 들어가고, 다시 누르면 빠지는 문구 버튼 */
   function initQuick() {
@@ -5603,11 +5964,11 @@
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-label', '기록 완료');
     box.appendChild(el('i'));
-    box.appendChild(el('h2', '', isMatch ? '경기 기록 완료!' : '훈련 기록 완료!'));
+    box.appendChild(el('h2', '', isMatch ? '경기 일지 저장 완료' : '훈련 일지 저장 완료'));
     const big = el('div', 'big', n > 0 ? n : state.entries.length);
-    big.appendChild(el('small', '', n > 0 ? '일 연속' : '번째 기록'));
+    big.appendChild(el('small', '', n > 0 ? '일 연속' : '번째 일지'));
     box.appendChild(big);
-    box.appendChild(el('p', '', n > 1 ? '내일도 이어 가요' : '코치님이 보고 피드백을 남겨 줄 거예요'));
+    box.appendChild(el('p', '', n > 1 ? '내일도 연속 기록을 이어가세요' : '코치가 확인 후 피드백을 남깁니다'));
     const ok = el('button', 'btn-main', '확인');
     ok.type = 'button';
     ok.onclick = () => { box.remove(); popLayers(1); };
@@ -5624,9 +5985,9 @@
     const [q, help] = WIZARD[formMode][wizardStep - 1];
     $('wz-q').textContent = q;
     $('wz-q').style.whiteSpace = 'pre-line';
-    $('wz-help').textContent = editingId && wizardStep === 1 ? '고칠 것만 바꾸고 다음을 누르세요.' : help;
+    $('wz-help').textContent = editingId && wizardStep === 1 ? '수정할 항목만 변경하고 다음을 누르세요.' : help;
     [...$('wz-bar').children].forEach((d, i) => d.classList.toggle('on', i < wizardStep));
-    $('wz-bar').setAttribute('aria-label', `${LAST_STEP}단계 중 ${wizardStep}단계`);
+    $('wz-bar').setAttribute('aria-label', `${wizardStep} / ${LAST_STEP} 단계`);
     $('wz-back').classList.toggle('hidden', wizardStep === 1);
     const facesOnly = formMode === 'training' && wizardStep === 1 && !editingId && !condPicked;
     $('wz-next').classList.toggle('hidden', wizardStep === LAST_STEP || facesOnly);
@@ -5679,7 +6040,7 @@
     const ours = num('m-score-for');
     const goals = Math.min(num('m-goals'), ours);
     const assists = Math.min(num('m-assists'), ours - goals);
-    if (tell && (goals < num('m-goals') || assists < num('m-assists'))) showToast(`우리 팀이 넣은 골은 ${ours}골이에요`);
+    if (tell && (goals < num('m-goals') || assists < num('m-assists'))) showToast(`우리 팀 득점은 ${ours}골까지 입력할 수 있습니다`);
     if (String(goals) !== $('m-goals').value && (goals !== num('m-goals') || $('m-goals').value)) $('m-goals').value = goals;
     if (String(assists) !== $('m-assists').value && (assists !== num('m-assists') || $('m-assists').value)) $('m-assists').value = assists;
   }
@@ -5716,7 +6077,7 @@
     $('wz-back').onclick = goBack;
     $('wz-next').onclick = () => {
       if (formMode === 'match' && wizardStep === 1 && !$('m-opponent').value.trim()) {
-        showToast('상대팀 이름을 적어 주세요');
+        showToast('상대팀 이름을 입력하세요');
         $('m-opponent').focus();
         return;
       }
@@ -5740,7 +6101,7 @@
         };
         return b;
       };
-      box.append(mk('−', -1, '하나 빼기'), input, mk('+', 1, '하나 더하기'));
+      box.append(mk('−', -1, '1 감소'), input, mk('+', 1, '1 증가'));
     });
   }
 
@@ -5791,7 +6152,7 @@
       return vals.length ? { date: e.date, v: vals.reduce((x, y) => x + y, 0) / vals.length } : null;
     }).filter(Boolean).slice(-12);
     if (pts.length < 2) {
-      box.appendChild(emptyBlock('trending-up', '점수가 2번 이상 쌓이면 그래프가 그려져요', '일지를 쓸 때 내 점수를 남겨 보세요.'));
+      box.appendChild(emptyBlock('trending-up', '점수 데이터 2건 이상부터 추이가 표시됩니다', '일지 작성 시 4대 역량 점수를 기록하세요.'));
       return;
     }
     const X = (i) => 24 + i * (272 / (pts.length - 1));
@@ -5805,7 +6166,7 @@
     const wrap = el('div');
     wrap.innerHTML = `<svg class="trend-svg" viewBox="0 0 320 162" role="img" aria-label="최근 ${pts.length}회 내 점수 추이, 마지막 ${lastP.v.toFixed(1)}점">${g}<polygon points="24,138 ${line} ${lx},138" fill="var(--chart-line)" opacity=".1"/><polyline points="${line}" fill="none" stroke="var(--chart-line)" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/>${dots}<text class="now" x="${lx + 6}" y="${ly < 40 ? ly + 24 : ly - 12}" text-anchor="end">${lastP.v.toFixed(1)}</text><text x="24" y="157">${fmtShort(pts[0].date)}</text><text x="${lx}" y="157" text-anchor="end">${fmtShort(lastP.date)}</text></svg>`;
     box.appendChild(wrap);
-    box.appendChild(el('p', 'summary-line', `최근 ${pts.length}회 점수예요.`));
+    box.appendChild(el('p', 'summary-line', `최근 ${pts.length}회 평균 점수입니다.`));
   }
 
   function weekDotsEl(entries) {
@@ -5948,7 +6309,7 @@
     };
     const d = store.get(draftKey(mode));
     if (!d) { fresh(); return; }
-    askBox('쓰던 기록이 있어요', `${dayWord(d.date)} ${d.type || ''}을 쓰다 멈췄어요.`, '이어서 쓰기', '새로 쓰기', () => {
+    askBox('임시 저장된 일지가 있습니다', `${dayWord(d.date)} ${d.type || ''} 작성 중인 일지가 있습니다.`, '이어서 작성', '새로 작성', () => {
       resetForm();
       setFormMode(mode);
       blankDraft = JSON.stringify(draftFields());
@@ -5991,9 +6352,9 @@
     if (news.length) {
       const b = el('button', 'news');
       b.type = 'button';
-      b.appendChild(el('b', '', news.length > 1 ? `코치님 피드백이 ${news.length}개 왔어요` : '코치님 피드백이 왔어요'));
+      b.appendChild(el('b', '', news.length > 1 ? `새 코치 피드백 ${news.length}건` : '새 코치 피드백 도착'));
       b.appendChild(el('span', '', excerptOf(news[0].comment || news[0].mission || news[0].drill)));
-      b.appendChild(el('em', '', '확인하기'));
+      b.appendChild(el('em', '', '확인'));
       b.onclick = () => {
         const id = news[0].entryId;
         activeFilter = '전체';
@@ -6013,7 +6374,7 @@
 
   /* 가입 단계 */
   const JOIN = {
-    player: [['이름이 뭐예요?', '테스트 중이라 별명으로 적어도 돼요.'], ['어디에서 뛰어요?', '누르면 바로 넘어가요.'], ['코치님께 받은\n코드를 적어 주세요', 'ONP로 시작하는 6글자예요.'], ['아이디와 비밀번호를\n만들어 주세요', '다음에 이걸로 로그인해요. 잊지 않게 적어 두세요.']]
+    player: [['선수 이름', '프로필과 코치 화면에 표시되는 이름입니다.'], ['포지션 선택', '포지션을 선택하면 다음 단계로 넘어갑니다.'], ['코치 초대 코드', 'ONP로 시작하는 6자리 코드입니다. 예: ONP123'], ['계정 등록', '아이디는 영문·숫자 4~20자, 비밀번호는 6자 이상입니다.']]
   };
   function showJoin(n) {
     const view = $('view-player-onboarding');
@@ -6029,30 +6390,30 @@
   }
   function joinNext() {
     const n = Number($('view-player-onboarding').dataset.at);
-    if (n === 1 && !$('pob-name').value.trim()) { showFormError('pob-error', '이름을 적어 주세요.'); return; }
-    if (n === 3 && !INVITE_RE.test(normalizeInviteCode($('pob-coach-code').value))) { showFormError('pob-error', '코드는 ONP와 숫자 3개예요. 예: ONP123'); return; }
+    if (n === 1 && !$('pob-name').value.trim()) { showFormError('pob-error', '이름을 입력하세요.'); return; }
+    if (n === 3 && !INVITE_RE.test(normalizeInviteCode($('pob-coach-code').value))) { showFormError('pob-error', '초대 코드 형식이 올바르지 않습니다. 예: ONP123'); return; }
     pushLayer(() => showJoin(n));
     showJoin(n + 1);
   }
   function showCoachJoin(n) {
     $('view-coach-onboarding').dataset.at = n;
-    $('cob-q').textContent = n === 1 ? '코치님 이름을 알려 주세요' : '아이디와 비밀번호를\n만들어 주세요';
-    $('cob-help').textContent = n === 1 ? '선수들에게 이 이름으로 보여요.' : '다음에 이걸로 로그인해요. 잊지 않게 적어 두세요.';
+    $('cob-q').textContent = n === 1 ? '코치 프로필 등록' : '계정 등록';
+    $('cob-help').textContent = n === 1 ? '선수 화면에 표시되는 코치 이름입니다.' : '아이디는 영문·숫자 4~20자, 비밀번호는 6자 이상입니다.';
     $('cob-next-btn').classList.toggle('hidden', n !== 1);
     $('cob-start-btn').classList.toggle('hidden', n !== 2);
     hideFormError('cob-error');
     setTimeout(() => $(n === 1 ? 'cob-name' : 'cob-id').focus(), 0);
   }
   function coachJoinNext() {
-    if (!$('cob-name').value.trim()) { showFormError('cob-error', '이름을 적어 주세요.'); return; }
+    if (!$('cob-name').value.trim()) { showFormError('cob-error', '이름을 입력하세요.'); return; }
     pushLayer(() => showCoachJoin(1));
     showCoachJoin(2);
   }
   /* 아이디·비밀번호 모양 확인. 문제가 있으면 안내 문구를 돌려준다 */
   function accountProblem(p) {
     const id = $(p + '-id').value.trim().toLowerCase();
-    if (!/^[a-z0-9_]{4,20}$/.test(id)) return '아이디는 영어와 숫자로 4글자 이상 적어 주세요.';
-    if ($(p + '-pw').value.length < 6) return '비밀번호는 6글자 이상 적어 주세요.';
+    if (!/^[a-z0-9_]{4,20}$/.test(id)) return '아이디는 영문·숫자 4~20자로 입력하세요.';
+    if ($(p + '-pw').value.length < 6) return '비밀번호는 6자 이상 입력하세요.';
     return '';
   }
   function clearPasswords() {
@@ -6089,7 +6450,7 @@
     try {
       await Backend.login($('login-id').value, $('login-pw').value);
       const me = await Backend.whoami();
-      if (!me) throw new AppError('가입 정보를 찾지 못했어요. 다시 시도해 주세요.', 'no_profile');
+      if (!me) throw new AppError('가입 정보를 찾지 못했습니다. 다시 시도하세요.', 'no_profile');
       await enterAs(me, false);
       clearPasswords();
     } catch (err) {
@@ -6101,11 +6462,11 @@
   async function enterAs(me, welcome) {
     if (me.role === 'coach') {
       const data = await Backend.loadCoach(me.id);
-      if (!data.coach) throw new AppError('코치 정보를 불러오지 못했어요. 다시 시도해 주세요.', 'profile_load_failed');
+      if (!data.coach) throw new AppError('코치 정보를 불러오지 못했습니다. 다시 시도하세요.', 'profile_load_failed');
       enterCoachApp(data, welcome);
     } else {
       const data = await Backend.loadPlayer(me.id);
-      if (!data.player) throw new AppError('선수 정보를 불러오지 못했어요. 다시 시도해 주세요.', 'profile_load_failed');
+      if (!data.player) throw new AppError('선수 정보를 불러오지 못했습니다. 다시 시도하세요.', 'profile_load_failed');
       enterPlayerApp(data, welcome);
     }
     $(me.role + '-login-id').textContent = me.loginId;
@@ -6171,8 +6532,8 @@
     phone: '<svg viewBox="0 0 24 24"><rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>'
   };
   const HOWTO = {
-    ios: [['share', '공유 버튼을 눌러요', '사파리 화면 아래에 있어요. 안 보이면 ⋯ 버튼을 먼저 눌러 보세요.'], ['plus', '“홈 화면에 추가”를 눌러요', '안 보이면 목록을 아래로 내려요.'], ['ok', '“추가”를 눌러요', '오른쪽 위에 있어요. 이제 홈 화면에서 열어요.']],
-    android: [['dots', '⋮ 버튼을 눌러요', '크롬 화면 오른쪽 위에 있어요.'], ['plus', '“홈 화면에 추가”를 눌러요', '“앱 설치”라고 나오기도 해요.'], ['ok', '“설치”나 “추가”를 눌러요', '이제 홈 화면에서 앱처럼 열어요.']]
+    ios: [['share', '공유 버튼 선택', 'Safari 하단 중앙의 공유 아이콘입니다. 보이지 않으면 ⋯ 메뉴를 먼저 누르세요.'], ['plus', '홈 화면에 추가 선택', '목록을 아래로 스크롤해 찾습니다.'], ['ok', '추가 선택', '우측 상단의 추가를 누르면 홈 화면에 생성됩니다.']],
+    android: [['dots', '⋮ 메뉴 선택', 'Chrome 우측 상단 메뉴입니다.'], ['plus', '앱 설치 또는 홈 화면에 추가 선택', '기기에 따라 표시 이름이 다릅니다.'], ['ok', '설치 선택', '홈 화면에서 독립 앱으로 실행됩니다.']]
   };
   function openHowto() {
     const ua = navigator.userAgent;
@@ -6181,12 +6542,12 @@
     const box = el('div', 'ask how');
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', '앱처럼 쓰는 방법');
+    box.setAttribute('aria-label', '앱 설치 안내');
     const inner = el('div');
     const close = () => { box.remove(); popLayers(1); };
     const draw = () => {
       inner.innerHTML = '';
-      inner.appendChild(el('h2', '', '앱처럼 쓰는 방법'));
+      inner.appendChild(el('h2', '', '앱 설치 안내'));
       const seg = el('div', 'seg2');
       [['ios', '아이폰'], ['android', '안드로이드']].forEach(([k, label]) => {
         const b = el('button', k === kind ? 'active' : '', label);
@@ -6196,7 +6557,7 @@
         seg.appendChild(b);
       });
       inner.appendChild(seg);
-      if (inApp) inner.appendChild(el('p', 'tip', `지금은 카톡 같은 앱 안에서 열려 있어요. 먼저 ${kind === 'ios' ? '사파리' : '크롬'}에서 이 주소를 열어 주세요.`));
+      if (inApp) inner.appendChild(el('p', 'tip', `현재 인앱 브라우저에서 열려 있습니다. 먼저 ${kind === 'ios' ? 'Safari' : 'Chrome'}에서 이 주소를 여세요.`));
       const ol = el('ol');
       HOWTO[kind].forEach(([icon, title, sub], i) => {
         const li = el('li');
@@ -6208,14 +6569,14 @@
         ol.appendChild(li);
       });
       inner.appendChild(ol);
-      inner.appendChild(el('p', 'tip', '설치를 먼저 하고, 홈 화면에 생긴 ONPOINT를 열어서 가입하세요. 인터넷 창에서 먼저 가입했다면 설치한 앱에서 로그인만 하면 돼요.'));
+      inner.appendChild(el('p', 'tip', '설치 후 홈 화면의 ONPOINT에서 가입하세요. 브라우저에서 이미 가입했다면 설치한 앱에서 로그인하면 됩니다.'));
       if (deferredInstallPrompt && kind === 'android') {
-        const now = el('button', 'btn-main', '지금 바로 설치하기');
+        const now = el('button', 'btn-main', '지금 설치');
         now.type = 'button';
         now.onclick = () => { triggerInstall(); close(); };
         inner.appendChild(now);
       }
-      const ok = el('button', deferredInstallPrompt && kind === 'android' ? 'btn-ghost' : 'btn-main', '알겠어요');
+      const ok = el('button', deferredInstallPrompt && kind === 'android' ? 'btn-ghost' : 'btn-main', '확인');
       ok.type = 'button';
       ok.onclick = close;
       inner.appendChild(ok);
@@ -6275,10 +6636,10 @@
       ];
     }
     return [
-      ['오늘 한 훈련', item.todayTraining],
-      ['오늘 배운 것', item.receivedFeedback || item.good],
-      ['해 보니 어땠어요?', item.myThought],
-      ['다음에 더 잘하고 싶은 것', item.selfFeedback || item.fix]
+      ['훈련 세션', item.todayTraining],
+      ['배운 점', item.receivedFeedback || item.good],
+      ['수행 소감', item.myThought],
+      ['다음 개선 목표', item.selfFeedback || item.fix]
     ];
   }
   function appendBlocks(container, item) {
@@ -6308,9 +6669,9 @@
     const options = opts || {};
     const box = el('div', 'fbv');
     const top = el('div', 'fbv-top');
-    top.appendChild(el('span', '', options.title || '코치님 피드백'));
+    top.appendChild(el('span', '', options.title || '코치 피드백'));
     if (options.onEdit) {
-      const b = el('button', '', '고치기');
+      const b = el('button', '', '수정');
       b.type = 'button';
       b.onclick = options.onEdit;
       top.appendChild(b);
@@ -6328,8 +6689,8 @@
       else if (state) line.appendChild(el('span', 'fbv-state' + (done ? ' done' : ''), state));
       dl.appendChild(line);
     };
-    if (fb.mission) row('미션', fb.mission, fb.missionDone ? '완료 ✓' : '아직 안 했어요', fb.missionDone, options.canDo && missionButton(fb));
-    if (fb.drill) row('추천 연습', fb.drill, fb.mission ? '' : fb.missionDone ? '완료 ✓' : '아직 안 했어요', !fb.mission && fb.missionDone, options.canDo && !fb.mission && missionButton(fb));
+    if (fb.mission) row('미션', fb.mission, fb.missionDone ? '완료' : '미완료', fb.missionDone, options.canDo && missionButton(fb));
+    if (fb.drill) row('권장 드릴', fb.drill, fb.mission ? '' : fb.missionDone ? '완료' : '미완료', !fb.mission && fb.missionDone, options.canDo && !fb.mission && missionButton(fb));
     if (dl.children.length) box.appendChild(dl);
     return box;
   }
@@ -6337,7 +6698,7 @@
   function renderBarList(container, pairs) {
     container.innerHTML = '';
     if (!pairs.length) {
-      container.appendChild(emptyBlock('chart-bar', '아직 훈련 데이터가 없어요'));
+      container.appendChild(emptyBlock('chart-bar', '훈련 데이터가 없습니다'));
       return;
     }
     const maxCount = pairs[0][1] || 1;
@@ -6881,14 +7242,14 @@
     try {
       dataUrl = exportBoardDataUrl();
     } catch (e) {
-      showToast('전술판 이미지를 저장하지 못했어요');
+      showToast('전술판 이미지를 저장하지 못했습니다');
       return;
     }
     formBoardImage = dataUrl;
     formBoardField = boardField;
     renderBoardField();
     closeBoardEditor();
-    showToast('전술판을 적용했어요');
+    showToast('전술판을 적용했습니다');
   }
 
   function boardRelPos(clientX, clientY) {
@@ -7268,7 +7629,7 @@
     if (isMatch) {
       const opponent = $('m-opponent').value.trim();
       if (!opponent) {
-        showToast('상대팀명을 입력해 주세요');
+        showToast('상대팀 이름을 입력하세요');
         try { $('m-opponent').focus(); } catch (e) {}
         return;
       }
@@ -7336,7 +7697,7 @@
       if (wasEdit) renderPlayerApp();
       else goTab('write', 'write', switchPlayerTab);
       scheduleRefresh();
-      if (wasEdit) showToast('수정했어요');
+      if (wasEdit) showToast('수정되었습니다');
       else showDone(isMatch);
     } catch (err) {
       showToast(friendlyError(err));
@@ -7366,7 +7727,7 @@
   }
 
   function buildFilterStrip() {
-    fillSelect($('filter-strip'), [['전체', '훈련과 경기 모두'], ['훈련', '훈련만'], ['경기 복기', '경기만']], activeFilter);
+    fillSelect($('filter-strip'), [['전체', '전체 (훈련·경기)'], ['훈련', '훈련 일지'], ['경기 복기', '경기 복기']], activeFilter);
   }
   function syncFilterStrip() {
     $('filter-strip').value = activeFilter;
@@ -7374,10 +7735,10 @@
 
   function emptyNotesCard() {
     const card = el('div', 'card');
-    card.appendChild(emptyBlock('pencil', '아직 남긴 기록이 없어요', '오늘 훈련이나 경기를 첫 기록으로 남겨 보세요!'));
+    card.appendChild(emptyBlock('pencil', '등록된 일지가 없습니다', '첫 일지를 작성해 보세요.'));
     const btn = el('button', 'btn-main');
     btn.type = 'button';
-    btn.innerHTML = glyph('pencil', 16) + '<span>첫 일지 쓰기</span>';
+    btn.innerHTML = glyph('pencil', 16) + '<span>첫 일지 작성</span>';
     btn.onclick = () => { switchPlayerTab('write'); window.scrollTo(0, 0); startWriting('training'); };
     card.appendChild(btn);
     return card;
@@ -7394,7 +7755,7 @@
     const bar = el('div');
     bar.id = 'undo';
     bar.setAttribute('role', 'status');
-    bar.appendChild(el('span', '', '기록을 지웠어요'));
+    bar.appendChild(el('span', '', '일지를 삭제했습니다'));
     const b = el('button', '', '되돌리기');
     b.type = 'button';
     b.onclick = () => {
@@ -7420,7 +7781,7 @@
     const top = el('div', 'entry-top');
     const meta = metaRow(item);
     if (fb && freshFeedback.has(item.id)) {
-      const fresh = el('div', 'fresh', 'New feedback');
+      const fresh = el('div', 'fresh', '새 피드백');
       fresh.lang = 'en';
       card.appendChild(fresh);
     }
@@ -7462,7 +7823,7 @@
     if (view) card.appendChild(view);
 
     if (fb) {
-      card.appendChild(buildFeedbackBlock(fb, { title: '코치님 피드백', canDo: true }));
+      card.appendChild(buildFeedbackBlock(fb, { title: '코치 피드백', canDo: true }));
     } else {
       const pending = el('div', 'pending-row');
       pending.innerHTML = `<span class="badge amber">${glyph('clock', 12)}코치 피드백 대기 중</span>`;
@@ -7486,10 +7847,10 @@
     const filtered = list.filter((x) => entryMatchesFilter(x) && matchesNotesState(x) && (!q || entryHaystack(x).includes(q)));
     if (!filtered.length) {
       const card = el('div', 'card');
-      if (q) card.appendChild(emptyBlock('search', '찾는 기록이 없어요', '다른 말로 찾아보세요.'));
-      else if (notesState === 'got') card.appendChild(emptyBlock('megaphone', '아직 받은 피드백이 없어요', '코치님이 남기면 홈에서 바로 알려 줄게요.'));
-      else if (notesState === 'wait') card.appendChild(emptyBlock('check-circle', '기다리는 기록이 없어요', '모두 피드백을 받았어요.'));
-      else card.appendChild(emptyBlock('list', '아직 기록이 없어요', '위에서 다른 종류를 골라 보세요.'));
+      if (q) card.appendChild(emptyBlock('search', '검색 결과가 없습니다', '다른 검색어로 시도하세요.'));
+      else if (notesState === 'got') card.appendChild(emptyBlock('megaphone', '받은 피드백이 없습니다', '코치가 피드백을 등록하면 홈에서 알려 드립니다.'));
+      else if (notesState === 'wait') card.appendChild(emptyBlock('check-circle', '대기 중인 일지가 없습니다', '모든 일지에 피드백이 완료되었습니다.'));
+      else card.appendChild(emptyBlock('list', '일지가 없습니다', '상단에서 다른 유형을 선택하세요.'));
       listEl.appendChild(card);
       return;
     }
@@ -7599,14 +7960,14 @@
     section.innerHTML = '';
     const stats = computeSkillStats(entriesList);
     const head = el('div', 'card-head');
-    head.appendChild(el('h2', 'card-title', '내 능력 그래프'));
+    head.appendChild(el('h2', 'card-title', '역량 프로파일'));
     const hasAny = stats.recentCount > 0 && stats.overall.value !== null;
-    head.appendChild(el('span', 'badge', hasAny ? `종합 ${stats.overall.value.toFixed(1)} / 5` : '점수 없음'));
+    head.appendChild(el('span', 'badge', hasAny ? `종합 ${stats.overall.value.toFixed(1)} / 5` : '데이터 없음'));
     section.appendChild(head);
 
     if (!hasAny) {
-      section.appendChild(emptyBlock('chart-bar', '아직 역량 점수가 없어요',
-        '일지에서 내 점수를 1~5점으로 남기면 다이아몬드 그래프가 그려져요.'));
+      section.appendChild(emptyBlock('chart-bar', '역량 점수 데이터가 없습니다',
+        '일지에 4대 역량 점수(1~5)를 기록하면 레이더 차트가 표시됩니다.'));
       return;
     }
     const chartWrap = el('div', 'chart-wrap');
@@ -7677,7 +8038,7 @@
         const fbFields = [];
         if (fb.comment) fbFields.push(['코치 코멘트', fb.comment]);
         if (fb.mission) fbFields.push(['다음 미션', fb.mission]);
-        if (fb.drill) fbFields.push(['추천 연습', fb.drill]);
+        if (fb.drill) fbFields.push(['권장 드릴', fb.drill]);
         records.push({
           date: e.date || '', tie: fb.at || '', order: 1, id: e.id,
           fields: fbFields.map(([label, text]) => [label, String(text)])
@@ -7719,13 +8080,13 @@
     section.innerHTML = '';
     const { ranked, entryCount, feedbackCount } = collectAnalysis(entriesList);
     const head = el('div', 'card-head');
-    head.appendChild(el('h2', 'card-title', '자주 나온 피드백'));
+    head.appendChild(el('h2', 'card-title', '피드백 패턴 분석'));
     head.appendChild(el('span', 'badge', ranked.length ? `TOP ${Math.min(3, ranked.length)}` : '분석 대기'));
     section.appendChild(head);
 
     if (!ranked.length) {
-      section.appendChild(emptyBlock('target', '아직 분석할 피드백이 부족해요',
-        '기록이 쌓이면 자주 나온 말을 모아서 보여 줘요.'));
+      section.appendChild(emptyBlock('target', '분석할 피드백이 부족합니다',
+        '기록이 누적되면 반복되는 피드백을 자동 집계합니다.'));
       return;
     }
     const top = ranked.slice(0, 3);
@@ -7734,11 +8095,11 @@
     const rx = el('div', 'rx-box');
     const rxLabel = el('div', 'rx-label');
     rxLabel.innerHTML = glyph('target', 14);
-    rxLabel.appendChild(el('span', '', '다음 훈련에 해 볼 것'));
+    rxLabel.appendChild(el('span', '', '다음 훈련 실행 과제'));
     rx.appendChild(rxLabel);
     rx.appendChild(el('div', 'rx-title', `${first.label} 집중 훈련`));
     rx.appendChild(el('div', 'rx-text', first.prescription));
-    rx.appendChild(el('div', 'rx-drill', `추천 연습 · ${first.drill}`));
+    rx.appendChild(el('div', 'rx-drill', `권장 드릴 · ${first.drill}`));
     section.appendChild(rx);
 
     const list = el('div', 'fb-rank-list');
@@ -7761,7 +8122,7 @@
     });
     section.appendChild(list);
     section.appendChild(el('p', 'summary-line',
-      `일지 ${entryCount}건 · 코치 피드백 ${feedbackCount}건의 텍스트를 8개 역량 키워드로 자동 집계했어요.`));
+      `일지 ${entryCount}건 · 코치 피드백 ${feedbackCount}건을 8개 역량 키워드로 자동 집계했습니다.`));
   }
 
   /* ======================================================================
@@ -7770,10 +8131,10 @@
   /* 미션마다 완료 버튼을 둔다. 홈에는 안 끝난 것 전부와 오늘 끝낸 것. */
   function missionButton(fb) {
     const done = Boolean(fb.missionDone);
-    const b = el('button', 'm-do' + (done ? ' done' : ''), done ? '완료 ✓' : '완료하기');
+    const b = el('button', 'm-do' + (done ? ' done' : ''), done ? '완료' : '완료 처리');
     b.type = 'button';
     b.setAttribute('aria-pressed', String(done));
-    b.setAttribute('aria-label', `${fb.mission || fb.drill} ${done ? '완료 취소하기' : '완료하기'}`);
+    b.setAttribute('aria-label', `${fb.mission || fb.drill} ${done ? '완료 취소' : '완료 처리'}`);
     b.onclick = () => toggleMission(fb.entryId, b);
     return b;
   }
@@ -7790,7 +8151,7 @@
     box.innerHTML = '';
     box.classList.toggle('hidden', !list.length);
     if (!list.length) return;
-    box.appendChild(el('h2', 'card-title', todo.length ? `해야 할 미션 ${todo.length}개` : '미션을 다 끝냈어요!'));
+    box.appendChild(el('h2', 'card-title', todo.length ? `진행 중 미션 ${todo.length}개` : '모든 미션을 완료했습니다'));
     const ul = el('ul', 'm-list');
     const LIMIT = 5;
     (missionsOpen ? list : list.slice(0, LIMIT)).forEach((fb) => {
@@ -7798,14 +8159,14 @@
       const text = el('div');
       const entry = state.entries.find((e) => e.id === fb.entryId);
       text.appendChild(el('b', '', fb.mission || fb.drill));
-      if (fb.mission && fb.drill) text.appendChild(el('small', '', `추천 연습: ${fb.drill}`));
-      if (entry) text.appendChild(el('small', '', `${dayWord(entry.date)} ${entry.type || (entry.kind === 'match' ? '경기' : '훈련')}에서 받았어요`));
+      if (fb.mission && fb.drill) text.appendChild(el('small', '', `권장 드릴: ${fb.drill}`));
+      if (entry) text.appendChild(el('small', '', `${dayWord(entry.date)} ${entry.type || (entry.kind === 'match' ? '경기' : '훈련')} 기록에 대한 피드백`));
       li.append(text, missionButton(fb));
       ul.appendChild(li);
     });
     box.appendChild(ul);
     if (list.length > LIMIT) {
-      const more = el('button', 'fold-btn', missionsOpen ? '접기' : `${list.length - LIMIT}개 더 보기`);
+      const more = el('button', 'fold-btn', missionsOpen ? '접기' : `${list.length - LIMIT}건 더 보기`);
       more.type = 'button';
       more.onclick = () => { missionsOpen = !missionsOpen; renderMissionRemind(); };
       box.appendChild(more);
@@ -7827,7 +8188,7 @@
       feedbackMap = new Map(state.feedback.map((f) => [f.entryId, f]));
       renderPlayerApp();
       scheduleRefresh();
-      showToast(next ? '미션 완료! 코치님도 볼 수 있어요' : '미션 완료를 취소했어요');
+      showToast(next ? '미션 완료 · 코치에게 반영됩니다' : '미션 완료를 취소했습니다');
     } catch (err) {
       showToast(friendlyError(err));
       setBusy(btn, false);
@@ -7850,25 +8211,29 @@
     const latest = entries[0];
     if (latest) {
       const isMatch = latest.kind === 'match';
-      $('p-remind-title').textContent = '지난번에 적은 것';
+      const latestFb = feedbackMap.get(latest.id);
+      $('p-remind-title').textContent = '내가 받은 피드백';
       let mainLine = '';
       let subLine = '';
       if (isMatch) {
-        const opp = latest.opponent || '상대';
-        const sf = latest.scoreFor != null ? latest.scoreFor : 0;
-        const sa = latest.scoreAgainst != null ? latest.scoreAgainst : 0;
-        mainLine = `vs ${opp} ${sf}:${sa}${latest.result ? ' (' + latest.result + ')' : ''} · 아쉬운 것: ${latest.badMoments || '-'}`;
-        subLine = latest.improveNext ? `고칠 것: ${latest.improveNext}` : '';
+        mainLine = (latestFb && (latestFb.comment || latestFb.mission))
+          || latest.badMoments || latest.goodMoments || latest.receivedFeedback || '';
+        subLine = latest.improveNext ? `개선 목표 · ${latest.improveNext}` : '';
       } else {
-        mainLine = latest.receivedFeedback || latest.selfFeedback || latest.todayTraining || '적은 내용이 없어요.';
-        subLine = '';
+        mainLine = latest.receivedFeedback
+          || (latestFb && (latestFb.comment || latestFb.mission))
+          || '';
+        if (latest.myThought) subLine = `느낀 점 · ${latest.myThought}`;
+        else if (latest.selfFeedback) subLine = `개선 목표 · ${latest.selfFeedback}`;
+        else if (latestFb && latestFb.comment && latest.receivedFeedback && latestFb.comment !== latest.receivedFeedback) subLine = `코치 피드백 · ${latestFb.comment}`;
       }
+      if (!mainLine && !subLine) mainLine = '기록된 피드백·느낀 점이 없습니다.';
       $('p-remind-received').textContent = mainLine;
       $('p-remind-self').textContent = subLine;
       $('p-remind-self').classList.toggle('hidden', !subLine);
     } else {
-      $('p-remind-title').textContent = '지난번에 적은 것';
-      $('p-remind-received').textContent = '첫 기록을 남기면 다음 훈련 때 여기서 다시 보여 줘요';
+      $('p-remind-title').textContent = '내가 받은 피드백';
+      $('p-remind-received').textContent = '첫 일지를 저장하면 받은 피드백과 느낀 점이 여기에 표시됩니다';
       $('p-remind-self').textContent = '';
       $('p-remind-self').classList.add('hidden');
     }
@@ -7882,7 +8247,7 @@
     $('coach-badge').textContent = '연결됨';
     $('coach-badge').className = 'badge green';
     $('coach-banner-text').textContent =
-      `${coachName ? coachName + ' 코치' : '담당 코치'}와 연결됨 · 초대 코드 ${profile.coachCode || '-'} · 코치님이 남긴 피드백이 일지마다 표시돼요.`;
+      `${coachName ? coachName + ' 코치' : '담당 코치'}와 연결됨 · 초대 코드 ${profile.coachCode || '-'} · 코치 피드백이 일지별로 표시됩니다.`;
 
     renderPlayerNotes(entries);
 
@@ -7945,8 +8310,8 @@
     $('set-player-coach-code').textContent = p.coachCode || 'ONP---';
     const cname = state.coachForPlayer && state.coachForPlayer.name;
     $('set-player-coach-hint').textContent = cname
-      ? `${cname} 코치와 연결되어 있어요.`
-      : '담당 코치와 연결되어 있어요.';
+      ? `${cname} 코치와 연결되어 있습니다.`
+      : '담당 코치와 연결되어 있습니다.';
     $('player-reset-ask-box').classList.add('hidden');
     openSheet('player-settings-sheet');
   }
@@ -7955,12 +8320,12 @@
     if (!state.player) return;
     const name = $('set-name').value.trim();
     if (!name) {
-      showToast('이름을 입력해 주세요');
+      showToast('이름을 입력하세요');
       try { $('set-name').focus(); } catch (e) {}
       return;
     }
     if (!setPosition || !POSITIONS.includes(setPosition)) {
-      showToast('포지션을 선택해 주세요');
+      showToast('포지션을 선택하세요');
       return;
     }
     const btn = $('player-profile-save-btn');
@@ -7977,7 +8342,7 @@
       closeSheet('player-settings-sheet');
       renderPlayerApp();
       scheduleRefresh();
-      showToast('프로필을 저장했어요');
+      showToast('프로필을 저장했습니다');
     } catch (err) {
       showToast(friendlyError(err));
     } finally {
@@ -8059,12 +8424,12 @@
     const view = entryView(item);
     if (view) card.appendChild(view);
 
-    if (fb) card.appendChild(buildFeedbackBlock(fb, { title: '내가 보낸 피드백' }));
+    if (fb) card.appendChild(buildFeedbackBlock(fb, { title: '등록된 피드백' }));
 
     const foot = el('div', 'entry-foot');
     const btn = el('button', fb ? 'btn-ghost' : 'btn-main');
     btn.type = 'button';
-    btn.innerHTML = glyph(fb ? 'pencil' : 'megaphone', 15) + `<span>${fb ? '피드백 수정' : '피드백 남기기'}</span>`;
+    btn.innerHTML = glyph(fb ? 'pencil' : 'megaphone', 15) + `<span>${fb ? '피드백 수정' : '피드백 작성'}</span>`;
     if (fb) {
       btn.style.minHeight = '44px';
       btn.style.fontSize = '14px';
@@ -8088,7 +8453,7 @@
     const mine = (e) => !coachPlayerFilter || e.playerId === coachPlayerFilter;
     const allPending = pendingEntries();
     const lists = { pending: allPending.filter(mine), done: doneEntries().filter(mine) };
-    $('coach-head').textContent = allPending.length ? `피드백 ${allPending.length}개가 기다려요` : '모두 확인했어요';
+    $('coach-head').textContent = allPending.length ? `피드백 대기 ${allPending.length}건` : '검토 완료 · 대기 없음';
     $('pending-count').textContent = lists.pending.length;
     $('done-count').textContent = lists.done.length;
     document.querySelectorAll('[data-fbstate]').forEach((b) => {
@@ -8109,9 +8474,9 @@
     const list = lists[coachFbState];
     if (!list.length) {
       const card = el('div', 'card');
-      if (coachFbState === 'done') card.appendChild(emptyBlock('inbox-tray', '아직 보낸 피드백이 없어요', '대기 중을 눌러 첫 피드백을 남겨 보세요.'));
-      else if (!state.entries.length) card.appendChild(emptyBlock('inbox-tray', '아직 도착한 일지가 없어요', '선수가 기록하면 바로 여기에 나타나요.'));
-      else card.appendChild(emptyBlock('check-circle', '기다리는 일지가 없어요', '새 일지가 오면 여기에 나타나요.'));
+      if (coachFbState === 'done') card.appendChild(emptyBlock('inbox-tray', '등록된 피드백이 없습니다', '피드백 대기 탭에서 첫 피드백을 작성하세요.'));
+      else if (!state.entries.length) card.appendChild(emptyBlock('inbox-tray', '도착한 일지가 없습니다', '선수가 일지를 저장하면 바로 표시됩니다.'));
+      else card.appendChild(emptyBlock('check-circle', '대기 중인 일지가 없습니다', '새 일지가 등록되면 여기에 표시됩니다.'));
       box.appendChild(card);
     }
     if (coachFbState === 'pending' && !coachPlayerFilter) {
@@ -8122,7 +8487,7 @@
     }
     list.slice(0, coachShown).forEach((item) => box.appendChild(buildCoachRow(item)));
     if (list.length > coachShown) {
-      const more = el('button', 'btn-ghost', `${list.length - coachShown}개 더 보기`);
+      const more = el('button', 'btn-ghost', `${list.length - coachShown}건 더 보기`);
       more.type = 'button';
       more.style.minHeight = '54px';
       more.onclick = () => { coachShown += 10; renderCoachPendingTab(); };
@@ -8153,8 +8518,8 @@
   function gistView(item) {
     const pairs = item.kind === 'match'
       ? [['잘한 것', item.goodMoments], ['아쉬운 것', item.badMoments]]
-      : item.receivedFeedback ? [['오늘 배운 것', item.receivedFeedback]]
-        : item.selfFeedback ? [['다음에 더 잘하고 싶은 것', item.selfFeedback]] : [['오늘 한 훈련', item.todayTraining]];
+      : item.receivedFeedback ? [['배운 점', item.receivedFeedback]]
+        : item.selfFeedback ? [['다음 개선 목표', item.selfFeedback]] : [['훈련 세션', item.todayTraining]];
     const dl = el('dl', 'gist');
     pairs.filter(([, v]) => v).forEach(([k, v]) => {
       const d = el('div');
@@ -8209,16 +8574,16 @@
     const who = el('div');
     who.appendChild(el('div', 'crow-name', pl.name || '선수'));
     top.appendChild(who);
-    if (waiting > 1) top.appendChild(el('span', 'badge red-soft', `대기 ${waiting}개`));
+    if (waiting > 1) top.appendChild(el('span', 'badge red-soft', `대기 ${waiting}건`));
     card.appendChild(top);
     card.appendChild(metaRow(item));
     if (isMatch) card.appendChild(scoreboardEl(item, pl.team));
     const gist = gistView(item);
     if (gist) card.appendChild(gist);
     if (fb) {
-      card.appendChild(buildFeedbackBlock(fb, { title: '내가 보낸 피드백', onEdit: () => openFeedbackSheet(item.id) }));
+      card.appendChild(buildFeedbackBlock(fb, { title: '등록된 피드백', onEdit: () => openFeedbackSheet(item.id) }));
     } else {
-      const go = el('button', 'btn-main', '피드백 남기기');
+      const go = el('button', 'btn-main', '피드백 작성');
       go.type = 'button';
       go.onclick = () => openFeedbackSheet(item.id);
       card.appendChild(go);
@@ -8251,11 +8616,11 @@
     $('coach-players-body').classList.toggle('hidden', !hasPlayers);
     if (!hasPlayers) return;
 
-    $('coach-players-count-title').textContent = `우리 선수 ${state.players.length}명`;
+    $('coach-players-count-title').textContent = `담당 선수 ${state.players.length}명`;
     const list = $('players-list');
     list.innerHTML = '';
     const sortSel = $('coach-player-sort');
-    fillSelect(sortSel, [['quiet', '기록 안 한 선수 먼저'], ['busy', '기록 많은 선수 먼저'], ['name', '이름순']], playerSort);
+    fillSelect(sortSel, [['quiet', '최근 미작성 순'], ['busy', '최근 다작성 순'], ['name', '이름순']], playerSort);
     sortSel.onchange = () => { playerSort = sortSel.value; renderCoachPlayersTab(); };
     const wk = (p) => weekEntriesOfPlayer(p.id).length;
     const byName = (a, b) => String(a.name).localeCompare(String(b.name), 'ko');
@@ -8276,7 +8641,7 @@
       const weekCount = wk(pl);
       const waiting = pendingEntries().filter((e) => e.playerId === pl.id).length;
       if (waiting) idRow.appendChild(el('span', 'badge red-soft', `대기 ${waiting}`));
-      btn.appendChild(el('div', 'plain-line', weekCount ? `최근 7일 동안 ${weekCount}번 기록했어요` : '최근 7일 동안 기록이 없어요'));
+      btn.appendChild(el('div', 'plain-line', weekCount ? `최근 7일 · 일지 ${weekCount}건` : '최근 7일 · 일지 없음'));
       btn.appendChild(weekDotsEl(entriesOfPlayer(pl.id)));
 
       btn.onclick = () => openPlayerSheet(pl.id);
@@ -8303,7 +8668,7 @@
       body.innerHTML = '';
       return;
     }
-    $('player-sheet-title').textContent = `${pl.name} 선수`;
+    $('player-sheet-title').textContent = `${pl.name} 프로필`;
     body.innerHTML = '';
 
     const info = el('div', 'player-info-card');
@@ -8340,7 +8705,7 @@
 
     body.appendChild(el('h3', 'section-subtitle', `일지 히스토리 (${entries.length}건)`));
     if (!entries.length) {
-      body.appendChild(emptyBlock('inbox-tray', '아직 작성한 일지가 없어요', '선수가 첫 일지를 올리면 여기에 표시돼요.'));
+      body.appendChild(emptyBlock('inbox-tray', '작성된 일지가 없습니다', '선수가 첫 일지를 저장하면 여기에 표시됩니다.'));
     } else {
       const entryList = el('div', 'entry-sheet-list');
       entries.forEach((item) => {
@@ -8371,7 +8736,7 @@
   function syncDrillChips() {
     const sel = $('fb-drill-select');
     const custom = $('fb-drill-custom');
-    fillSelect(sel, [['', '연습 고르기'], ...DRILL_CHIPS.map((n) => [n, n]), ['__custom', '직접 적기']], custom.value.trim() ? '__custom' : fbDrill);
+    fillSelect(sel, [['', '권장 드릴 선택'], ...DRILL_CHIPS.map((n) => [n, n]), ['__custom', '직접 입력']], custom.value.trim() ? '__custom' : fbDrill);
     custom.classList.toggle('hidden', sel.value !== '__custom');
     sel.onchange = () => {
       const own = sel.value === '__custom';
@@ -8390,9 +8755,9 @@
     if (!item) return;
     fbEntryId = entryId;
     const fb = feedbackMap.get(entryId);
-    $('feedback-sheet-title').textContent = fb ? '피드백 수정' : '피드백 남기기';
+    $('feedback-sheet-title').textContent = fb ? '피드백 수정' : '피드백 작성';
     const saveSpan = $('fb-save-btn').querySelector('span');
-    if (saveSpan) saveSpan.textContent = fb ? '피드백 수정 저장' : '피드백 보내기';
+    if (saveSpan) saveSpan.textContent = fb ? '수정 저장' : '피드백 전송';
 
     const pl = playerMap.get(item.playerId) || { name: '선수', team: '', position: '', number: '' };
     const recap = $('feedback-recap');
@@ -8425,7 +8790,7 @@
       $('fb-mission').value = kept.mission || '';
       $('fb-drill-custom').value = kept.custom || '';
       fbDrill = kept.drill || '';
-      showToast('쓰던 피드백을 불러왔어요');
+      showToast('작성 중이던 피드백을 불러왔습니다');
     }
     syncDrillChips();
     syncQuick();
@@ -8438,7 +8803,7 @@
     if (!item) return;
     const comment = $('fb-comment').value.trim();
     if (!comment) {
-      showToast('해 줄 말을 하나 골라 주세요');
+      showToast('코멘트를 입력하거나 문구를 선택하세요');
       try { $('fb-comment').focus(); } catch (e) {}
       return;
     }
@@ -8467,7 +8832,7 @@
       renderCoachApp();
       if (openPlayerId && !$('player-sheet').classList.contains('hidden')) renderPlayerSheet(true);
       scheduleRefresh();
-      showToast(wasEdit ? '피드백을 고쳤어요' : '피드백을 보냈어요');
+      showToast(wasEdit ? '피드백을 수정했습니다' : '피드백을 전송했습니다');
       if (fbGoNext) {
         fbGoNext = false;
         const wait = pendingEntries().filter((e) => !coachPlayerFilter || e.playerId === coachPlayerFilter);
@@ -8520,16 +8885,16 @@
       lines.push(`${d.ms.done} / ${d.ms.total}건 완료 (${d.ms.rate}%)`);
       if (d.feedback && d.feedback.mission) lines.push(`- 최근 미션: ${d.feedback.mission}`);
     } else {
-      lines.push('아직 부여된 미션이 없어요');
+      lines.push('등록된 미션이 없습니다');
     }
     lines.push('');
-    lines.push('■ 코치 핵심 피드백');
-    lines.push(d.feedback && d.feedback.comment ? d.feedback.comment : '아직 코치 피드백이 없어요');
+    lines.push('■ 핵심 코칭 피드백');
+    lines.push(d.feedback && d.feedback.comment ? d.feedback.comment : '등록된 코치 피드백이 없습니다');
     lines.push('');
     lines.push('■ 추천 연습');
-    lines.push(d.feedback && d.feedback.drill ? d.feedback.drill : '아직 추천 연습이 없어요');
+    lines.push(d.feedback && d.feedback.drill ? d.feedback.drill : '권장 드릴이 없습니다');
     lines.push('');
-    lines.push('오늘도 함께 성장해요. ONPOINT');
+    lines.push('이번 주도 수고 많았습니다. ONPOINT');
     return lines.join('\n');
   }
 
@@ -8543,7 +8908,7 @@
       selectedReportPlayerId = state.players[0].id;
     }
     const picker = $('report-player-pills');
-    fillSelect(picker, state.players.map((p) => [p.id, state.reportChecks[`${p.id}|${isoWeekKey()}`] ? `${p.name} (이번 주 보냄)` : p.name]), selectedReportPlayerId);
+    fillSelect(picker, state.players.map((p) => [p.id, state.reportChecks[`${p.id}|${isoWeekKey()}`] ? `${p.name} · 발송 완료` : p.name]), selectedReportPlayerId);
     picker.onchange = () => { selectedReportPlayerId = picker.value; renderCoachReportTab(); };
 
     const d = reportDataFor(selectedReportPlayerId);
@@ -8562,24 +8927,24 @@
     const fill = $('report-rate-fill');
     fill.style.width = `${d.count ? Math.max(8, d.rate) : 0}%`;
     $('report-rate-note').textContent = d.count >= WEEKLY_TARGET
-      ? `주간 목표 ${WEEKLY_TARGET}회를 채웠어요`
+      ? `주간 목표 ${WEEKLY_TARGET}회 달성`
       : `주간 목표 ${WEEKLY_TARGET}회 중 ${d.count}회 작성`;
 
     $('report-mission-text').textContent = d.ms.total
       ? `${d.ms.done} / ${d.ms.total}건 완료 (${d.ms.rate}%)` + (d.feedback && d.feedback.mission ? ` · 최근 미션: ${d.feedback.mission}` : '')
-      : '아직 부여된 미션이 없어요';
-    $('report-feedback-text').textContent = d.feedback && d.feedback.comment ? d.feedback.comment : '아직 코치 피드백이 없어요';
-    $('report-drill-text').textContent = d.feedback && d.feedback.drill ? d.feedback.drill : '아직 추천 연습이 없어요';
+      : '등록된 미션이 없습니다';
+    $('report-feedback-text').textContent = d.feedback && d.feedback.comment ? d.feedback.comment : '등록된 코치 피드백이 없습니다';
+    $('report-drill-text').textContent = d.feedback && d.feedback.drill ? d.feedback.drill : '권장 드릴이 없습니다';
     $('report-copy-fallback').value = buildReportText(d, coach);
 
     const sentBtn = $('report-sent-btn');
     const isSent = Boolean(d.sentAt);
     sentBtn.classList.toggle('done', isSent);
     sentBtn.setAttribute('aria-pressed', isSent ? 'true' : 'false');
-    sentBtn.innerHTML = glyph(isSent ? 'check-circle' : 'check', 16) + `<span>${isSent ? '보냈어요 ✓' : '카톡으로 보냈으면 누르기'}</span>`;
+    sentBtn.innerHTML = glyph(isSent ? 'check-circle' : 'check', 16) + `<span>${isSent ? '발송 완료' : '발송 완료 표시'}</span>`;
     $('report-sent-note').textContent = isSent
-      ? `${fmtStamp(d.sentAt)} 보냄 · 다시 누르면 취소돼요`
-      : '눌러 두면 누구에게 보냈는지 기억해 둬요';
+      ? `${fmtStamp(d.sentAt)} 발송 · 다시 누르면 해제`
+      : '이번 주 발송 여부를 기록합니다';
   }
 
   async function copyText(text, okMsg, fallbackEl) {
@@ -8613,7 +8978,7 @@
       }
     }
     if (ok) {
-      showToast(okMsg || '복사했어요');
+      showToast(okMsg || '복사했습니다');
     } else {
       if (fallbackEl) {
         try {
@@ -8622,7 +8987,7 @@
           fallbackEl.setSelectionRange(0, fallbackEl.value.length);
         } catch (e) {}
       }
-      showToast('자동 복사가 안 되면 선택된 텍스트를 길게 눌러 직접 복사해 주세요');
+      showToast('자동 복사가 되지 않으면 선택된 텍스트를 길게 눌러 복사하세요');
     }
     return ok;
   }
@@ -8632,13 +8997,13 @@
     const d = reportDataFor(selectedReportPlayerId);
     const text = buildReportText(d, state.coach || {});
     $('report-copy-fallback').value = text;
-    copyText(text, '리포트를 복사했어요', $('report-copy-fallback'));
+    copyText(text, '리포트를 복사했습니다', $('report-copy-fallback'));
   }
 
   function copyInviteCode() {
     const code = state.coach && state.coach.inviteCode;
     if (!code) return;
-    copyText(code, '초대 코드를 복사했어요', null);
+    copyText(code, '초대 코드를 복사했습니다', null);
   }
 
   async function toggleReportSent() {
@@ -8659,7 +9024,7 @@
       else delete state.reportChecks[key];
       renderCoachApp();
       scheduleRefresh();
-      showToast(next ? '발송 완료로 체크했어요' : '발송 완료 체크를 해제했어요');
+      showToast(next ? '발송 완료로 표시했습니다' : '발송 완료 표시를 해제했습니다');
     } catch (err) {
       showToast(friendlyError(err));
     } finally {
@@ -8721,7 +9086,7 @@
     if (!state.coach) return;
     const name = $('set-coach-name').value.trim();
     if (!name) {
-      showToast('코치 이름을 입력해 주세요');
+      showToast('코치 이름을 입력하세요');
       try { $('set-coach-name').focus(); } catch (e) {}
       return;
     }
@@ -8737,7 +9102,7 @@
       closeSheet('coach-settings-sheet');
       renderCoachApp();
       scheduleRefresh();
-      showToast('코치 프로필을 저장했어요');
+      showToast('코치 프로필을 저장했습니다');
     } catch (err) {
       showToast(friendlyError(err));
     } finally {
@@ -8873,7 +9238,7 @@
       const sf = Number($('m-score-for').value || 0);
       const sa = Number($('m-score-against').value || 0);
       const auto = computeResult(sf, sa);
-      if (sf !== sa && btn.dataset.val !== auto) { showToast(`${sf}:${sa}이면 '${auto}'예요. 점수를 먼저 고쳐 주세요`); return; }
+      if (sf !== sa && btn.dataset.val !== auto) { showToast(`${sf}:${sa}이면 '${auto}'입니다. 스코어를 먼저 수정하세요`); return; }
       formResult = btn.dataset.val;
       setActivePill($('result-group'), formResult);
     };
@@ -8915,7 +9280,7 @@
     });
     $('copy-json-btn').onclick = () => {
       const entries = state.entries;
-      if (!entries.length) { showToast('아직 백업할 기록이 없어요'); return; }
+      if (!entries.length) { showToast('백업할 일지가 없습니다'); return; }
       const text = entries.map((x) => {
         const isMatch = x.kind === 'match';
         return [
@@ -8925,10 +9290,10 @@
           isMatch && x.goodMoments ? `- 잘한 것: ${x.goodMoments}` : '',
           isMatch && x.badMoments ? `- 아쉬운 것: ${x.badMoments}` : '',
           isMatch && x.improveNext ? `- 다음 경기까지 고칠 것: ${x.improveNext}` : '',
-          !isMatch && x.todayTraining ? `- 훈련: ${x.todayTraining}` : '',
-          !isMatch && x.receivedFeedback ? `- 받은 피드백: ${x.receivedFeedback}` : '',
-          !isMatch && x.myThought ? `- 해 보니 어땠어요?: ${x.myThought}` : '',
-          !isMatch && x.selfFeedback ? `- 더 발전시킬 것: ${x.selfFeedback}` : ''
+          !isMatch && x.todayTraining ? `- 훈련 세션: ${x.todayTraining}` : '',
+          !isMatch && x.receivedFeedback ? `- 배운 점: ${x.receivedFeedback}` : '',
+          !isMatch && x.myThought ? `- 수행 소감: ${x.myThought}` : '',
+          !isMatch && x.selfFeedback ? `- 다음 개선 목표: ${x.selfFeedback}` : ''
         ].filter(Boolean).join('\n');
       }).join('\n\n');
       $('backup-text').textContent = text;
@@ -8998,7 +9363,7 @@
       formBoardImage = null;
       formBoardField = 'half';
       renderBoardField();
-      showToast('전술판을 삭제했어요');
+      showToast('전술판을 삭제했습니다');
     };
     $('board-thumb-btn').onclick = () => openBoardViewer(formBoardImage);
     $('board-viewer-close-btn').onclick = closeBoardViewer;
@@ -9052,7 +9417,7 @@
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       updateInstallUI();
-      showToast('홈 화면에 추가했어요');
+      showToast('홈 화면에 추가되었습니다');
     });
     try {
       const mq = window.matchMedia('(display-mode: standalone)');
