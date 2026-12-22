@@ -83,10 +83,29 @@ declare
   v_daily_entries json;
   v_teams_list json;
   v_client_env json;
+
+  -- 테스트/내부 팀 집계 제외: 지금 DB에 있는 해당 3개 팀의 고정 coach_code 목록만 사용합니다.
+  -- (이름 문자열 비교는 하지 않으므로, 같은 이름으로 새로 가입한 팀은 새 코드를 받아 정상 집계됩니다)
+  -- ONP041 = 윤○한(3자), ONP583 = 운○한, ONP977 = 운○
+  excluded_codes constant text[] := array['ONP041', 'ONP583', 'ONP977'];
+  excluded_user_ids uuid[];
+  excluded_player_ids uuid[];
 begin
   if encode(sha256(convert_to(coalesce(p_key, ''), 'UTF8')), 'hex') <> expected_hash then
     raise exception 'invalid stats key' using errcode = '42501';
   end if;
+
+  -- 제외 팀에 현재 속한 코치·선수 계정(user_id)과 선수 ID 목록.
+  -- 아래 모든 집계에서 이 목록과 excluded_codes 를 함께 제외합니다.
+  select coalesce(array_agg(distinct u), array[]::uuid[]) into excluded_user_ids from (
+    select user_id as u from public.coach_members where coach_code = any(excluded_codes)
+    union
+    select user_id as u from public.coaches where invite_code = any(excluded_codes)
+    union
+    select user_id as u from public.players where coach_code = any(excluded_codes)
+  ) eu;
+  select coalesce(array_agg(id), array[]::uuid[]) into excluded_player_ids
+  from public.players where coach_code = any(excluded_codes);
 
   if p_days is null or p_days not in (0, 7, 30) then
     win_days := 0;
@@ -94,21 +113,21 @@ begin
     win_days := p_days;
   end if;
 
-  select count(*) into v_teams from public.coaches;
-  select count(*) into v_coaches from public.coach_members where status <> 'removed';
-  select count(*) into v_players from public.players;
-  select count(*) into v_entries from public.entries;
-  select count(*) into v_feedback from public.feedback;
+  select count(*) into v_teams from public.coaches where invite_code <> all(excluded_codes);
+  select count(*) into v_coaches from public.coach_members where status <> 'removed' and coach_code <> all(excluded_codes);
+  select count(*) into v_players from public.players where coach_code <> all(excluded_codes);
+  select count(*) into v_entries from public.entries where coach_code <> all(excluded_codes) and player_id <> all(excluded_player_ids);
+  select count(*) into v_feedback from public.feedback where coach_code <> all(excluded_codes) and player_id <> all(excluded_player_ids);
 
   select
-    (select count(*) from public.coach_members where status <> 'removed' and (created_at at time zone 'Asia/Seoul')::date = today_kst)
-    + (select count(*) from public.players where (created_at at time zone 'Asia/Seoul')::date = today_kst)
+    (select count(*) from public.coach_members where status <> 'removed' and coach_code <> all(excluded_codes) and (created_at at time zone 'Asia/Seoul')::date = today_kst)
+    + (select count(*) from public.players where coach_code <> all(excluded_codes) and (created_at at time zone 'Asia/Seoul')::date = today_kst)
   into v_joined_today;
 
   select least(
-    coalesce((select min((created_at at time zone 'Asia/Seoul')::date) from public.coach_members where status <> 'removed'), today_kst),
-    coalesce((select min((created_at at time zone 'Asia/Seoul')::date) from public.players), today_kst),
-    coalesce((select min(entry_date) from public.entries), today_kst)
+    coalesce((select min((created_at at time zone 'Asia/Seoul')::date) from public.coach_members where status <> 'removed' and coach_code <> all(excluded_codes)), today_kst),
+    coalesce((select min((created_at at time zone 'Asia/Seoul')::date) from public.players where coach_code <> all(excluded_codes)), today_kst),
+    coalesce((select min(entry_date) from public.entries where coach_code <> all(excluded_codes) and player_id <> all(excluded_player_ids)), today_kst)
   ) into min_day;
 
   if win_days = 0 then
@@ -121,14 +140,16 @@ begin
   -- 전체 스냅샷 · 활성화 / 리텐션
   ---------------------------------------------------------------------------
   select count(distinct e.player_id) into v_activated_players
-  from public.entries e;
+  from public.entries e
+  where e.coach_code <> all(excluded_codes) and e.player_id <> all(excluded_player_ids);
 
   v_activation_rate := case when v_players > 0
     then round(100.0 * v_activated_players / v_players, 1) else 0 end;
 
   select count(distinct e.player_id) into v_wau_players
   from public.entries e
-  where e.entry_date between wk_start and today_kst;
+  where e.entry_date between wk_start and today_kst
+    and e.coach_code <> all(excluded_codes) and e.player_id <> all(excluded_player_ids);
 
   v_wau_rate := case when v_players > 0
     then round(100.0 * v_wau_players / v_players, 1) else 0 end;
@@ -138,6 +159,7 @@ begin
     select e.player_id
     from public.entries e
     where e.entry_date between wk_prev_start and today_kst
+      and e.coach_code <> all(excluded_codes) and e.player_id <> all(excluded_player_ids)
     group by e.player_id
     having bool_or(e.entry_date between wk_start and today_kst)
        and bool_or(e.entry_date between wk_prev_start and wk_prev_end)
@@ -148,7 +170,8 @@ begin
   ---------------------------------------------------------------------------
   select count(*) into v_entries_with_feedback
   from public.entries e
-  where exists (select 1 from public.feedback f where f.entry_id = e.id);
+  where e.coach_code <> all(excluded_codes) and e.player_id <> all(excluded_player_ids)
+    and exists (select 1 from public.feedback f where f.entry_id = e.id and f.coach_code <> all(excluded_codes) and f.player_id <> all(excluded_player_ids));
 
   v_feedback_rate := case when v_entries > 0
     then round(100.0 * v_entries_with_feedback / v_entries, 1) else 0 end;
@@ -157,22 +180,26 @@ begin
   into v_avg_response_hours
   from public.entries e
   cross join lateral (
-    select min(f.created_at) as first_at from public.feedback f where f.entry_id = e.id
+    select min(f.created_at) as first_at from public.feedback f where f.entry_id = e.id and f.coach_code <> all(excluded_codes) and f.player_id <> all(excluded_player_ids)
   ) fb
-  where e.created_at is not null and fb.first_at is not null;
+  where e.created_at is not null and fb.first_at is not null
+    and e.coach_code <> all(excluded_codes) and e.player_id <> all(excluded_player_ids);
 
   select count(*) into v_pending_entries
   from public.entries e
-  where not exists (select 1 from public.feedback f where f.entry_id = e.id);
+  where e.coach_code <> all(excluded_codes) and e.player_id <> all(excluded_player_ids)
+    and not exists (select 1 from public.feedback f where f.entry_id = e.id and f.coach_code <> all(excluded_codes) and f.player_id <> all(excluded_player_ids));
 
   select count(*) into v_pending_over_48h
   from public.entries e
   where e.created_at < now() - interval '48 hours'
-    and not exists (select 1 from public.feedback f where f.entry_id = e.id);
+    and e.coach_code <> all(excluded_codes) and e.player_id <> all(excluded_player_ids)
+    and not exists (select 1 from public.feedback f where f.entry_id = e.id and f.coach_code <> all(excluded_codes) and f.player_id <> all(excluded_player_ids));
 
   select count(distinct e.player_id) into v_feedback_received_players
   from public.entries e
-  where exists (select 1 from public.feedback f where f.entry_id = e.id);
+  where e.coach_code <> all(excluded_codes) and e.player_id <> all(excluded_player_ids)
+    and exists (select 1 from public.feedback f where f.entry_id = e.id and f.coach_code <> all(excluded_codes) and f.player_id <> all(excluded_player_ids));
 
   ---------------------------------------------------------------------------
   -- 기능 채택: 미션 · 주간 리포트 · 알림 구독
@@ -182,14 +209,16 @@ begin
     count(*) filter (where f.mission_done)
   into v_missions_total, v_missions_done
   from public.feedback f
-  where char_length(trim(coalesce(f.mission, ''))) > 0;
+  where char_length(trim(coalesce(f.mission, ''))) > 0
+    and f.coach_code <> all(excluded_codes) and f.player_id <> all(excluded_player_ids);
 
   v_mission_rate := case when v_missions_total > 0
     then round(100.0 * v_missions_done / v_missions_total, 1) else 0 end;
 
   select count(distinct rc.player_id) into v_reports_this_week
   from public.report_checks rc
-  where rc.week_key = cur_week;
+  where rc.week_key = cur_week
+    and rc.coach_code <> all(excluded_codes) and rc.player_id <> all(excluded_player_ids);
 
   v_report_week_rate := case when v_players > 0
     then round(100.0 * v_reports_this_week / v_players, 1) else 0 end;
@@ -199,12 +228,12 @@ begin
   v_push_coaches := 0;
   v_push_devices := 0;
   if to_regclass('private.push_devices') is not null then
-    execute 'select count(distinct d.user_id), count(*) from private.push_devices d'
-      into v_push_users, v_push_devices;
-    execute 'select count(distinct p.id) from public.players p join private.push_devices d on d.user_id = p.user_id'
-      into v_push_players;
-    execute 'select count(distinct m.user_id) from public.coach_members m join private.push_devices d on d.user_id = m.user_id where m.status <> ''removed'''
-      into v_push_coaches;
+    execute 'select count(distinct d.user_id), count(*) from private.push_devices d where d.user_id <> all($1)'
+      into v_push_users, v_push_devices using excluded_user_ids;
+    execute 'select count(distinct p.id) from public.players p join private.push_devices d on d.user_id = p.user_id where p.coach_code <> all($1) and d.user_id <> all($2)'
+      into v_push_players using excluded_codes, excluded_user_ids;
+    execute 'select count(distinct m.user_id) from public.coach_members m join private.push_devices d on d.user_id = m.user_id where m.status <> ''removed'' and m.coach_code <> all($1) and d.user_id <> all($2)'
+      into v_push_coaches using excluded_codes, excluded_user_ids;
   end if;
 
   v_push_coverage_rate := case when (v_coaches + v_players) > 0
@@ -233,7 +262,8 @@ begin
         'android_users', count(*) filter (where os = 'android')
       )
       from public.user_client_env
-    $q$ into v_client_env;
+      where user_id <> all($1)
+    $q$ into v_client_env using excluded_user_ids;
   end if;
 
   ---------------------------------------------------------------------------
@@ -241,20 +271,23 @@ begin
   ---------------------------------------------------------------------------
   select count(*) into v_period_new_players
   from public.players
-  where (created_at at time zone 'Asia/Seoul')::date between win_start and today_kst;
+  where coach_code <> all(excluded_codes)
+    and (created_at at time zone 'Asia/Seoul')::date between win_start and today_kst;
 
   select count(*) into v_period_new_coaches
   from public.coach_members
   where status <> 'removed'
+    and coach_code <> all(excluded_codes)
     and (created_at at time zone 'Asia/Seoul')::date between win_start and today_kst;
 
   select
     count(*),
     count(distinct e.player_id),
-    count(*) filter (where exists (select 1 from public.feedback f where f.entry_id = e.id))
+    count(*) filter (where exists (select 1 from public.feedback f where f.entry_id = e.id and f.coach_code <> all(excluded_codes) and f.player_id <> all(excluded_player_ids)))
   into v_period_entries, v_period_active_players, v_period_entries_with_fb
   from public.entries e
-  where e.entry_date between win_start and today_kst;
+  where e.entry_date between win_start and today_kst
+    and e.coach_code <> all(excluded_codes) and e.player_id <> all(excluded_player_ids);
 
   v_period_feedback_rate := case when v_period_entries > 0
     then round(100.0 * v_period_entries_with_fb / v_period_entries, 1) else 0 end;
@@ -263,9 +296,10 @@ begin
   into v_period_avg_response_hours
   from public.entries e
   cross join lateral (
-    select min(f.created_at) as first_at from public.feedback f where f.entry_id = e.id
+    select min(f.created_at) as first_at from public.feedback f where f.entry_id = e.id and f.coach_code <> all(excluded_codes) and f.player_id <> all(excluded_player_ids)
   ) fb
   where e.entry_date between win_start and today_kst
+    and e.coach_code <> all(excluded_codes) and e.player_id <> all(excluded_player_ids)
     and e.created_at is not null and fb.first_at is not null;
 
   select
@@ -273,7 +307,8 @@ begin
     count(distinct coalesce(coach_user::text, nullif(trim(coach_name), ''), coach_code))
   into v_period_feedback, v_period_feedback_coaches
   from public.feedback f
-  where (f.created_at at time zone 'Asia/Seoul')::date between win_start and today_kst;
+  where f.coach_code <> all(excluded_codes) and f.player_id <> all(excluded_player_ids)
+    and (f.created_at at time zone 'Asia/Seoul')::date between win_start and today_kst;
 
   ---------------------------------------------------------------------------
   -- 직전 동일 기간 (7일 / 30일일 때만)
@@ -285,27 +320,31 @@ begin
 
     select count(*) into v_prev_new_players
     from public.players
-    where (created_at at time zone 'Asia/Seoul')::date between prev_start and prev_end;
+    where coach_code <> all(excluded_codes)
+      and (created_at at time zone 'Asia/Seoul')::date between prev_start and prev_end;
 
     select count(*) into v_prev_new_coaches
     from public.coach_members
     where status <> 'removed'
+      and coach_code <> all(excluded_codes)
       and (created_at at time zone 'Asia/Seoul')::date between prev_start and prev_end;
 
     select
       count(*),
       count(distinct e.player_id),
-      count(*) filter (where exists (select 1 from public.feedback f where f.entry_id = e.id))
+      count(*) filter (where exists (select 1 from public.feedback f where f.entry_id = e.id and f.coach_code <> all(excluded_codes) and f.player_id <> all(excluded_player_ids)))
     into v_prev_entries, v_prev_active_players, v_prev_entries_with_fb
     from public.entries e
-    where e.entry_date between prev_start and prev_end;
+    where e.entry_date between prev_start and prev_end
+      and e.coach_code <> all(excluded_codes) and e.player_id <> all(excluded_player_ids);
 
     v_prev_feedback_rate := case when v_prev_entries > 0
       then round(100.0 * v_prev_entries_with_fb / v_prev_entries, 1) else 0 end;
 
     select count(*) into v_prev_feedback
     from public.feedback f
-    where (f.created_at at time zone 'Asia/Seoul')::date between prev_start and prev_end;
+    where f.coach_code <> all(excluded_codes) and f.player_id <> all(excluded_player_ids)
+      and (f.created_at at time zone 'Asia/Seoul')::date between prev_start and prev_end;
   end if;
 
   ---------------------------------------------------------------------------
@@ -315,9 +354,9 @@ begin
     select generate_series(win_start, today_kst, interval '1 day')::date as d
   ),
   all_signups as (
-    select (created_at at time zone 'Asia/Seoul')::date as d from public.coach_members where status <> 'removed'
+    select (created_at at time zone 'Asia/Seoul')::date as d from public.coach_members where status <> 'removed' and coach_code <> all(excluded_codes)
     union all
-    select (created_at at time zone 'Asia/Seoul')::date as d from public.players
+    select (created_at at time zone 'Asia/Seoul')::date as d from public.players where coach_code <> all(excluded_codes)
   ),
   daily as (
     select d.d, count(s.d)::int as n
@@ -349,6 +388,7 @@ begin
     select d.d, count(e.id)::int as n
     from days d
     left join public.entries e on e.entry_date = d.d
+      and e.coach_code <> all(excluded_codes) and e.player_id <> all(excluded_player_ids)
     group by d.d
     order by d.d
   )
@@ -392,6 +432,7 @@ begin
       (select count(*)::int from public.entries e where e.coach_code = c.invite_code and exists (select 1 from public.feedback f where f.entry_id = e.id)) as entries_with_feedback,
       (select count(*)::int from public.feedback f where f.coach_code = c.invite_code) as total_feedback
     from public.coaches c
+    where c.invite_code <> all(excluded_codes)
   ),
   team_scored as (
     select tr.*,
