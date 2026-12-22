@@ -3216,6 +3216,99 @@
   .coach-push-banner-close .glyph { width: 16px; height: 16px; }
   .coach-push-banner-close:active { background: rgba(29, 78, 216, .08); }
   .coach-push-banner button:focus-visible { outline: 2px solid #3B82F6; outline-offset: 2px; }
+
+  /* ===================== v46 · 관리자 읽기 전용 모드 ===================== */
+  #view-admin-app { gap: 12px; }
+  #view-admin-app .adm-top-bar { background: rgba(248, 250, 252, .92); }
+  .adm-top-actions { display: inline-flex; align-items: center; gap: 6px; }
+  .adm-ro-badge { display: inline-flex; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: -.01em; color: #1D4ED8; background: #EFF6FF; border: 1px solid #DBEAFE; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .adm-logout-btn { appearance: none; border: 1px solid #E2E8F0; background: #FFFFFF; color: #334155; font: inherit; font-size: 13px; font-weight: 700; min-height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .adm-logout-btn:active { background: #F1F5F9; }
+  .adm-hero { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; padding: 16px 18px; gap: 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+  .adm-hero-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: #0F172A; }
+  .adm-hero-sub { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #64748B; }
+  .adm-summary { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .adm-stat { background: #F8FAFC; border: 1px solid #EEF2F7; border-radius: 12px; padding: 10px 4px; text-align: center; }
+  .adm-stat-v { font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: #1D4ED8; }
+  .adm-stat-k { margin-top: 2px; font-size: 12px; font-weight: 600; color: #64748B; }
+  .adm-loaded { margin: 0; font-size: 12px; color: #94A3B8; text-align: right; }
+  .adm-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #E2E8F0; border-radius: 16px; padding: 4px; }
+  .adm-tabs button { appearance: none; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 700; color: #64748B; min-height: 46px; border-radius: 12px; cursor: pointer; }
+  .adm-tabs button.active { background: #FFFFFF; color: #1D4ED8; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); }
+  .adm-filters { display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+  .adm-sel { appearance: none; -webkit-appearance: none; width: 100%; min-height: 48px; border: 1px solid #E2E8F0; border-radius: 12px; padding: 0 40px 0 14px; font: inherit; font-size: 15px; font-weight: 600; color: #0F172A; background: #F8FAFC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center / 18px no-repeat; cursor: pointer; text-overflow: ellipsis; }
+  .adm-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .adm-chips button { appearance: none; border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569; font: inherit; font-size: 13px; font-weight: 700; min-height: 38px; padding: 0 13px; border-radius: 999px; cursor: pointer; }
+  .adm-chips button.active { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+  .adm-search { width: 100%; min-height: 46px; border: 1px solid #E2E8F0; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 15px; font-weight: 500; color: #0F172A; background: #F8FAFC; }
+  .adm-search::placeholder { color: #94A3B8; }
+  .adm-search:focus, .adm-sel:focus { outline: 2px solid #3B82F6; outline-offset: 1px; }
+  .adm-filter-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .adm-test-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #64748B; cursor: pointer; min-height: 32px; }
+  .adm-test-toggle input { width: 16px; height: 16px; accent-color: #1D4ED8; }
+  .adm-player-chip { display: inline-flex; align-items: center; gap: 6px; background: #EFF6FF; border: 1px solid #DBEAFE; color: #1E3A8A; border-radius: 999px; padding: 5px 6px 5px 12px; font-size: 13px; font-weight: 700; }
+  .adm-player-chip button { appearance: none; border: 0; background: #DBEAFE; color: #1E3A8A; width: 24px; height: 24px; border-radius: 999px; font: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
+  .adm-result-count { margin: 2px 4px 8px; font-size: 13px; font-weight: 600; color: #64748B; }
+  .adm-feed { display: flex; flex-direction: column; gap: 12px; }
+  .adm-entry { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+  .adm-entry-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .adm-entry-date { font-size: 15px; font-weight: 800; letter-spacing: -.01em; color: #0F172A; font-variant-numeric: tabular-nums; }
+  .adm-entry-team { font-size: 12px; font-weight: 700; color: #1D4ED8; background: #EFF6FF; border: 1px solid #DBEAFE; border-radius: 999px; padding: 3px 9px; max-width: 100%; overflow-wrap: anywhere; }
+  .adm-entry-player { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .adm-player-name { font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: #0F172A; }
+  .adm-player-meta { font-size: 13px; font-weight: 600; color: #64748B; }
+  .adm-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .adm-pill { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; color: #475569; background: #F1F5F9; border-radius: 8px; padding: 3px 8px; }
+  .adm-pill.match { background: #EEF2FF; color: #3730A3; }
+  .adm-pill.tag { background: #F0FDF4; color: #166534; }
+  .adm-pill.score { background: #FFF7ED; color: #9A3412; }
+  .adm-cond { display: flex; align-items: center; gap: 8px; }
+  .adm-cond-label { font-size: 12px; font-weight: 600; color: #64748B; white-space: nowrap; }
+  .adm-cond-label b { color: #0F172A; font-weight: 800; }
+  .adm-cond-bars { display: inline-flex; gap: 3px; flex: 1; max-width: 180px; }
+  .adm-cond-seg { flex: 1; height: 8px; border-radius: 999px; background: #E2E8F0; }
+  .adm-cond-seg.on.green { background: #10B981; }
+  .adm-cond-seg.on.amber { background: #F59E0B; }
+  .adm-cond-seg.on.red { background: #EF4444; }
+  .adm-block { display: flex; flex-direction: column; gap: 3px; }
+  .adm-block-label { font-size: 12px; font-weight: 700; color: #1D4ED8; }
+  .adm-text { font-size: 15px; line-height: 1.55; color: #1F2937; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .adm-text.quiet { color: #94A3B8; font-size: 14px; }
+  .adm-fb-wrap { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #EEF2F7; padding-top: 10px; }
+  .adm-fb { background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #1D4ED8; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .adm-fb-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .adm-fb-who { font-size: 14px; font-weight: 800; color: #0F172A; }
+  .adm-fb-time { font-size: 12px; font-weight: 600; color: #64748B; }
+  .adm-fb-block { display: flex; flex-direction: column; gap: 2px; }
+  .adm-fb-label { font-size: 12px; font-weight: 700; color: #64748B; }
+  .adm-mission-state { display: inline-flex; align-self: flex-start; margin-top: 3px; font-size: 12px; font-weight: 700; color: #64748B; background: #E2E8F0; border-radius: 999px; padding: 2px 8px; }
+  .adm-mission-state.done { color: #047857; background: rgba(16, 185, 129, .14); }
+  .adm-wait { display: flex; align-items: center; }
+  .adm-wait-badge { display: inline-flex; align-items: center; font-size: 12px; font-weight: 800; color: #B45309; background: #FEF3C7; border: 1px solid #FDE68A; border-radius: 999px; padding: 4px 10px; }
+  .adm-test-badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; color: #6D28D9; background: #F5F3FF; border: 1px solid #DDD6FE; border-radius: 999px; padding: 2px 7px; vertical-align: middle; }
+  .adm-more { appearance: none; border: 1px solid #DBEAFE; background: #EFF6FF; color: #1D4ED8; font: inherit; font-size: 15px; font-weight: 700; min-height: 48px; border-radius: 14px; cursor: pointer; margin-top: 2px; }
+  .adm-state { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 36px 16px; text-align: center; font-size: 15px; font-weight: 600; color: #64748B; }
+  .adm-state.error { color: #B91C1C; border-color: #FECACA; background: #FEF2F2; }
+  .adm-teams { display: flex; flex-direction: column; gap: 10px; }
+  .adm-team-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+  .adm-team-head { width: 100%; appearance: none; border: 0; background: transparent; text-align: left; font: inherit; padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "main caret" "sub sub" "counts counts"; gap: 4px 8px; cursor: pointer; }
+  .adm-team-head:active { background: #F8FAFC; }
+  .adm-team-main { grid-area: main; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .adm-team-name { font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: #0F172A; }
+  .adm-team-code { font-size: 12px; font-weight: 700; color: #64748B; background: #F1F5F9; border-radius: 8px; padding: 2px 7px; font-variant-numeric: tabular-nums; }
+  .adm-team-sub { grid-area: sub; font-size: 13px; font-weight: 600; color: #475569; overflow-wrap: anywhere; }
+  .adm-team-counts { grid-area: counts; font-size: 12px; font-weight: 600; color: #64748B; }
+  .adm-team-caret { grid-area: caret; align-self: center; font-size: 16px; color: #64748B; }
+  .adm-team-body { border-top: 1px solid #EEF2F7; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 8px; background: #FCFDFE; }
+  .adm-team-section-label { font-size: 12px; font-weight: 700; color: #64748B; }
+  .adm-team-members { font-size: 14px; font-weight: 600; color: #1F2937; overflow-wrap: anywhere; }
+  .adm-player-list { display: flex; flex-direction: column; gap: 6px; }
+  .adm-player-row { width: 100%; appearance: none; border: 1px solid #E2E8F0; background: #FFFFFF; border-radius: 12px; min-height: 48px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; font: inherit; text-align: left; cursor: pointer; }
+  .adm-player-row:active { background: #EFF6FF; }
+  .adm-player-row-name { font-size: 15px; font-weight: 800; color: #0F172A; }
+  .adm-player-row-meta { flex: 1; min-width: 0; font-size: 12px; font-weight: 600; color: #64748B; }
+  .adm-player-row-go { font-size: 18px; color: #94A3B8; }
+  .adm-team-empty { font-size: 13px; color: #94A3B8; padding: 6px 2px; }
 </style>
 </head>
 <body>
@@ -4041,6 +4134,58 @@
   </div>
 </div>
 
+<!-- ===================== 6. 관리자 앱 (v46 · 읽기 전용) ===================== -->
+<div id="view-admin-app" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+  <div class="top-bar adm-top-bar">
+    <div class="top-brand">
+      <img class="top-pic" src="icon-192.png" alt="">
+      <span class="top-brand-text">ONPOINT</span>
+      <span class="adm-ro-badge">읽기 전용</span>
+    </div>
+    <div class="adm-top-actions">
+      <button type="button" class="icon-btn" id="adm-refresh-btn" aria-label="새로고침">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+      </button>
+      <button type="button" class="adm-logout-btn" id="adm-logout-btn">로그아웃</button>
+    </div>
+  </div>
+
+  <section class="adm-hero">
+    <div>
+      <h1 class="adm-hero-title">관리자 모니터링</h1>
+      <p class="adm-hero-sub">모든 팀의 선수 일지와 코치 피드백을 읽기 전용으로 확인합니다. <span id="admin-login-id"></span></p>
+    </div>
+    <div class="adm-summary" id="adm-summary"></div>
+    <p class="adm-loaded" id="adm-loaded"></p>
+  </section>
+
+  <div class="adm-tabs" role="tablist" aria-label="관리자 메뉴">
+    <button type="button" class="active" data-adm-tab="feed" role="tab" aria-selected="true">일지·피드백</button>
+    <button type="button" data-adm-tab="teams" role="tab" aria-selected="false">팀·선수</button>
+  </div>
+
+  <div id="adm-tab-feed">
+    <div class="adm-filters">
+      <select class="adm-sel" id="adm-team-filter" aria-label="팀 선택"></select>
+      <div class="adm-chips" id="adm-status-chips" role="group" aria-label="피드백 상태">
+        <button type="button" class="active" data-adm-status="all" aria-pressed="true">전체</button>
+        <button type="button" data-adm-status="pending" aria-pressed="false">피드백 대기</button>
+        <button type="button" data-adm-status="done" aria-pressed="false">피드백 완료</button>
+      </div>
+      <input class="adm-search" id="adm-search" type="search" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="선수 이름 · 코치 이름 · 일지 본문 · 피드백 검색">
+      <div class="adm-filter-foot">
+        <span class="adm-player-chip hidden" id="adm-player-chip"><span id="adm-player-chip-name"></span><button type="button" id="adm-player-chip-clear" aria-label="선수 필터 해제">×</button></span>
+        <label class="adm-test-toggle"><input type="checkbox" id="adm-hide-test"> 테스트 팀 숨기기</label>
+      </div>
+    </div>
+    <div class="adm-feed" id="adm-feed"></div>
+  </div>
+
+  <div id="adm-tab-teams" class="hidden">
+    <div class="adm-teams" id="adm-teams"></div>
+  </div>
+</div>
+
 <!-- ===================== v45 · 선수 알림 유도 바텀시트 ===================== -->
 <div class="sheet-backdrop hidden" id="push-nudge-sheet">
   <div class="sheet push-nudge-sheet" role="dialog" aria-modal="true" aria-labelledby="push-nudge-title">
@@ -4488,7 +4633,8 @@
     role: 'view-role',
     wait: 'view-wait',
     playerApp: 'view-player-app',
-    coachApp: 'view-coach-app'
+    coachApp: 'view-coach-app',
+    adminApp: 'view-admin-app'
   };
   const SHEET_IDS = ['player-settings-sheet', 'coach-settings-sheet', 'player-sheet', 'feedback-sheet', 'board-sheet', 'push-nudge-sheet'];
 
@@ -5109,7 +5255,9 @@
         const fn = () => onChange();
         demoListeners.add(fn);
         return () => demoListeners.delete(fn);
-      }
+      },
+      async isAdmin() { return false; },
+      async loadAdmin() { return { coaches: [], members: [], players: [], entries: [], feedback: [] }; }
     };
   }
 
@@ -5212,7 +5360,11 @@
       // 마이그레이션 전 DB 또는 coach_members 행이 없는 기존 코치: 예전처럼 coaches 행으로 찾는다.
       const c = await client.from('coaches').select('id').eq('user_id', user.id).maybeSingle();
       if (c.error) throw dbError(c.error);
-      return c.data ? { role: 'coach', id: c.data.id, loginId, coachRole: 'head' } : null;
+      if (c.data) return { role: 'coach', id: c.data.id, loginId, coachRole: 'head' };
+      // v46: 관리자 계정(app_admins)은 players / coaches / coach_members 행이 없다. 관리자일 때만 admin 역할로 들어간다.
+      const a = await client.from('app_admins').select('user_id').eq('user_id', user.id).maybeSingle();
+      if (a.error && !isMissingTableError(a.error)) throw dbError(a.error);
+      return a.data ? { role: 'admin', id: user.id, loginId } : null;
     };
 
     api.loadPlayer = async function loadPlayer(id) {
@@ -5487,6 +5639,41 @@
       const { data, error } = await requireClient().functions.invoke('push', { body: { action, entryId } });
       return error ? null : data;
     };
+    /* v46: 관리자 읽기 전용. app_admins 에 본인 행이 있으면 관리자로 인식한다 (SELECT 전용) */
+    api.isAdmin = async function isAdmin() {
+      try {
+        const { data: got } = await requireClient().auth.getSession();
+        const uid = got && got.session && got.session.user && got.session.user.id;
+        if (!uid) return false;
+        const { data, error } = await requireClient().from('app_admins').select('user_id').eq('user_id', uid).maybeSingle();
+        if (error) return false;
+        return Boolean(data);
+      } catch (e) { return false; }
+    };
+    /* v46: 관리자 화면용 전체 읽기 (RLS SELECT 정책으로 허용된 모든 팀·선수·일지·피드백) */
+    api.loadAdmin = async function loadAdmin() {
+      const client = requireClient();
+      const [cRes, mRes, pRes, eRes, fRes] = await Promise.all([
+        client.from('coaches').select('*').order('created_at', { ascending: true }).order('id', { ascending: true }),
+        client.from('coach_members').select('*').order('created_at', { ascending: true }).order('id', { ascending: true }),
+        client.from('players').select('*').order('created_at', { ascending: true }).order('id', { ascending: true }),
+        client.from('entries').select('*').order('entry_date', { ascending: false }).order('created_at', { ascending: false }).order('id', { ascending: true }).limit(500),
+        client.from('feedback').select('*').order('created_at', { ascending: false }).order('id', { ascending: true })
+      ]);
+      if (cRes.error) throw dbError(cRes.error);
+      if (pRes.error) throw dbError(pRes.error);
+      if (eRes.error) throw dbError(eRes.error);
+      if (fRes.error) throw dbError(fRes.error);
+      if (mRes.error && !isMissingTableError(mRes.error)) throw dbError(mRes.error);
+      return {
+        coaches: (cRes.data || []).map(coachFromRow),
+        members: mRes.error ? [] : (mRes.data || []).map(coachMemberFromRow),
+        players: (pRes.data || []).map(playerFromRow),
+        entries: (eRes.data || []).map(entryFromRow),
+        feedback: (fRes.data || []).map(feedbackFromRow)
+      };
+    };
+
     /* v45: 접속 환경 조용한 기록. 로그인한 본인 행(user_id = auth.uid())에만 upsert */
     api.clientEnvUid = async function clientEnvUid() {
       try {
@@ -5677,7 +5864,10 @@
     refreshInFlight = true;
     let ok = false;
     try {
-      if (state.role === 'player' && state.player) {
+      if (state.role === 'admin') {
+        if (state.view === 'adminApp') await loadAdminData(true);
+        ok = true;
+      } else if (state.role === 'player' && state.player) {
         const data = await Backend.loadPlayer(state.player.id);
         if (!data || !data.player) {
           handleMissingWorkspace('player');
@@ -6186,6 +6376,430 @@
         return;
       }
     }
+  }
+
+  /* ======================================================================
+     v46 · 관리자 읽기 전용 모니터링 (onpoint_admin)
+     - SELECT 전용: 쓰기·전송·삭제·수정 컨트롤은 화면에 두지 않는다.
+     - 일반 선수·코치 화면과 상태를 섞지 않도록 관리자 전용 상태를 따로 둔다.
+     ====================================================================== */
+  const ADMIN_TEST_CODES = ['ONP041', 'ONP583', 'ONP977'];
+  const ADMIN_FEED_PAGE = 60;
+  const ADMIN_ENTRY_SKIP = new Set(['id', 'playerId', 'coachCode', 'kind', 'type', 'date', 'createdAt', 'updatedAt', 'boardImages', 'boardImage', 'boardField', 'scores']);
+  let adminData = { loaded: false, loading: false, error: '', loadedAt: '', coaches: [], members: [], players: [], entries: [], feedback: [] };
+  let adminFbMap = new Map();
+  let adminState = { bound: false, tab: 'feed', team: 'all', status: 'all', query: '', playerId: '', hideTest: false, openTeams: new Set(), limit: ADMIN_FEED_PAGE, teamsInit: false };
+
+  function admTeamInfo(code) {
+    return {
+      code: code,
+      coach: adminData.coaches.find((c) => c.inviteCode === code) || null,
+      members: adminData.members.filter((m) => m.coachCode === code)
+    };
+  }
+  function admTeamName(code) {
+    const t = admTeamInfo(code);
+    if (!t.coach) return code || '알 수 없는 팀';
+    if (t.coach.team) return t.coach.team;
+    return (t.coach.name || code) + ' 코치 팀';
+  }
+  function admMemberLabel(m) {
+    const role = m.role === 'head' ? '대표' : '공동';
+    const st = m.status === 'active' ? '' : m.status === 'pending' ? ' · 승인 대기' : m.status === 'removed' ? ' · 제외' : ' · ' + m.status;
+    return m.name + ' ' + role + st;
+  }
+  function admCoachNames(code) {
+    const t = admTeamInfo(code);
+    const rank = (m) => (m.role === 'head' ? 0 : 1);
+    const active = t.members.filter((m) => m.status === 'active').slice().sort((a, b) => rank(a) - rank(b) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+    if (active.length) return active.map((m) => m.name + (m.role === 'head' ? ' 대표' : '')).join(', ');
+    return t.coach && t.coach.name ? t.coach.name : '';
+  }
+  function admPlayerById(id) { return adminData.players.find((p) => p.id === id) || null; }
+  function admFeedbackByEntry() {
+    const map = new Map();
+    adminData.feedback.forEach((f) => {
+      if (!map.has(f.entryId)) map.set(f.entryId, []);
+      map.get(f.entryId).push(f);
+    });
+    map.forEach((list) => list.sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')) || String(a.id || '').localeCompare(String(b.id || ''))));
+    return map;
+  }
+  function admKstDateTime(iso) {
+    const t = Date.parse(iso || '');
+    if (isNaN(t)) return '';
+    const d = new Date(t + 9 * 3600000);
+    return d.getUTCFullYear() + '.' + String(d.getUTCMonth() + 1).padStart(2, '0') + '.' + String(d.getUTCDate()).padStart(2, '0') + ' ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
+  }
+  function admResponseTime(fromIso, toIso) {
+    const a = Date.parse(fromIso || '');
+    const b = Date.parse(toIso || '');
+    if (isNaN(a) || isNaN(b) || b < a) return '';
+    const hrs = (b - a) / 3600000;
+    return hrs < 1 ? Math.max(0, Math.round(hrs * 60)) + '분' : hrs.toFixed(1) + '시간';
+  }
+  function admEntrySearchParts(e) {
+    const parts = [];
+    Object.keys(e).forEach((k) => {
+      if (ADMIN_ENTRY_SKIP.has(k)) return;
+      const v = e[k];
+      if (typeof v === 'string' && v && v.indexOf('data:') !== 0) parts.push(v);
+      else if (Array.isArray(v) && k === 'tags') v.forEach((t) => parts.push(String(t)));
+    });
+    entryBlocks(e).forEach((pair) => { if (pair[1]) parts.push(String(pair[1])); });
+    if (e.opponent) parts.push(String(e.opponent));
+    return parts;
+  }
+  function admCondBar(v) {
+    const n = Math.max(0, Math.min(5, Number(v) || 0));
+    if (!n) return '';
+    const cls = condClass(n);
+    let bars = '';
+    for (let i = 1; i <= 5; i++) bars += '<span class="adm-cond-seg' + (i <= n ? ' on ' + cls : '') + '"></span>';
+    return '<div class="adm-cond" aria-label="컨디션 ' + n + ' / 5"><span class="adm-cond-label">컨디션 <b>' + n + '</b>/5</span><span class="adm-cond-bars">' + bars + '</span></div>';
+  }
+  function admMetaPills(e) {
+    const out = [];
+    out.push('<span class="adm-pill' + (e.kind === 'match' ? ' match' : '') + '">' + (e.kind === 'match' ? '경기 복기' : '훈련') + '</span>');
+    if (e.type) out.push('<span class="adm-pill">' + esc(e.type) + '</span>');
+    if (e.kind === 'match') {
+      if (e.opponent) out.push('<span class="adm-pill">vs ' + esc(e.opponent) + '</span>');
+      if (e.scoreFor != null || e.scoreAgainst != null) out.push('<span class="adm-pill">' + esc(e.scoreFor != null ? e.scoreFor : 0) + ':' + esc(e.scoreAgainst != null ? e.scoreAgainst : 0) + ' ' + esc(e.result || '') + '</span>');
+      if (e.lineup || e.position) out.push('<span class="adm-pill">' + esc([e.lineup, e.position].filter(Boolean).join(' · ')) + '</span>');
+    }
+    if (e.minutes) out.push('<span class="adm-pill">' + esc(e.minutes) + '분</span>');
+    if (e.goals || e.assists) out.push('<span class="adm-pill">' + esc(e.goals || 0) + '골 ' + esc(e.assists || 0) + '도움</span>');
+    if (Array.isArray(e.tags)) e.tags.forEach((t) => out.push('<span class="adm-pill tag">#' + esc(t) + '</span>'));
+    if (e.scores && typeof e.scores === 'object') {
+      SKILL_AXES.forEach((a) => {
+        const v = Number(e.scores[a.key]);
+        if (v >= 1 && v <= 5) out.push('<span class="adm-pill score">' + esc(a.label) + ' ' + v + '</span>');
+      });
+    }
+    const boards = Array.isArray(e.boardImages) ? e.boardImages.length : (e.boardImage ? 1 : 0);
+    if (boards) out.push('<span class="adm-pill">전술 보드 ' + boards + '장</span>');
+    return out.join('');
+  }
+  function admFbHtml(fb, entry) {
+    const t = admTeamInfo(fb.coachCode);
+    const byUser = fb.coachUser ? t.members.find((m) => m.userId === fb.coachUser) : null;
+    const who = fb.coach || (byUser ? byUser.name : '') || '코치';
+    const resp = admResponseTime(entry.createdAt, fb.at);
+    const when = admKstDateTime(fb.at);
+    const parts = [];
+    if (fb.comment) parts.push('<div class="adm-fb-block"><div class="adm-fb-label">코칭 코멘트</div><div class="adm-text">' + esc(fb.comment) + '</div></div>');
+    if (fb.drill) parts.push('<div class="adm-fb-block"><div class="adm-fb-label">권장 드릴</div><div class="adm-text">' + esc(fb.drill) + '</div></div>');
+    if (fb.mission) {
+      const doneAt = fb.missionDoneAt ? ' · ' + esc(admKstDateTime(fb.missionDoneAt)) : '';
+      parts.push('<div class="adm-fb-block"><div class="adm-fb-label">다음 미션</div><div class="adm-text">' + esc(fb.mission) + '</div><div class="adm-mission-state' + (fb.missionDone ? ' done' : '') + '">' + (fb.missionDone ? '미션 완료' + doneAt : '미션 미완료') + '</div></div>');
+    }
+    return '<div class="adm-fb">' +
+      '<div class="adm-fb-head"><span class="adm-fb-who">' + esc(who) + ' 코치</span><span class="adm-fb-time">' + esc(when) + (resp ? ' · 응답 ' + esc(resp) : '') + '</span></div>' +
+      (parts.length ? parts.join('') : '<div class="adm-text quiet">내용 없는 피드백</div>') +
+    '</div>';
+  }
+  function admEntryHtml(e) {
+    const p = admPlayerById(e.playerId);
+    const playerName = p ? p.name : '알 수 없는 선수';
+    const playerMeta = p ? [p.number ? '#' + p.number : '', POSITION_NAMES[p.position] || p.position || ''].filter(Boolean).join(' · ') : '';
+    const playerMetaHtml = playerMeta ? ' <span class="adm-player-meta">' + esc(playerMeta) + '</span>' : '';
+    const isTest = ADMIN_TEST_CODES.includes(e.coachCode);
+    const fbs = adminFbMap.get(e.id) || [];
+    const blocks = entryBlocks(e).filter((pair) => pair[1]);
+    const blocksHtml = blocks.length
+      ? blocks.map((pair) => '<div class="adm-block"><div class="adm-block-label">' + esc(pair[0]) + '</div><div class="adm-text">' + esc(pair[1]) + '</div></div>').join('')
+      : '<div class="adm-text quiet">작성된 본문이 없습니다</div>';
+    const fbHtml = fbs.length ? fbs.map((fb) => admFbHtml(fb, e)).join('') : '<div class="adm-wait"><span class="adm-wait-badge">피드백 대기</span></div>';
+    return '<article class="adm-entry" data-entry-id="' + esc(e.id) + '">' +
+      '<div class="adm-entry-head"><div class="adm-entry-date">' + esc(e.date || '') + '</div><div class="adm-entry-team">' + esc(admTeamName(e.coachCode)) + (isTest ? ' <span class="adm-test-badge">테스트</span>' : '') + '</div></div>' +
+      '<div class="adm-entry-player"><span class="adm-player-name">' + esc(playerName) + '</span>' + playerMetaHtml + '</div>' +
+      '<div class="adm-pills">' + admMetaPills(e) + '</div>' +
+      admCondBar(e.condition) +
+      blocksHtml +
+      '<div class="adm-fb-wrap">' + fbHtml + '</div>' +
+    '</article>';
+  }
+  function admVisibleEntries() {
+    const q = adminState.query.trim().toLowerCase();
+    const qn = q.replace(/\s+/g, '');
+    const list = adminData.entries.filter((e) => {
+      if (adminState.hideTest && ADMIN_TEST_CODES.includes(e.coachCode)) return false;
+      if (adminState.team !== 'all' && e.coachCode !== adminState.team) return false;
+      if (adminState.playerId && e.playerId !== adminState.playerId) return false;
+      const fbs = adminFbMap.get(e.id) || [];
+      if (adminState.status === 'pending' && fbs.length) return false;
+      if (adminState.status === 'done' && !fbs.length) return false;
+      if (!q) return true;
+      const p = admPlayerById(e.playerId);
+      const hay = [
+        p ? p.name : '', p ? p.number : '', p ? (POSITION_NAMES[p.position] || p.position || '') : '',
+        admTeamName(e.coachCode), admCoachNames(e.coachCode), e.coachCode || '', e.type || '', e.date || ''
+      ].concat(admEntrySearchParts(e), fbs.reduce((acc, fb) => acc.concat([fb.coach || '', fb.comment || '', fb.drill || '', fb.mission || '']), [])).join(' ').toLowerCase();
+      return hay.includes(q) || (Boolean(qn) && hay.replace(/\s+/g, '').includes(qn));
+    });
+    list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')) || String(a.id || '').localeCompare(String(b.id || '')));
+    return list;
+  }
+  function admRenderTeamOptions() {
+    const sel = $('adm-team-filter');
+    if (!sel) return;
+    if (adminState.team !== 'all' && !adminData.coaches.some((c) => c.inviteCode === adminState.team)) adminState.team = 'all';
+    if (adminState.hideTest && ADMIN_TEST_CODES.includes(adminState.team)) adminState.team = 'all';
+    const counts = new Map();
+    adminData.players.forEach((p) => counts.set(p.coachCode, (counts.get(p.coachCode) || 0) + 1));
+    let html = '<option value="all">전체 팀 (' + adminData.coaches.length + '팀)</option>';
+    adminData.coaches.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko')).forEach((c) => {
+      const code = c.inviteCode;
+      if (adminState.hideTest && ADMIN_TEST_CODES.includes(code)) return;
+      const label = (c.team || ((c.name || code) + ' 코치 팀')) + ' · ' + code + ' · 선수 ' + (counts.get(code) || 0) + '명' + (ADMIN_TEST_CODES.includes(code) ? ' (테스트)' : '');
+      html += '<option value="' + esc(code) + '"' + (adminState.team === code ? ' selected' : '') + '>' + esc(label) + '</option>';
+    });
+    sel.innerHTML = html;
+    sel.value = adminState.team;
+  }
+  function admRenderSummary() {
+    const box = $('adm-summary');
+    if (!box) return;
+    let pending = 0;
+    adminData.entries.forEach((e) => { if (!(adminFbMap.get(e.id) || []).length) pending += 1; });
+    const items = [['팀', adminData.coaches.length], ['선수', adminData.players.length], ['일지', adminData.entries.length], ['피드백', adminData.feedback.length], ['대기', pending]];
+    box.innerHTML = items.map((it) => '<div class="adm-stat"><div class="adm-stat-v">' + it[1] + '</div><div class="adm-stat-k">' + it[0] + '</div></div>').join('');
+    const loaded = $('adm-loaded');
+    if (loaded) loaded.textContent = adminData.loadedAt ? '불러온 시각 ' + adminData.loadedAt + ' KST · 읽기 전용' : '';
+  }
+  function admSyncChips() {
+    document.querySelectorAll('[data-adm-tab]').forEach((b) => {
+      const on = b.dataset.admTab === adminState.tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    document.querySelectorAll('[data-adm-status]').forEach((b) => {
+      const on = b.dataset.admStatus === adminState.status;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    const chip = $('adm-player-chip');
+    if (chip) {
+      const p = adminState.playerId ? admPlayerById(adminState.playerId) : null;
+      if (p) {
+        chip.classList.remove('hidden');
+        $('adm-player-chip-name').textContent = p.name + (p.number ? ' #' + p.number : '');
+      } else {
+        chip.classList.add('hidden');
+      }
+    }
+  }
+  function admRenderFeed() {
+    const box = $('adm-feed');
+    if (!box) return;
+    if (adminData.loading && !adminData.loaded) { box.innerHTML = '<div class="adm-state">불러오는 중…</div>'; return; }
+    if (adminData.error) { box.innerHTML = '<div class="adm-state error">' + esc(adminData.error) + '</div>'; return; }
+    const list = admVisibleEntries();
+    const total = list.length;
+    const shown = list.slice(0, adminState.limit);
+    if (!total) { box.innerHTML = '<div class="adm-state">조건에 맞는 일지가 없습니다</div>'; return; }
+    let html = '<div class="adm-result-count">일지 ' + total + '건' + (total > shown.length ? ' · 최신 ' + shown.length + '건 표시' : '') + '</div>';
+    html += shown.map(admEntryHtml).join('');
+    if (total > shown.length) html += '<button type="button" class="adm-more" id="adm-more-btn">더 보기 (' + (total - shown.length) + '건 남음)</button>';
+    box.innerHTML = html;
+  }
+  function admRenderTeams() {
+    const box = $('adm-teams');
+    if (!box) return;
+    if (adminData.loading && !adminData.loaded) { box.innerHTML = '<div class="adm-state">불러오는 중…</div>'; return; }
+    if (adminData.error) { box.innerHTML = '<div class="adm-state error">' + esc(adminData.error) + '</div>'; return; }
+    const teams = adminData.coaches.filter((c) => !(adminState.hideTest && ADMIN_TEST_CODES.includes(c.inviteCode)));
+    if (!teams.length) { box.innerHTML = '<div class="adm-state">표시할 팀이 없습니다</div>'; return; }
+    const entriesByCode = new Map();
+    adminData.entries.forEach((e) => {
+      if (!entriesByCode.has(e.coachCode)) entriesByCode.set(e.coachCode, []);
+      entriesByCode.get(e.coachCode).push(e);
+    });
+    const playersByCode = new Map();
+    adminData.players.forEach((p) => {
+      if (!playersByCode.has(p.coachCode)) playersByCode.set(p.coachCode, []);
+      playersByCode.get(p.coachCode).push(p);
+    });
+    box.innerHTML = teams.map((c) => {
+      const code = c.inviteCode;
+      const open = adminState.openTeams.has(code);
+      const isTest = ADMIN_TEST_CODES.includes(code);
+      const members = adminData.members.filter((m) => m.coachCode === code);
+      const players = (playersByCode.get(code) || []).slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko'));
+      const entries = entriesByCode.get(code) || [];
+      const memberLine = members.length ? members.map(admMemberLabel).join(' · ') : esc(c.name || '') + ' 대표';
+      const roster = players.length ? players.map((p) => {
+        const meta = [p.number ? '#' + p.number : '', POSITION_NAMES[p.position] || p.position || ''].filter(Boolean).join(' · ');
+        const ec = entries.filter((e) => e.playerId === p.id).length;
+        const metaText = [meta, '일지 ' + ec + '건'].filter(Boolean).join(' · ');
+        return '<button type="button" class="adm-player-row" data-adm-player="' + esc(p.id) + '" data-adm-code="' + esc(code) + '"><span class="adm-player-row-name">' + esc(p.name) + '</span><span class="adm-player-row-meta">' + esc(metaText) + '</span><span class="adm-player-row-go" aria-hidden="true">›</span></button>';
+      }).join('') : '<div class="adm-team-empty">연결된 선수가 없습니다</div>';
+      return '<section class="adm-team-card' + (open ? ' open' : '') + '">' +
+        '<button type="button" class="adm-team-head" data-adm-team="' + esc(code) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<span class="adm-team-main"><span class="adm-team-name">' + esc(admTeamName(code)) + '</span>' + (isTest ? '<span class="adm-test-badge">테스트</span>' : '') + '<span class="adm-team-code">' + esc(code) + '</span></span>' +
+          '<span class="adm-team-caret" aria-hidden="true">' + (open ? '▾' : '▸') + '</span>' +
+          '<span class="adm-team-sub">' + (members.length ? members.map(admMemberLabel).map(esc).join(' · ') : esc(memberLine)) + '</span>' +
+          '<span class="adm-team-counts">선수 ' + players.length + '명 · 일지 ' + entries.length + '건 · 선수 초대 코드 ' + esc(code) + '</span>' +
+        '</button>' +
+        (open ? '<div class="adm-team-body"><div class="adm-team-section-label">코칭스태프</div><div class="adm-team-members">' + esc(memberLine) + '</div><div class="adm-team-section-label">선수 (' + players.length + '명) · 누르면 이 선수의 일지만 봅니다</div><div class="adm-player-list">' + roster + '</div></div>' : '') +
+      '</section>';
+    }).join('');
+  }
+  function admRender() {
+    if (state.view !== 'adminApp') return;
+    admRenderTeamOptions();
+    admRenderSummary();
+    admSyncChips();
+    $('adm-tab-feed').classList.toggle('hidden', adminState.tab !== 'feed');
+    $('adm-tab-teams').classList.toggle('hidden', adminState.tab !== 'teams');
+    if (adminState.tab === 'feed') admRenderFeed(); else admRenderTeams();
+  }
+  async function loadAdminData(silent) {
+    if (adminData.loading) return;
+    adminData.loading = true;
+    adminData.error = '';
+    if (!silent) adminData.loaded = false;
+    const btn = $('adm-refresh-btn');
+    if (btn) btn.disabled = true;
+    if (state.view === 'adminApp') admRender();
+    try {
+      const data = await Backend.loadAdmin();
+      adminData.coaches = data.coaches || [];
+      adminData.members = data.members || [];
+      adminData.players = data.players || [];
+      adminData.entries = data.entries || [];
+      adminData.feedback = data.feedback || [];
+      adminData.loaded = true;
+      adminData.loadedAt = admKstDateTime(nowIso());
+      adminFbMap = admFeedbackByEntry();
+      if (!adminState.teamsInit && adminData.coaches.length) {
+        adminState.teamsInit = true;
+        const counts = {};
+        adminData.players.forEach((p) => { counts[p.coachCode] = (counts[p.coachCode] || 0) + 1; });
+        const top = adminData.coaches.slice().sort((a, b) => (counts[b.inviteCode] || 0) - (counts[a.inviteCode] || 0))[0];
+        if (top) adminState.openTeams = new Set([top.inviteCode]);
+      }
+    } catch (err) {
+      adminData.error = friendlyError(err) || '관리자 데이터를 불러오지 못했습니다.';
+    } finally {
+      adminData.loading = false;
+      if (btn) btn.disabled = false;
+      if (state.view === 'adminApp') admRender();
+    }
+  }
+  function bindAdminOnce() {
+    if (adminState.bound) return;
+    adminState.bound = true;
+    const tabBox = document.querySelector('#view-admin-app .adm-tabs');
+    if (tabBox) tabBox.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-adm-tab]');
+      if (!b) return;
+      adminState.tab = b.dataset.admTab === 'teams' ? 'teams' : 'feed';
+      admRender();
+      try { window.scrollTo(0, 0); } catch (err) { /* ignore */ }
+    });
+    const chips = $('adm-status-chips');
+    if (chips) chips.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-adm-status]');
+      if (!b) return;
+      adminState.status = ['all', 'pending', 'done'].includes(b.dataset.admStatus) ? b.dataset.admStatus : 'all';
+      adminState.limit = ADMIN_FEED_PAGE;
+      admRender();
+    });
+    const teamSel = $('adm-team-filter');
+    if (teamSel) teamSel.addEventListener('change', () => {
+      adminState.team = teamSel.value || 'all';
+      if (adminState.playerId) {
+        const p = admPlayerById(adminState.playerId);
+        if (!p || (adminState.team !== 'all' && p.coachCode !== adminState.team)) adminState.playerId = '';
+      }
+      adminState.limit = ADMIN_FEED_PAGE;
+      admRender();
+    });
+    const q = $('adm-search');
+    if (q) q.addEventListener('input', () => {
+      adminState.query = q.value || '';
+      adminState.limit = ADMIN_FEED_PAGE;
+      admRenderFeed();
+    });
+    const testBox = $('adm-hide-test');
+    if (testBox) testBox.addEventListener('change', () => {
+      adminState.hideTest = Boolean(testBox.checked);
+      if (adminState.hideTest && ADMIN_TEST_CODES.includes(adminState.team)) adminState.team = 'all';
+      adminState.limit = ADMIN_FEED_PAGE;
+      admRender();
+    });
+    const clearBtn = $('adm-player-chip-clear');
+    if (clearBtn) clearBtn.addEventListener('click', () => {
+      adminState.playerId = '';
+      adminState.limit = ADMIN_FEED_PAGE;
+      admRender();
+    });
+    const feed = $('adm-feed');
+    if (feed) feed.addEventListener('click', (e) => {
+      if (e.target.closest('#adm-more-btn')) { adminState.limit += ADMIN_FEED_PAGE; admRenderFeed(); }
+    });
+    const teams = $('adm-teams');
+    if (teams) teams.addEventListener('click', (e) => {
+      const row = e.target.closest('[data-adm-player]');
+      if (row) {
+        adminState.playerId = row.dataset.admPlayer || '';
+        adminState.team = row.dataset.admCode || 'all';
+        adminState.status = 'all';
+        adminState.tab = 'feed';
+        adminState.limit = ADMIN_FEED_PAGE;
+        admRender();
+        try { window.scrollTo(0, 0); } catch (err) { /* ignore */ }
+        return;
+      }
+      const head = e.target.closest('[data-adm-team]');
+      if (!head) return;
+      const code = head.dataset.admTeam;
+      if (adminState.openTeams.has(code)) adminState.openTeams.delete(code); else adminState.openTeams.add(code);
+      admRenderTeams();
+    });
+    const refresh = $('adm-refresh-btn');
+    if (refresh) refresh.onclick = () => { loadAdminData(true); };
+    const out = $('adm-logout-btn');
+    if (out) out.onclick = () => { resetLocalRole(); };
+  }
+  async function enterAdminApp(me) {
+    state.role = 'admin';
+    state.player = null;
+    state.coach = null;
+    state.coachForPlayer = null;
+    state.players = [];
+    state.entries = [];
+    state.feedback = [];
+    stopRealtime();
+    closeAllSheets();
+    popLayers(layers.length);
+    adminState.tab = 'feed';
+    adminState.team = 'all';
+    adminState.status = 'all';
+    adminState.query = '';
+    adminState.playerId = '';
+    adminState.limit = ADMIN_FEED_PAGE;
+    adminData.loaded = false;
+    adminData.loading = false;
+    adminData.loadedAt = '';
+    adminData.error = '';
+    adminData.coaches = [];
+    adminData.members = [];
+    adminData.players = [];
+    adminData.entries = [];
+    adminData.feedback = [];
+    adminFbMap = new Map();
+    const li = $('admin-login-id');
+    if (li) li.textContent = me && me.loginId ? me.loginId : '';
+    const q = $('adm-search'); if (q) q.value = '';
+    const t = $('adm-hide-test'); if (t) t.checked = false;
+    adminState.hideTest = false;
+    setView('adminApp');
+    updateInstallUI();
+    bindAdminOnce();
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+    await loadAdminData(false);
   }
 
   /* ======================================================================
@@ -7314,6 +7928,11 @@
     $('wait-out').onclick = async () => { clearInterval(waitTimer); await Backend.logout(); resetWorkspaceState(); showGate(); };
   }
   async function enterAs(me, welcome) {
+    if (me.role === 'admin') {
+      try { localStorage.setItem('onpoint_been', '1'); } catch (e) { /* ignore */ }
+      await enterAdminApp(me);
+      return;
+    }
     if (me.role === 'wait') {
       if (welcome && me.status === 'pending' && Backend.pushSend) Backend.pushSend('join').catch(() => {});
       try { localStorage.setItem('onpoint_been', '1'); } catch (e) { /* ignore */ }
