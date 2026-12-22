@@ -2725,6 +2725,9 @@
   .m-list li.done b { color: var(--quiet); text-decoration: line-through; }
 
   .fresh { font-size: 14px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: #B91C1C; margin-bottom: -4px; }
+  .self-remind-banner { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--key-deep); margin-bottom: -4px; }
+  .self-remind-banner .glyph { width: 14px; height: 14px; }
+  .entry.self-remind-hit, .remind-box.self-remind-hit { box-shadow: 0 0 0 2px var(--key), 0 10px 24px rgba(15, 23, 42, .12); }
   #entries-list .entry-top { align-items: flex-start; } #entries-list .entry-actions { margin: -8px -10px -8px 0; flex: none; }
 
   /* =====================================================================
@@ -5746,15 +5749,55 @@
     else if (!pushKeyCache) Backend.pushKey().then((k) => { pushKeyCache = k; }).catch(() => {});
   }
   function pushGo(where) {
-    if (state.role === 'player' && where === 'notes') { closeAllSheets(); notesState = 'all'; activeFilter = '전체'; goTab('notes', 'write', switchPlayerTab); }
+    if (state.role === 'player' && where === 'notes') { selfRemindHitId = null; closeAllSheets(); notesState = 'all'; activeFilter = '전체'; goTab('notes', 'write', switchPlayerTab); }
     if (state.role === 'coach' && where === 'pending') { closeAllSheets(); goTab('pending', 'pending', switchCoachTab); }
+    if (state.role === 'player' && where === 'self-remind') openSelfRemind();
     if (state.role) refreshCurrent({ silent: true });
   }
   function openFromPush() {
-    const m = /[?&]go=(notes|pending)/.exec(location.search);
+    const m = /[?&]go=(notes|pending|self-remind)/.exec(location.search);
     if (!m) return;
     history.replaceState(history.state, '', location.pathname);
     pushGo(m[1]);
+  }
+
+  /* 매일 17시 알림: 어제 쓴 내 일지(느낀 점·보완점)를 기록 탭에서 펼쳐서 맨 위에 보여 준다.
+     어제 일지가 여러 개면 가장 최근 것 하나, 없으면 홈 탭의 '내가 받은 피드백'으로 간다 */
+  let selfRemindHitId = null;
+  function openSelfRemind() {
+    if (state.role !== 'player') return;
+    const ymd = kstDate(-1);
+    const target = state.entries.filter((e) => e.date === ymd).sort(sortEntriesDesc)[0];
+    closeAllSheets();
+    searchQuery = '';
+    const si = $('search-input');
+    if (si) si.value = '';
+    activeFilter = '전체';
+    notesState = 'all';
+    const homeBox = $('p-remind-box');
+    if (homeBox) homeBox.classList.remove('self-remind-hit');
+    if (!target) {
+      selfRemindHitId = null;
+      goTab('write', 'write', switchPlayerTab);
+      if (homeBox) {
+        homeBox.classList.add('self-remind-hit');
+        requestAnimationFrame(() => {
+          const box = $('p-remind-box');
+          if (box) window.scrollTo(0, Math.max(0, box.getBoundingClientRect().top + window.scrollY - 16));
+        });
+      }
+      showToast('어제 기록한 일지가 없습니다');
+      return;
+    }
+    selfRemindHitId = target.id;
+    unfolded.add(target.id);
+    goTab('notes', 'write', switchPlayerTab);
+    renderPlayerNotes(state.entries);
+    requestAnimationFrame(() => {
+      const card = document.querySelector(`#entries-list [data-id="${target.id}"]`);
+      if (card) window.scrollTo(0, Math.max(0, card.getBoundingClientRect().top + window.scrollY - 76));
+    });
+    showToast('어제 작성한 피드백을 열었습니다');
   }
 
   function handleMissingWorkspace(kind) {
@@ -6953,6 +6996,7 @@
       b.appendChild(el('em', '', '확인'));
       b.onclick = () => {
         const id = news[0].entryId;
+        selfRemindHitId = null;
         activeFilter = '전체';
         notesState = 'got';
         searchQuery = '';
@@ -7214,12 +7258,14 @@
     android: [['dots', '⋮ 메뉴 선택', 'Chrome 우측 상단 메뉴입니다.'], ['plus', '앱 설치 또는 홈 화면에 추가 선택', '기기에 따라 표시 이름이 다릅니다.'], ['ok', '설치 선택', '홈 화면에서 독립 앱으로 실행됩니다.']]
   };
   const IN_APP = /KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\//i;
+  /* 알림(?go=self-remind 등)을 눌러 들어왔는지는 첫 주소로만 판단한다. 앱이 주소를 지운 뒤에도 홈 화면 추가 팝업이 뜨지 않게 */
+  const OPENED_BY_PUSH = /[?&]go=/.test(location.search);
   /* 링크로 들어온 폰에는 추가할 때까지 열 때마다 물어본다. 안드로이드는 진짜 설치 창, 아이폰은 누를 곳 안내로 이어진다 */
   function askAdd() {
     const ua = navigator.userAgent;
     const android = /android/i.test(ua);
     if (isStandaloneMode() || !(android || isIos())) return;
-    if (/[?&]go=/.test(location.search)) return;
+    if (OPENED_BY_PUSH || /[?&]go=/.test(location.search)) return;
     const inApp = IN_APP.test(ua);
     const kakao = /KAKAOTALK/i.test(ua);
     const browser = android ? 'Chrome' : 'Safari';
@@ -8820,6 +8866,12 @@
 
     const top = el('div', 'entry-top');
     const meta = metaRow(item);
+    if (selfRemindHitId === item.id) {
+      const banner = el('div', 'self-remind-banner');
+      banner.innerHTML = glyph('bell', 14) + '<span>어제 작성한 내 피드백</span>';
+      card.appendChild(banner);
+      card.classList.add('self-remind-hit');
+    }
     if (fb && freshFeedback.has(item.id)) {
       const fresh = el('div', 'fresh', '새 피드백');
       fresh.lang = 'en';
@@ -10376,7 +10428,12 @@
 
     // Player tabs & settings
     document.querySelectorAll('[data-player-tab]').forEach((btn) => {
-      btn.onclick = () => goTab(btn.dataset.playerTab, 'write', switchPlayerTab);
+      btn.onclick = () => {
+        selfRemindHitId = null;
+        const homeBox = $('p-remind-box');
+        if (homeBox) homeBox.classList.remove('self-remind-hit');
+        goTab(btn.dataset.playerTab, 'write', switchPlayerTab);
+      };
     });
     document.querySelectorAll('[data-goto-write]').forEach((btn) => {
       btn.onclick = () => { switchPlayerTab('write'); window.scrollTo(0, 0); startWriting('training'); };
