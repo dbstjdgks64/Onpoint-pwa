@@ -1,5 +1,5 @@
 /* ONPOINT service worker — network-first for fresh app code, cache fallback when offline. */
-const CACHE_NAME = 'onpoint-shell-v34';
+const CACHE_NAME = 'onpoint-shell-v41';
 const SHELL = ['./', './index.html', './manifest.json', './supabase.js', './config.js', './poster.webp', './turf.webp', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -41,4 +41,23 @@ self.addEventListener('fetch', (event) => {
         return Response.error();
       }))
   );
+});
+
+/* 폰 알림 */
+self.addEventListener('push', (event) => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (err) { /* 내용이 없어도 알림은 띄운다 */ }
+  event.waitUntil(self.registration.showNotification(d.title || 'ONPOINT', {
+    body: d.body || '', icon: './icon-192.png', badge: './icon-192.png', tag: d.tag || undefined, data: { go: d.go || '' }
+  }));
+});
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const go = (event.notification.data && event.notification.data.go) || '';
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    const open = list.find((c) => c.url.startsWith(self.registration.scope));
+    if (!open) return self.clients.openWindow('./' + (go ? '?go=' + go : ''));
+    open.postMessage({ go });
+    return open.focus();
+  }));
 });
