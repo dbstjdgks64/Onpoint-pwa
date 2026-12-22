@@ -2801,7 +2801,8 @@
     <i aria-hidden="true"></i>
     <h1 class="mark" aria-label="ONPOINT"><b>ON</b><b>POINT</b></h1>
     <div class="gate-low">
-    <button type="button" class="gate-pick player first" id="gate-join">시작하기</button>
+    <button type="button" class="gate-pick player" id="gate-join">처음이에요</button>
+    <button type="button" class="gate-pick coach" id="gate-login">로그인</button>
     <div class="gate-links"><button type="button" class="gate-how" id="gate-how">앱처럼 설치하는 방법</button></div>
     <details class="gate-install" id="gate-install-card">
       <summary>폰에 앱처럼 설치하는 법</summary>
@@ -2868,7 +2869,7 @@
     <section class="card ob-form">
       <div class="ob-top">
         <button type="button" class="icon-btn" id="pob-back-btn" aria-label="뒤로"><svg class="glyph" style="width:24px;height:24px;" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-        <div class="wz-bar" id="pob-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="wz-bar" id="pob-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
       <h1 class="ob-q" id="pob-q" style="white-space:pre-line;"></h1>
       <p class="ob-help" id="pob-help"></p>
@@ -2883,6 +2884,11 @@
         <input class="input code-input" id="pob-coach-code" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ONP123" aria-label="코치 초대 코드">
         <p class="form-hint" id="pob-code-hint" style="margin-top:12px;text-align:center;"></p>
       </div>
+      <div data-ob="4"><form class="acc" id="pob-acc-form" novalidate>
+          <label>아이디<input class="input" id="pob-id" type="text" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="영어와 숫자 4글자 이상"></label>
+          <label>비밀번호<span class="pw-wrap"><input class="input" id="pob-pw" type="password" maxlength="72" autocomplete="new-password" placeholder="6글자 이상"><button type="button" data-peek="pob-pw">보기</button></span></label>
+          <button type="submit" hidden></button>
+        </form></div>
       <input id="pob-birthdate" type="hidden"><input id="pob-team" type="hidden"><input id="pob-number" type="hidden">
       <p class="form-error hidden" id="pob-error" role="alert"></p>
       <div class="ob-gap"></div>
@@ -2899,6 +2905,26 @@
       <p class="ob-help">누르면 바로 넘어가요.</p>
       <button type="button" class="role-pick" id="gate-player-btn"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6 6 13 2 28l10 3 2-5v32h36V26l2 5 10-3-4-15L42 6q-10 9-20 0Z" fill="#2560F5"/><path d="M22 6q10 9 20 0l3 1.400q-13 12-26 0Z" fill="#fff"/></svg><span><b>선수</b><span>훈련과 경기를 기록해요</span></span></button>
       <button type="button" class="role-pick" id="gate-coach-btn"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 26h32v10H44a16 16 0 1 1-18-10Z" fill="#101915"/><circle cx="28" cy="42" r="6" fill="#fff"/><path d="M40 18V8M50 19l5-8M30 19l-5-8" stroke="#101915" stroke-width="4"/></svg><span><b>코치</b><span>선수 기록을 보고 피드백해요</span></span></button>
+      <div class="ob-gap"></div>
+      <button type="button" class="to-other" id="role-to-login" style="margin-top:auto;">이미 가입했나요? <b>로그인</b></button>
+    </section>
+  </div>
+
+  <!-- ===================== 로그인 ===================== -->
+  <div id="view-login" class="hidden">
+    <section class="card ob-form">
+      <div class="ob-top"><button type="button" class="icon-btn" id="login-back-btn" aria-label="뒤로"><svg class="glyph" style="width:24px;height:24px;" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button></div>
+      <h1 class="ob-q">로그인</h1>
+      <p class="ob-help">가입할 때 만든 아이디와 비밀번호를 적어 주세요.</p>
+      <form class="acc" id="login-acc-form" novalidate>
+          <label>아이디<input class="input" id="login-id" type="text" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="영어와 숫자 4글자 이상"></label>
+          <label>비밀번호<span class="pw-wrap"><input class="input" id="login-pw" type="password" maxlength="72" autocomplete="current-password" placeholder="6글자 이상"><button type="button" data-peek="login-pw">보기</button></span></label>
+          <button type="submit" hidden></button>
+        </form>
+      <p class="form-error hidden" id="login-error" role="alert"></p>
+      <div class="ob-gap"></div>
+      <button type="button" class="btn-main" id="login-btn"><span>로그인</span></button>
+      <button type="button" class="to-other" id="login-to-join">처음이에요? <b>가입하기</b></button>
     </section>
   </div>
 
@@ -2925,6 +2951,11 @@
       <h1 class="ob-q" id="cob-q" style="white-space:pre-line;"></h1>
       <p class="ob-help" id="cob-help"></p>
       <div data-ob="1"><input class="input" id="cob-name" type="text" maxlength="20" autocomplete="name" placeholder="예: 박영서" aria-label="코치 이름"></div>
+      <div data-ob="2"><form class="acc" id="cob-acc-form" novalidate>
+          <label>아이디<input class="input" id="cob-id" type="text" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="영어와 숫자 4글자 이상"></label>
+          <label>비밀번호<span class="pw-wrap"><input class="input" id="cob-pw" type="password" maxlength="72" autocomplete="new-password" placeholder="6글자 이상"><button type="button" data-peek="cob-pw">보기</button></span></label>
+          <button type="submit" hidden></button>
+        </form></div>
       <input id="cob-team" type="hidden"><input id="cob-age" type="hidden">
       <p class="form-error hidden" id="cob-error" role="alert"></p>
       <div class="ob-gap"></div>
@@ -3521,17 +3552,17 @@
       </section>
 
       <section class="sheet-section">
-        <h3 class="sheet-section-title">이 기기 설정</h3>
-        <p class="quiet-line">역할을 다시 고르거나 이 기기에 저장된 선택을 지웁니다. 서버의 일지·피드백은 삭제되지 않아요.</p>
+        <h3 class="sheet-section-title">로그인 정보</h3>
+        <p class="who-line">아이디 <b id="player-login-id"></b></p>
         <button type="button" class="btn-ghost" id="player-reset-start-btn">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
-          <span>역할 다시 선택하기</span>
+          <span>로그아웃</span>
         </button>
         <div class="inline-confirm hidden" id="player-reset-ask-box">
-          <p class="inline-confirm-text">이 기기에 저장된 선수 선택을 지우고 처음 역할 선택 화면으로 돌아갈까요? 서버 기록은 그대로 남아요.</p>
+          <p class="inline-confirm-text">로그아웃할까요? 기록은 그대로 남아 있고, 다시 로그인하면 보여요.</p>
           <div class="action-row">
             <button type="button" class="btn-ghost" id="player-reset-cancel-btn">취소</button>
-            <button type="button" class="btn-main" id="player-reset-go-btn">역할 다시 선택</button>
+            <button type="button" class="btn-main" id="player-reset-go-btn">로그아웃</button>
           </div>
         </div>
       </section>
@@ -3594,17 +3625,17 @@
       </section>
 
       <section class="sheet-section">
-        <h3 class="sheet-section-title">이 기기 설정</h3>
-        <p class="quiet-line">역할을 다시 고르거나 이 기기에 저장된 선택을 지웁니다. 서버의 선수·일지·피드백은 삭제되지 않아요.</p>
+        <h3 class="sheet-section-title">로그인 정보</h3>
+        <p class="who-line">아이디 <b id="coach-login-id"></b></p>
         <button type="button" class="btn-ghost" id="coach-reset-start-btn">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
-          <span>역할 다시 선택하기</span>
+          <span>로그아웃</span>
         </button>
         <div class="inline-confirm hidden" id="coach-reset-ask-box">
-          <p class="inline-confirm-text">이 기기에 저장된 코치 선택을 지우고 처음 역할 선택 화면으로 돌아갈까요? 서버 기록은 그대로 남아요.</p>
+          <p class="inline-confirm-text">로그아웃할까요? 기록은 그대로 남아 있고, 다시 로그인하면 보여요.</p>
           <div class="action-row">
             <button type="button" class="btn-ghost" id="coach-reset-cancel-btn">취소</button>
-            <button type="button" class="btn-main" id="coach-reset-go-btn">역할 다시 선택</button>
+            <button type="button" class="btn-main" id="coach-reset-go-btn">로그아웃</button>
           </div>
         </div>
       </section>
@@ -3832,6 +3863,7 @@
     error: 'view-error',
     playerOnboarding: 'view-player-onboarding',
     coachOnboarding: 'view-coach-onboarding',
+    login: 'view-login',
     role: 'view-role',
     playerApp: 'view-player-app',
     coachApp: 'view-coach-app'
@@ -4266,8 +4298,7 @@
         const row = db.players.find((p) => p.id === id);
         if (!row) throw new AppError('선수 정보를 찾을 수 없어요.', 'not_found');
         if (patch.name !== undefined) row.name = patch.name;
-        if (patch.birthdate !== undefined) row.birthdate = patch.birthdate || null;
-        if (patch.position !== undefined) row.position = patch.position;
+          if (patch.position !== undefined) row.position = patch.position;
         if (patch.team !== undefined) row.team = patch.team;
         if (patch.number !== undefined) row.number = patch.number;
         row.updated_at = nowIso();
@@ -4400,7 +4431,7 @@
   }
 
   /* ======================================================================
-     SUPABASE BACKEND (REST + Realtime, @supabase/supabase-js 번들 supabase.js)
+     SUPABASE BACKEND (REST + Realtime, @supabase/supabase-js@2 CDN)
      ====================================================================== */
   function dbError(error) {
     const code = error && error.code;
@@ -4434,7 +4465,7 @@
         return api;
       }
       sb = window.supabase.createClient(configUrl, configKey, {
-        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'onpoint_auth' },
         realtime: { params: { eventsPerSecond: 4 } }
       });
       api.ready = true;
@@ -4449,40 +4480,36 @@
       return sb;
     };
 
-    async function fetchCoachByCode(code) {
-      const client = requireClient();
-      const { data, error } = await client.from('coaches').select('*').eq('invite_code', code).maybeSingle();
-      if (error) throw dbError(error);
-      return data ? coachFromRow(data) : null;
-    }
-
-    api.createCoach = async function createCoach(input) {
-      const client = requireClient();
-      for (let attempt = 0; attempt < 12; attempt++) {
-        const code = 'ONP' + String(Math.floor(Math.random() * 1000)).padStart(3, '0');
-        const { data, error } = await client.from('coaches').insert({
-          name: input.name, team: input.team || '', age_groups: input.ageGroups || '', invite_code: code
-        }).select('*').single();
-        if (!error) return coachFromRow(data);
-        if (error.code !== '23505') throw dbError(error);
-      }
-      throw new AppError('초대 코드를 만들지 못했어요. 잠시 후 다시 시도해 주세요.', 'code_generation_failed');
+    /* 아이디는 서버 안에서만 쓰는 이메일 모양으로 바꿔 저장한다. 실제 메일은 보내지 않는다 */
+    const asEmail = (id) => `${String(id).trim().toLowerCase()}@users.onpoint.invalid`;
+    api.signup = async function signup(input) {
+      const { data, error } = await requireClient().functions.invoke('signup', { body: input });
+      if (error) throw new AppError('서버에 연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.', 'signup_failed');
+      if (!data || !data.ok) throw new AppError((data && data.message) || '가입하지 못했어요. 다시 시도해 주세요.', 'signup_' + ((data && data.code) || 'failed'));
+      await api.login(input.loginId, input.password);
     };
-
-    api.createPlayer = async function createPlayer(input) {
+    api.login = async function login(id, password) {
+      const { error } = await requireClient().auth.signInWithPassword({ email: asEmail(id), password });
+      if (!error) return;
+      if (error.code === 'invalid_credentials' || error.status === 400) throw new AppError('아이디나 비밀번호가 맞지 않아요.', 'bad_login');
+      if (error.status === 429) throw new AppError('너무 많이 시도했어요. 조금 뒤에 다시 해 주세요.', 'too_many');
+      throw new AppError('서버에 연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.', 'login_failed');
+    };
+    api.logout = async function logout() {
+      try { await requireClient().auth.signOut({ scope: 'local' }); } catch (e) { /* 이 기기에서는 어쨌든 로그아웃 */ }
+    };
+    api.whoami = async function whoami() {
       const client = requireClient();
-      const coach = await fetchCoachByCode(input.coachCode);
-      if (!coach) throw new AppError('초대 코드를 찾을 수 없어요. 코치에게 코드를 다시 확인해 주세요.', 'invite_not_found');
-      const { data, error } = await client.from('players').insert({
-        coach_code: input.coachCode,
-        name: input.name,
-        birthdate: input.birthdate || null,
-        position: input.position || 'MF',
-        team: input.team || '',
-        number: input.number || ''
-      }).select('*').single();
-      if (error) throw dbError(error);
-      return playerFromRow(data);
+      const { data: got } = await client.auth.getSession();
+      const user = got && got.session && got.session.user;
+      if (!user) return null;
+      const loginId = (user.user_metadata && user.user_metadata.login_id) || String(user.email || '').split('@')[0];
+      const p = await client.from('players').select('id').eq('user_id', user.id).maybeSingle();
+      if (p.error) throw dbError(p.error);
+      if (p.data) return { role: 'player', id: p.data.id, loginId };
+      const c = await client.from('coaches').select('id').eq('user_id', user.id).maybeSingle();
+      if (c.error) throw dbError(c.error);
+      return c.data ? { role: 'coach', id: c.data.id, loginId } : null;
     };
 
     api.loadPlayer = async function loadPlayer(id) {
@@ -4554,7 +4581,6 @@
       const client = requireClient();
       const row = {};
       if (patch.name !== undefined) row.name = patch.name;
-      if (patch.birthdate !== undefined) row.birthdate = patch.birthdate || null;
       if (patch.position !== undefined) row.position = patch.position;
       if (patch.team !== undefined) row.team = patch.team;
       if (patch.number !== undefined) row.number = patch.number;
@@ -4626,10 +4652,7 @@
 
     api.setMissionDone = async function setMissionDone(entryId, done) {
       const client = requireClient();
-      const now = nowIso();
-      const { data, error } = await client.from('feedback').update({
-        mission_done: Boolean(done), mission_done_at: done ? now : null, updated_at: now
-      }).eq('entry_id', entryId).select('*');
+      const { data, error } = await client.rpc('set_mission_done', { p_entry: entryId, p_done: Boolean(done) });
       if (error) throw dbError(error);
       if (!data || !data.length) throw new AppError('피드백 정보를 찾을 수 없어요.', 'not_found');
       return feedbackFromRow(data[0]);
@@ -4848,6 +4871,7 @@
   }
 
   function handleMissingWorkspace(kind) {
+    Backend.logout();
     stopRealtime();
     clearStoredRole();
     closeAllSheets();
@@ -4906,6 +4930,7 @@
   }
 
   function showGate() {
+    syncGateOrder();
     clearTimeout(refreshTimer);
     refreshTimer = null;
     setView('gate');
@@ -4921,6 +4946,7 @@
 
   async function resetLocalRole() {
     finishDelete();
+    await Backend.logout();
     stopRealtime();
     store.clear();
     freshFeedback = new Set();
@@ -4928,7 +4954,7 @@
     closeAllSheets();
     resetWorkspaceState();
     showGate();
-    showToast('역할을 다시 선택할 수 있어요');
+    showToast('로그아웃했어요');
   }
 
   /* ======================================================================
@@ -5102,36 +5128,17 @@
       showFatal(Backend.initError || new AppError('Supabase 연결을 준비하지 못했어요.', 'not_ready'), boot);
       return;
     }
-    const stored = readStoredRole();
-    if (!stored.role || !stored.id || !isUuid(stored.id) || !['player', 'coach'].includes(stored.role)) {
-      clearStoredRole();
-      resetWorkspaceState();
-      showGate();
-      return;
-    }
+    clearStoredRole(); // 예전 방식의 기기 저장은 쓰지 않는다
     setView('loading');
     try {
-      if (stored.role === 'player') {
-        const data = await Backend.loadPlayer(stored.id);
-        if (!data.player) {
-          clearStoredRole();
-          resetWorkspaceState();
-          showGate();
-          showToast('저장된 선수 정보를 찾지 못해 처음 화면으로 돌아왔어요');
-          return;
-        }
-        enterPlayerApp(data);
-      } else {
-        const data = await Backend.loadCoach(stored.id);
-        if (!data.coach) {
-          clearStoredRole();
-          resetWorkspaceState();
-          showGate();
-          showToast('저장된 코치 정보를 찾지 못해 처음 화면으로 돌아왔어요');
-          return;
-        }
-        enterCoachApp(data);
+      const me = await Backend.whoami();
+      if (!me) {
+        await Backend.logout();
+        resetWorkspaceState();
+        showGate();
+        return;
       }
+      await enterAs(me, false);
     } catch (err) {
       showFatal(err, boot);
     }
@@ -5141,6 +5148,8 @@
      ONBOARDING
      ====================================================================== */
   function openPlayerOnboarding() {
+    clearPasswords();
+    $('pob-id').value = '';
     hideFormError('pob-error');
     $('pob-name').value = '';
     $('pob-birthdate').value = '';
@@ -5160,13 +5169,15 @@
   }
 
   function openCoachOnboarding() {
+    clearPasswords();
+    $('cob-id').value = '';
     hideFormError('cob-error');
     $('cob-name').value = '';
     $('cob-team').value = '';
     $('cob-age').value = '';
     setView('coachOnboarding');
     pushLayer(() => setView('role'));
-    showCoachJoin();
+    showCoachJoin(1);
     updateInstallUI();
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
   }
@@ -5194,17 +5205,16 @@
       return;
     }
 
+    const bad = accountProblem('pob');
+    if (bad) { showFormError('pob-error', bad); return; }
     const btn = $('pob-start-btn');
     setBusy(btn, true);
     try {
-      const created = await Backend.createPlayer({
-        name, birthdate, position: obPosition, team, number, coachCode
-      });
-      setStoredRole('player', created.id);
-      const data = await Backend.loadPlayer(created.id);
-      if (!data.player) throw new AppError('프로필을 불러오지 못했어요. 다시 시도해 주세요.', 'profile_load_failed');
-      enterPlayerApp(data, true);
+      await Backend.signup({ role: 'player', name, position: obPosition, coachCode, loginId: $('pob-id').value, password: $('pob-pw').value });
+      await enterAs(await Backend.whoami(), true);
+      clearPasswords();
     } catch (err) {
+      if (err && err.code === 'signup_code') goBack(); // 코드 단계로 되돌린다
       showFormError('pob-error', friendlyError(err));
     } finally {
       setBusy(btn, false);
@@ -5221,14 +5231,14 @@
       try { $('cob-name').focus(); } catch (e) {}
       return;
     }
+    const bad = accountProblem('cob');
+    if (bad) { showFormError('cob-error', bad); return; }
     const btn = $('cob-start-btn');
     setBusy(btn, true);
     try {
-      const created = await Backend.createCoach({ name, team, ageGroups });
-      setStoredRole('coach', created.id);
-      const data = await Backend.loadCoach(created.id);
-      if (!data.coach) throw new AppError('코치 프로필을 불러오지 못했어요. 다시 시도해 주세요.', 'profile_load_failed');
-      enterCoachApp(data, true);
+      await Backend.signup({ role: 'coach', name, loginId: $('cob-id').value, password: $('cob-pw').value });
+      await enterAs(await Backend.whoami(), true);
+      clearPasswords();
     } catch (err) {
       showFormError('cob-error', friendlyError(err));
     } finally {
@@ -6001,9 +6011,9 @@
     if (!news.length && dot) dot.remove();
   }
 
-  /* 가입 단계: 하나씩 묻는다 (이 기기에 프로필을 저장하는 방식이라 아이디·비밀번호는 없다) */
+  /* 가입 단계 */
   const JOIN = {
-    player: [['이름이 뭐예요?', '테스트 중이라 별명으로 적어도 돼요.'], ['어디에서 뛰어요?', '누르면 바로 넘어가요.'], ['코치님께 받은\n코드를 적어 주세요', 'ONP로 시작하는 6글자예요.']]
+    player: [['이름이 뭐예요?', '테스트 중이라 별명으로 적어도 돼요.'], ['어디에서 뛰어요?', '누르면 바로 넘어가요.'], ['코치님께 받은\n코드를 적어 주세요', 'ONP로 시작하는 6글자예요.'], ['아이디와 비밀번호를\n만들어 주세요', '다음에 이걸로 로그인해요. 잊지 않게 적어 두세요.']]
   };
   function showJoin(n) {
     const view = $('view-player-onboarding');
@@ -6011,41 +6021,120 @@
     $('pob-q').textContent = JOIN.player[n - 1][0];
     $('pob-help').textContent = JOIN.player[n - 1][1];
     [...$('pob-bar').children].forEach((d, i) => d.classList.toggle('on', i < n));
-    $('pob-next-btn').classList.toggle('hidden', n === 3 || (n === 2 && !obPosition));
-    $('pob-start-btn').classList.toggle('hidden', n !== 3);
+    $('pob-next-btn').classList.toggle('hidden', n === 4 || (n === 2 && !obPosition));
+    $('pob-start-btn').classList.toggle('hidden', n !== 4);
     hideFormError('pob-error');
-    const input = n === 1 ? $('pob-name') : n === 3 ? $('pob-coach-code') : null;
+    const input = n === 1 ? $('pob-name') : n === 3 ? $('pob-coach-code') : n === 4 ? $('pob-id') : null;
     if (input) input.focus();
   }
   function joinNext() {
     const n = Number($('view-player-onboarding').dataset.at);
     if (n === 1 && !$('pob-name').value.trim()) { showFormError('pob-error', '이름을 적어 주세요.'); return; }
     if (n === 3 && !INVITE_RE.test(normalizeInviteCode($('pob-coach-code').value))) { showFormError('pob-error', '코드는 ONP와 숫자 3개예요. 예: ONP123'); return; }
-    if (n >= 3) return;
     pushLayer(() => showJoin(n));
     showJoin(n + 1);
   }
-  function showCoachJoin() {
-    $('view-coach-onboarding').dataset.at = 1;
-    $('cob-q').textContent = '코치님 이름을 알려 주세요';
-    $('cob-help').textContent = '선수들에게 이 이름으로 보여요.';
-    $('cob-next-btn').classList.add('hidden');
-    $('cob-start-btn').classList.remove('hidden');
+  function showCoachJoin(n) {
+    $('view-coach-onboarding').dataset.at = n;
+    $('cob-q').textContent = n === 1 ? '코치님 이름을 알려 주세요' : '아이디와 비밀번호를\n만들어 주세요';
+    $('cob-help').textContent = n === 1 ? '선수들에게 이 이름으로 보여요.' : '다음에 이걸로 로그인해요. 잊지 않게 적어 두세요.';
+    $('cob-next-btn').classList.toggle('hidden', n !== 1);
+    $('cob-start-btn').classList.toggle('hidden', n !== 2);
     hideFormError('cob-error');
-    setTimeout(() => $('cob-name').focus(), 0);
+    setTimeout(() => $(n === 1 ? 'cob-name' : 'cob-id').focus(), 0);
+  }
+  function coachJoinNext() {
+    if (!$('cob-name').value.trim()) { showFormError('cob-error', '이름을 적어 주세요.'); return; }
+    pushLayer(() => showCoachJoin(1));
+    showCoachJoin(2);
+  }
+  /* 아이디·비밀번호 모양 확인. 문제가 있으면 안내 문구를 돌려준다 */
+  function accountProblem(p) {
+    const id = $(p + '-id').value.trim().toLowerCase();
+    if (!/^[a-z0-9_]{4,20}$/.test(id)) return '아이디는 영어와 숫자로 4글자 이상 적어 주세요.';
+    if ($(p + '-pw').value.length < 6) return '비밀번호는 6글자 이상 적어 주세요.';
+    return '';
+  }
+  function clearPasswords() {
+    ['pob-pw', 'cob-pw', 'login-pw'].forEach((id) => { $(id).value = ''; $(id).type = 'password'; });
+    document.querySelectorAll('[data-peek]').forEach((b) => { b.textContent = '보기'; });
   }
   function openRole() {
     setView('role');
     pushLayer(showGate);
     window.scrollTo(0, 0);
   }
+  /* 이 폰에서 가입한 적이 있으면 로그인 버튼을 위에, 크게 보여 준다 */
+  function syncGateOrder() {
+    let been = false;
+    try { been = localStorage.getItem('onpoint_been') === '1'; } catch (e) { /* ignore */ }
+    const login = $('gate-login');
+    const join = $('gate-join');
+    login.className = 'gate-pick ' + (been ? 'player first' : 'coach');
+    join.className = 'gate-pick ' + (been ? 'coach' : 'player first');
+  }
+  function openLogin() {
+    clearPasswords();
+    hideFormError('login-error');
+    setView('login');
+    pushLayer(showGate);
+    setTimeout(() => $('login-id').focus(), 0);
+  }
+  async function submitLogin() {
+    hideFormError('login-error');
+    const bad = accountProblem('login');
+    if (bad) { showFormError('login-error', bad); return; }
+    const btn = $('login-btn');
+    setBusy(btn, true);
+    try {
+      await Backend.login($('login-id').value, $('login-pw').value);
+      const me = await Backend.whoami();
+      if (!me) throw new AppError('가입 정보를 찾지 못했어요. 다시 시도해 주세요.', 'no_profile');
+      await enterAs(me, false);
+      clearPasswords();
+    } catch (err) {
+      showFormError('login-error', friendlyError(err));
+    } finally {
+      setBusy(btn, false);
+    }
+  }
+  async function enterAs(me, welcome) {
+    if (me.role === 'coach') {
+      const data = await Backend.loadCoach(me.id);
+      if (!data.coach) throw new AppError('코치 정보를 불러오지 못했어요. 다시 시도해 주세요.', 'profile_load_failed');
+      enterCoachApp(data, welcome);
+    } else {
+      const data = await Backend.loadPlayer(me.id);
+      if (!data.player) throw new AppError('선수 정보를 불러오지 못했어요. 다시 시도해 주세요.', 'profile_load_failed');
+      enterPlayerApp(data, welcome);
+    }
+    $(me.role + '-login-id').textContent = me.loginId;
+    try { localStorage.setItem('onpoint_been', '1'); } catch (e) { /* ignore */ }
+  }
   function initJoin() {
     $('pob-next-btn').onclick = joinNext;
     $('pob-name').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) joinNext(); });
     $('pob-coach-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinNext(); });
-    $('cob-name').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) submitCoachOnboarding(); });
+    $('cob-name').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) coachJoinNext(); });
+    $('cob-next-btn').onclick = coachJoinNext;
+    $('pob-acc-form').onsubmit = (e) => { e.preventDefault(); submitPlayerOnboarding(); };
+    $('cob-acc-form').onsubmit = (e) => { e.preventDefault(); submitCoachOnboarding(); };
+    $('login-acc-form').onsubmit = (e) => { e.preventDefault(); submitLogin(); };
+    $('login-btn').onclick = submitLogin;
+    $('login-back-btn').onclick = () => { if (layers.length) goBack(); else showGate(); };
+    $('gate-login').onclick = openLogin;
     $('gate-join').onclick = openRole;
     $('role-back-btn').onclick = () => { if (layers.length) goBack(); else showGate(); };
+    $('role-to-login').onclick = () => { popLayers(layers.length); openLogin(); };
+    $('login-to-join').onclick = () => { popLayers(layers.length); openRole(); };
+    document.querySelectorAll('[data-peek]').forEach((b) => {
+      b.onclick = () => {
+        const input = $(b.dataset.peek);
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        b.textContent = show ? '숨기기' : '보기';
+      };
+    });
     $('pob-position-group').addEventListener('click', (e) => {
       if (!e.target.closest('.pill')) return;
       setTimeout(() => { if ($('view-player-onboarding').dataset.at === '2') joinNext(); }, 220);
@@ -6119,7 +6208,7 @@
         ol.appendChild(li);
       });
       inner.appendChild(ol);
-      inner.appendChild(el('p', 'tip', '설치를 먼저 하고, 홈 화면에 생긴 ONPOINT를 열어서 시작하세요. 인터넷 창에서 먼저 시작했다면 설치한 앱에서는 처음부터 다시 시작해야 해요.'));
+      inner.appendChild(el('p', 'tip', '설치를 먼저 하고, 홈 화면에 생긴 ONPOINT를 열어서 가입하세요. 인터넷 창에서 먼저 가입했다면 설치한 앱에서 로그인만 하면 돼요.'));
       if (deferredInstallPrompt && kind === 'android') {
         const now = el('button', 'btn-main', '지금 바로 설치하기');
         now.type = 'button';
