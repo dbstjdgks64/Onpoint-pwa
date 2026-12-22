@@ -82,6 +82,7 @@ declare
   v_daily_signups json;
   v_daily_entries json;
   v_teams_list json;
+  v_client_env json;
 begin
   if encode(sha256(convert_to(coalesce(p_key, ''), 'UTF8')), 'hex') <> expected_hash then
     raise exception 'invalid stats key' using errcode = '42501';
@@ -208,6 +209,32 @@ begin
 
   v_push_coverage_rate := case when (v_coaches + v_players) > 0
     then round(100.0 * least(v_push_users, v_coaches + v_players) / (v_coaches + v_players), 1) else 0 end;
+
+  ---------------------------------------------------------------------------
+  -- 접속 환경 (홈 화면 추가 vs 웹 브라우저). 마이그레이션 전에는 항상 0으로 안전하게 반환
+  ---------------------------------------------------------------------------
+  v_client_env := json_build_object(
+    'tracked_users', 0,
+    'standalone_users', 0,
+    'browser_users', 0,
+    'standalone_rate', 0,
+    'ios_users', 0,
+    'android_users', 0
+  );
+  if to_regclass('public.user_client_env') is not null then
+    execute $q$
+      select json_build_object(
+        'tracked_users', count(*),
+        'standalone_users', count(*) filter (where install_mode = 'standalone'),
+        'browser_users', count(*) filter (where install_mode = 'browser'),
+        'standalone_rate', case when count(*) > 0
+          then round(100.0 * count(*) filter (where install_mode = 'standalone') / count(*), 1) else 0 end,
+        'ios_users', count(*) filter (where os = 'ios'),
+        'android_users', count(*) filter (where os = 'android')
+      )
+      from public.user_client_env
+    $q$ into v_client_env;
+  end if;
 
   ---------------------------------------------------------------------------
   -- 기간 내 지표
@@ -467,7 +494,8 @@ begin
     ),
     'daily_signups', v_daily_signups,
     'daily_entries', v_daily_entries,
-    'teams', v_teams_list
+    'teams', v_teams_list,
+    'client_env', v_client_env
   );
 end $$;
 

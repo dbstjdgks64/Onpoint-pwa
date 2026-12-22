@@ -3191,6 +3191,31 @@
   #view-wait:not(.hidden) { position: fixed; inset: 0; z-index: 48; background: #fff; overflow-y: auto; display: flex; }
   #view-wait > .card { flex: 1; max-width: 560px; width: 100%; margin: 0 auto; border-radius: 0; padding: calc(56px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom)); gap: 12px; }
   #view-wait .code-input { font-size: 26px !important; min-height: 72px; letter-spacing: .08em; text-align: center; }
+
+  /* ===================== v45 · 알림 켜기 유도 ===================== */
+  .push-nudge-sheet { border-radius: 24px 24px 0 0; }
+  .push-nudge-body { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 20px 20px; }
+  .push-nudge-icon { width: 48px; height: 48px; border-radius: 999px; background: #EFF6FF; color: #1D4ED8; display: grid; place-items: center; }
+  .push-nudge-icon .glyph { width: 22px; height: 22px; }
+  .push-nudge-title { margin: 14px 0 0; font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; color: #0F172A; }
+  .push-nudge-sub { margin: 6px 0 0; font-size: 14px; font-weight: 500; line-height: 1.4; color: #64748B; }
+  .push-nudge-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 24px; }
+  .push-nudge-actions button { appearance: none; border: 0; min-height: 52px; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .push-nudge-later { background: #F1F5F9; color: #475569; }
+  .push-nudge-later:active { background: #E2E8F0; }
+  .push-nudge-on { background: #1D4ED8; color: #FFFFFF; box-shadow: 0 6px 16px rgba(29, 78, 216, .25); }
+  .push-nudge-on:active { background: #1E40AF; }
+  .push-nudge-actions button:focus-visible { outline: 2px solid #3B82F6; outline-offset: 2px; }
+
+  .coach-push-banner { display: flex; align-items: center; gap: 8px; padding: 10px 8px 10px 14px; border-radius: 14px; background: #EFF6FF; border: 1px solid #DBEAFE; color: #1E3A8A; }
+  .coach-push-banner-text { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; }
+  .coach-push-banner-on { flex: none; appearance: none; border: 0; border-radius: 10px; background: #1D4ED8; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; min-height: 36px; padding: 0 14px; cursor: pointer; white-space: nowrap; }
+  .coach-push-banner-on:active { background: #1E40AF; }
+  .coach-push-banner-on:disabled { opacity: .6; }
+  .coach-push-banner-close { flex: none; appearance: none; border: 0; background: transparent; color: #64748B; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 999px; cursor: pointer; }
+  .coach-push-banner-close .glyph { width: 16px; height: 16px; }
+  .coach-push-banner-close:active { background: rgba(29, 78, 216, .08); }
+  .coach-push-banner button:focus-visible { outline: 2px solid #3B82F6; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -3859,6 +3884,15 @@
       </button>
     </div>
 
+    <!-- v45: 알림 켜기 유도 슬림 배너 (스크롤 영역 안, 탭·헤더 위에 고정하지 않음) -->
+    <div class="coach-push-banner hidden" id="coach-push-banner">
+      <span class="coach-push-banner-text">선수 일지가 올라오면 알림 받기</span>
+      <button type="button" class="coach-push-banner-on" id="coach-push-banner-on">켜기</button>
+      <button type="button" class="coach-push-banner-close" id="coach-push-banner-close" aria-label="알림 안내 닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+
     <div class="tabs" role="tablist" aria-label="코치 메뉴">
       <button type="button" class="tab-btn active" data-coach-tab="pending" role="tab" aria-selected="true">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-inbox-tray"></use></svg><span>피드백</span>
@@ -4002,6 +4036,21 @@
           </div>
           </div></details>
         </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== v45 · 선수 알림 유도 바텀시트 ===================== -->
+<div class="sheet-backdrop hidden" id="push-nudge-sheet">
+  <div class="sheet push-nudge-sheet" role="dialog" aria-modal="true" aria-labelledby="push-nudge-title">
+    <div class="push-nudge-body">
+      <span class="push-nudge-icon" aria-hidden="true"><svg class="glyph"><use href="#glyph-bell"></use></svg></span>
+      <h2 class="push-nudge-title" id="push-nudge-title">코치님 피드백이 오면 알림 받기</h2>
+      <p class="push-nudge-sub">나중에 누르면 7일간 안 떠요</p>
+      <div class="push-nudge-actions">
+        <button type="button" class="push-nudge-later" id="push-nudge-later">나중에</button>
+        <button type="button" class="push-nudge-on" id="push-nudge-on">알림 켜기</button>
       </div>
     </div>
   </div>
@@ -4441,7 +4490,7 @@
     playerApp: 'view-player-app',
     coachApp: 'view-coach-app'
   };
-  const SHEET_IDS = ['player-settings-sheet', 'coach-settings-sheet', 'player-sheet', 'feedback-sheet', 'board-sheet'];
+  const SHEET_IDS = ['player-settings-sheet', 'coach-settings-sheet', 'player-sheet', 'feedback-sheet', 'board-sheet', 'push-nudge-sheet'];
 
   const $ = (id) => document.getElementById(id);
 
@@ -5438,6 +5487,29 @@
       const { data, error } = await requireClient().functions.invoke('push', { body: { action, entryId } });
       return error ? null : data;
     };
+    /* v45: 접속 환경 조용한 기록. 로그인한 본인 행(user_id = auth.uid())에만 upsert */
+    api.clientEnvUid = async function clientEnvUid() {
+      try {
+        const { data: got } = await requireClient().auth.getSession();
+        return (got && got.session && got.session.user && got.session.user.id) || '';
+      } catch (e) { return ''; }
+    };
+    api.saveClientEnv = async function saveClientEnv(row) {
+      const client = requireClient();
+      const { data: got } = await client.auth.getSession();
+      const uid = got && got.session && got.session.user && got.session.user.id;
+      if (!uid) return false;
+      const { error } = await client.from('user_client_env').upsert({
+        user_id: uid,
+        role: row.role,
+        install_mode: row.installMode,
+        os: row.os,
+        push_state: row.pushState,
+        updated_at: nowIso()
+      }, { onConflict: 'user_id' });
+      if (error) throw error;
+      return true;
+    };
 
     return api;
   }
@@ -5684,6 +5756,7 @@
     } finally {
       pushBusy = false;
       drawPush();
+      if (state.role) reportClientEnv(state.role);
     }
   }
   async function pushForget() { // 이 폰을 서버에서 뺀다 (로그아웃할 때도)
@@ -5704,6 +5777,7 @@
     pushBusy = false;
     drawPush();
     showToast('알림을 껐습니다');
+    if (state.role) reportClientEnv(state.role);
   }
   function drawPush() {
     const st = pushState();
@@ -5741,12 +5815,88 @@
       row.append(later, go);
       card.appendChild(row);
     });
+    drawCoachPushBanner();
   }
   function startPush() { // 로그인할 때마다: 켜 둔 폰이면 지금 계정으로 다시 등록
     drawPush();
     if (!pushAble()) return;
     if (pushState() === 'on') pushSubscribe().catch(() => {});
     else if (!pushKeyCache) Backend.pushKey().then((k) => { pushKeyCache = k; }).catch(() => {});
+  }
+
+  /* ======================================================================
+     v45 · 접속 환경 조용한 기록 (홈 화면 추가 vs 웹 브라우저 · OS · 알림 상태)
+     화면에 아무것도 보여 주지 않고, 같은 세션에서 같은 상태면 다시 쓰지 않는다.
+     ====================================================================== */
+  const CLIENT_ENV_SIG = 'onpoint_env_sig';
+  const PUSH_STATE_VALUES = ['on', 'off', 'denied', 'install', 'none'];
+  function clientOs() {
+    const ua = navigator.userAgent || '';
+    if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
+    if (/android/i.test(ua)) return 'android';
+    if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) return 'ios'; // iPadOS 데스크톱 UA
+    return 'other';
+  }
+  function reportClientEnv(role) {
+    try {
+      if (DEMO_MODE) return; // 미리보기 모드에서는 기록하지 않는다
+      if (role !== 'player' && role !== 'coach') return;
+      if (state.role !== role) return;
+      if (!Backend.saveClientEnv || !Backend.clientEnvUid) return;
+      const installMode = isStandaloneMode() ? 'standalone' : 'browser';
+      const os = clientOs();
+      const raw = pushState();
+      const push = PUSH_STATE_VALUES.includes(raw) ? raw : 'none';
+      Promise.resolve().then(async () => {
+        try {
+          const uid = await Backend.clientEnvUid();
+          if (!uid) return;
+          const sig = `${uid}|${role}|${installMode}|${os}|${push}`;
+          let prev = '';
+          try { prev = sessionStorage.getItem(CLIENT_ENV_SIG) || ''; } catch (e) { /* ignore */ }
+          if (prev === sig) return;
+          const saved = await Backend.saveClientEnv({ role, installMode, os, pushState: push });
+          if (saved) { try { sessionStorage.setItem(CLIENT_ENV_SIG, sig); } catch (e) { /* ignore */ } }
+        } catch (e) { /* 통계용 기록은 조용히 무시한다 */ }
+      });
+    } catch (e) { /* 절대 화면을 막지 않는다 */ }
+  }
+
+  /* ======================================================================
+     v45 · 알림 켜기 유도 (7일 스누즈)
+     ====================================================================== */
+  const NUDGE_SNOOZE_MS = 7 * 86400000;
+  const PLAYER_PUSH_NUDGE_UNTIL = 'onpoint_push_nudge_until';
+  const COACH_PUSH_NUDGE_UNTIL = 'onpoint_coach_push_nudge_until';
+  function canShowCoachPushBanner() {
+    return state.role === 'coach'
+      && isStandaloneMode()
+      && pushState() === 'off'
+      && Date.now() > Number(lsGet(COACH_PUSH_NUDGE_UNTIL) || 0);
+  }
+  function drawCoachPushBanner() {
+    const box = $('coach-push-banner');
+    if (!box) return;
+    box.classList.toggle('hidden', !canShowCoachPushBanner());
+    const btn = $('coach-push-banner-on');
+    if (btn) {
+      btn.disabled = pushBusy;
+      btn.textContent = pushBusy ? '처리 중' : '켜기';
+    }
+  }
+  function canShowPlayerPushNudge() {
+    return state.role === 'player'
+      && isStandaloneMode()
+      && pushState() === 'off'
+      && Date.now() > Number(lsGet(PLAYER_PUSH_NUDGE_UNTIL) || 0);
+  }
+  function maybeShowPlayerPushNudge() {
+    try {
+      if (!canShowPlayerPushNudge()) return;
+      const sheet = $('push-nudge-sheet');
+      if (!sheet || !sheet.classList.contains('hidden')) return;
+      openSheet('push-nudge-sheet');
+    } catch (e) { /* ignore */ }
   }
   function pushGo(where) {
     if (state.role === 'player' && where === 'notes') { selfRemindHitId = null; closeAllSheets(); notesState = 'all'; activeFilter = '전체'; goTab('notes', 'write', switchPlayerTab); }
@@ -6063,6 +6213,7 @@
     beginRealtime();
     updateInstallUI();
     startPush();
+    reportClientEnv('player');
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
     openFromPush();
     if (welcome) showToast('ONPOINT에 오신 것을 환영합니다');
@@ -6084,6 +6235,7 @@
     beginRealtime();
     updateInstallUI();
     startPush();
+    reportClientEnv('coach');
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
     openFromPush();
     if (welcome) showToast('ONPOINT COACH에 오신 것을 환영합니다');
@@ -6606,7 +6758,7 @@
     box.appendChild(el('p', '', n > 1 ? '내일도 연속 기록을 이어가세요' : '코치가 확인 후 피드백을 남깁니다'));
     const ok = el('button', 'btn-main', '확인');
     ok.type = 'button';
-    ok.onclick = () => { box.remove(); popLayers(1); };
+    ok.onclick = () => { box.remove(); popLayers(1); maybeShowPlayerPushNudge(); };
     box.appendChild(ok);
     document.body.appendChild(box);
     pushLayer(() => box.remove());
@@ -10206,6 +10358,7 @@
     $('c-hero-sub').textContent = [c.team, c.ageGroups, c.teamRole === 'assistant' ? '공동 코치' : ''].filter(Boolean).join(' · ') || 'ONPOINT COACH';
     $('c-hero-invite-code').textContent = c.inviteCode || 'ONP---';
     $('c-pending-pill-text').textContent = `대기 ${pendingEntries().length}`;
+    drawCoachPushBanner();
     renderCoachPendingTab();
     renderCoachPlayersTab();
     renderCoachReportTab();
@@ -10650,6 +10803,28 @@
     $('board-viewer').addEventListener('click', (e) => {
       if (e.target === $('board-viewer') || e.target.classList.contains('viewer-stage')) closeBoardViewer();
     });
+
+    // v45 push opt-in nudge
+    $('push-nudge-later').onclick = () => {
+      lsSet(PLAYER_PUSH_NUDGE_UNTIL, String(Date.now() + NUDGE_SNOOZE_MS));
+      closeSheet('push-nudge-sheet');
+    };
+    $('push-nudge-on').onclick = () => {
+      closeSheet('push-nudge-sheet');
+      Promise.resolve(pushEnable()).then(() => {
+        if (pushState() === 'on') reportClientEnv('player');
+      }).catch(() => {});
+    };
+    $('coach-push-banner-on').onclick = () => {
+      Promise.resolve(pushEnable()).then(() => {
+        drawCoachPushBanner();
+        if (pushState() === 'on') reportClientEnv('coach');
+      }).catch(() => {});
+    };
+    $('coach-push-banner-close').onclick = () => {
+      lsSet(COACH_PUSH_NUDGE_UNTIL, String(Date.now() + NUDGE_SNOOZE_MS));
+      drawCoachPushBanner();
+    };
 
     // Backdrop close
     SHEET_IDS.forEach((id) => {

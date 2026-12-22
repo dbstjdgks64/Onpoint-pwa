@@ -156,6 +156,45 @@
     .sdot.alert, .sdot.red { background: var(--red); }
     .sdot.blue { background: var(--blue); }
 
+    /* ---------- Client environment (v45) ---------- */
+    .env-tracked { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+    .env-bar {
+      display: flex; align-items: stretch; gap: 3px;
+      height: 44px; margin-top: 20px; border-radius: 14px; overflow: hidden;
+      background: var(--bg);
+    }
+    .env-seg {
+      display: flex; align-items: center; justify-content: center; min-width: 0;
+      border-radius: 10px; overflow: hidden;
+      transition: flex-grow .6s cubic-bezier(.22, 1, .36, 1);
+    }
+    .env-seg.standalone { background: var(--blue); color: #fff; }
+    .env-seg.browser { background: #D1D6DB; color: var(--ink-2); }
+    .env-seg.empty-full { background: #E5E8EB; }
+    .env-seg-label {
+      font-size: 13px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+      padding: 0 8px; overflow: hidden; text-overflow: ellipsis;
+    }
+    .env-legend {
+      display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px;
+      font-size: 13px; font-weight: 600; color: var(--ink-2);
+    }
+    .env-leg { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .env-leg b { color: var(--ink); font-weight: 700; }
+    .env-leg em { font-style: normal; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .env-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .env-dot.standalone { background: var(--blue); }
+    .env-dot.browser { background: #D1D6DB; }
+    .env-empty {
+      margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: #F8F9FA;
+      text-align: center; font-size: 13.5px; font-weight: 600; color: var(--muted);
+    }
+    .env-foot {
+      display: flex; flex-wrap: wrap; gap: 4px 14px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
+      font-size: 12.5px; font-weight: 500; color: var(--muted);
+    }
+
     /* ---------- Funnel ---------- */
     .funnel { display: flex; flex-direction: column; gap: 18px; margin-top: 22px; }
     .fstep-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
@@ -415,7 +454,22 @@
         </div>
       </section>
 
-      <!-- 3. Player journey funnel -->
+      <!-- 3. Client environment (v45) -->
+      <section class="card" id="envCard">
+        <div class="card-head">
+          <h2 class="card-title">접속 환경</h2>
+          <span class="env-tracked" id="envTracked"></span>
+        </div>
+        <div class="env-bar" id="envBar" role="img" aria-label="접속 환경 비율"></div>
+        <div class="env-legend" id="envLegend">
+          <span class="env-leg"><i class="env-dot standalone"></i>홈 화면 추가 <b id="envStandaloneCount">0명</b><em id="envStandalonePct">0%</em></span>
+          <span class="env-leg"><i class="env-dot browser"></i>웹 브라우저 <b id="envBrowserCount">0명</b><em id="envBrowserPct">0%</em></span>
+        </div>
+        <div class="env-empty" id="envEmpty" hidden>적용 이후 접속부터 집계돼요</div>
+        <div class="env-foot" id="envFoot"></div>
+      </section>
+
+      <!-- 4. Player journey funnel -->
       <section class="card">
         <div class="card-head"><h2 class="card-title">선수 여정</h2></div>
         <div class="funnel" id="funnel"></div>
@@ -596,6 +650,70 @@
           nfNum(t.reports_sent_this_week) + "명", "(" + pctText(t.report_week_rate) + ")");
         setStat(el("statPush"), "blue", "알림 구독",
           nfNum(num(t.push_players) + num(t.push_coaches)) + "명", "(" + pctText(t.push_coverage_rate) + ")");
+      }
+
+      /* ---------- Client environment (v45) ---------- */
+      function renderClientEnv(d) {
+        const e = (d && d.client_env && typeof d.client_env === "object") ? d.client_env : {};
+        const tracked = num(e.tracked_users);
+        const standalone = num(e.standalone_users);
+        const browser = num(e.browser_users);
+        const ios = num(e.ios_users);
+        const android = num(e.android_users);
+        const rate = tracked > 0 ? Math.max(0, Math.min(100, num(e.standalone_rate))) : 0;
+        const bar = el("envBar");
+        const legend = el("envLegend");
+        const empty = el("envEmpty");
+        const foot = el("envFoot");
+        bar.textContent = "";
+        foot.textContent = "";
+        el("envTracked").textContent = tracked > 0 ? "집계 " + nfNum(tracked) + "명" : "";
+
+        if (tracked === 0) {
+          legend.hidden = true;
+          empty.hidden = false;
+          const seg = document.createElement("span");
+          seg.className = "env-seg empty-full";
+          seg.style.flex = "1 1 100%";
+          bar.appendChild(seg);
+          bar.setAttribute("aria-label", "접속 환경 집계 전");
+          empty.textContent = "적용 이후 접속부터 집계돼요";
+          return;
+        }
+
+        legend.hidden = false;
+        empty.hidden = true;
+        const browserRate = Math.max(0, 100 - rate);
+
+        function seg(cls, count, p, label) {
+          const s = document.createElement("span");
+          s.className = "env-seg " + cls;
+          s.style.flex = (count > 0 ? p : 0) + " 1 0px";
+          if (count > 0 && p >= 18) {
+            const t = document.createElement("span");
+            t.className = "env-seg-label";
+            t.textContent = label + " " + Math.round(p) + "%";
+            s.appendChild(t);
+          }
+          return s;
+        }
+        bar.appendChild(seg("standalone", standalone, rate, "홈 화면 추가"));
+        bar.appendChild(seg("browser", browser, browserRate, "웹 브라우저"));
+        bar.setAttribute("aria-label", "홈 화면 추가 " + pctText(rate) + ", 웹 브라우저 " + pctText(browserRate));
+
+        el("envStandaloneCount").textContent = nfNum(standalone) + "명";
+        el("envStandalonePct").textContent = pctText(rate);
+        el("envBrowserCount").textContent = nfNum(browser) + "명";
+        el("envBrowserPct").textContent = pctText(browserRate);
+
+        const bits = ["iOS " + nfNum(ios) + "명", "Android " + nfNum(android) + "명"];
+        const other = Math.max(0, tracked - ios - android);
+        if (other > 0) bits.push("기타 " + nfNum(other) + "명");
+        bits.forEach((txt) => {
+          const s = document.createElement("span");
+          s.textContent = txt;
+          foot.appendChild(s);
+        });
       }
 
       /* ---------- Funnel ---------- */
@@ -861,6 +979,7 @@
         }
 
         renderRings(d);
+        renderClientEnv(d);
         renderFunnel(d);
         renderTrend(d);
         renderTeams(d);
@@ -882,6 +1001,10 @@
         lines.push("• 사용자 " + nfNum(t.users) + "명 (코치 " + nfNum(t.coaches) + " · 선수 " + nfNum(t.players) + " · 팀 " + nfNum(t.teams) + ") · 오늘 +" + nfNum(t.joined_today) + "명");
         lines.push("• 핵심 건강도: 활성화율 " + pctText(t.activation_rate) + " (" + nfNum(t.activated_players) + "/" + nfNum(t.players) + ") · 피드백 응답률 " + pctText(t.feedback_rate) + " (평균 " + hoursText(t.avg_response_hours) + "시간) · 미션 완료율 " + pctText(t.mission_rate) + " (" + nfNum(t.missions_done) + "/" + nfNum(t.missions_total) + ")");
         lines.push("• 대기 피드백 " + nfNum(t.pending_entries) + "건 (48h+ " + nfNum(t.pending_over_48h) + ") · 주간 리포트 " + nfNum(t.reports_sent_this_week) + "명 (" + pctText(t.report_week_rate) + ") · 알림 구독 " + nfNum(num(t.push_players) + num(t.push_coaches)) + "명 (" + pctText(t.push_coverage_rate) + ")");
+        const ce = (d.client_env && typeof d.client_env === "object") ? d.client_env : {};
+        if (num(ce.tracked_users) > 0) {
+          lines.push("• 접속 환경: 홈 화면 추가 " + nfNum(ce.standalone_users) + "명 (" + pctText(ce.standalone_rate) + ") · 웹 브라우저 " + nfNum(ce.browser_users) + "명 (집계 " + nfNum(ce.tracked_users) + "명 · iOS " + nfNum(ce.ios_users) + " · Android " + nfNum(ce.android_users) + ")");
+        }
         lines.push("• 선수 여정: 가입 " + nfNum(t.players) + "명 → 첫 일지 " + nfNum(t.activated_players) + "명 → 최근 7일 " + nfNum(t.wau_players) + "명 → 피드백 수령 " + nfNum(t.feedback_received_players) + "명");
         if (days > 0) {
           let extra = "• " + winLabel + ": 신규 +" + nfNum(p.new_users) + "명 · 일지 " + nfNum(p.entries) + "건 · 활동 선수 " + nfNum(p.active_players) + "명 · 피드백 " + nfNum(p.feedback) + "건 · 응답률 " + pctText(p.period_feedback_rate);
