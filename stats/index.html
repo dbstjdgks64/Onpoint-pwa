@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ONPOINT 통계</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --ink: #191f28;
+      --muted: #6b7684;
+      --line: #eef0f3;
+      --accent: #3182f6;
+      --accent-soft: #e8f3ff;
+      --tab-bg: #e5e8eb;
+      --bar-muted: #d1d6db;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 16px;
+    }
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .refresh-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .refresh-btn:active { background: #e9ecf0; }
+    .refresh-btn:disabled { opacity: 0.5; cursor: default; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    .label {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .hero {
+      margin: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero strong {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .hero span {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .hero span.up { color: var(--ink); }
+
+    .kpi-grid {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 18px;
+      column-gap: 8px;
+    }
+    .kpi {
+      text-align: center;
+    }
+    .kpi-row-sep {
+      grid-column: 1 / -1;
+      height: 1px;
+      background: var(--line);
+      margin: 0;
+    }
+    .kpi-val {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .kpi-lbl {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--tab-bg);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+    .tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tab[aria-pressed="true"] {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .chart-caption {
+      margin: 14px 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      min-height: 20px;
+    }
+    .chart-wrap {
+      position: relative;
+      height: 156px;
+      margin-top: 8px;
+      padding-right: 30px;
+    }
+    .grid-line {
+      position: absolute;
+      left: 0;
+      right: 30px;
+      border-top: 1px solid var(--line);
+    }
+    .grid-label {
+      position: absolute;
+      right: 0;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 600;
+      color: #8b95a1;
+      text-align: right;
+      width: 26px;
+    }
+    .bars {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 100%;
+    }
+    .bar-btn {
+      flex: 1 1 0;
+      min-width: 4px;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 24px;
+      min-height: 0;
+      border-radius: 5px 5px 2px 2px;
+      background: #8fb8fa;
+      transition: background 120ms ease, height 180ms ease;
+    }
+    .bar-btn[aria-pressed="true"] .bar-fill {
+      background: var(--accent);
+    }
+    .bar-btn:hover .bar-fill {
+      background: var(--accent);
+    }
+    .axis-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-right: 30px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .chart-foot {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .team-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .team-item {
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+    .team-item:first-child { border-top: 0; padding-top: 4px; }
+    .team-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .team-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .team-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .team-meta {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .note {
+      margin: 14px 0 0;
+      font-size: 12px;
+      color: #8b95a1;
+      line-height: 1.5;
+    }
+    .state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .state strong {
+      display: block;
+      color: var(--ink);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">ONPOINT 통계</div>
+      <button id="refreshBtn" class="refresh-btn" type="button">새로고침</button>
+    </header>
+
+    <section id="stateCard" class="card state" hidden></section>
+
+    <div id="content" hidden>
+      <section class="card">
+        <p class="label">지금까지 가입한 사람</p>
+        <p class="hero">
+          <strong id="totalUsers">0명</strong>
+          <span id="joinedToday" class="up">오늘 +0명</span>
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-val" id="kpiTeams">0</span><span class="kpi-lbl">팀</span></div>
+          <div class="kpi"><span class="kpi-val" id="kpiCoaches">0</span><span class="kpi-lbl">코치</span></div>
+          <div class="kpi"><span class="kpi-val" id="kpiPlayers">0</span><span class="kpi-lbl">선수</span></div>
+          <div class="kpi-row-sep"></div>
+          <div class="kpi"><span class="kpi-val" id="kpiEntries">0</span><span class="kpi-lbl">누적 일지</span></div>
+          <div class="kpi"><span class="kpi-val" id="kpiFeedback">0</span><span class="kpi-lbl">누적 피드백</span></div>
+          <div class="kpi"><span class="kpi-val" id="kpiAvg">0.0</span><span class="kpi-lbl">1명당 일지</span></div>
+        </div>
+      </section>
+
+      <div class="tabs" role="group" aria-label="조회 기간">
+        <button class="tab" type="button" data-days="0" aria-pressed="true">전체</button>
+        <button class="tab" type="button" data-days="30" aria-pressed="false">30일</button>
+        <button class="tab" type="button" data-days="7" aria-pressed="false">7일</button>
+      </div>
+
+      <section class="card">
+        <p class="label">새로 가입한 사람</p>
+        <p class="hero">
+          <strong id="periodNewUsers">0명</strong>
+          <span id="periodNewBreakdown">선수 0명 · 코치 0명</span>
+        </p>
+        <p class="chart-caption" id="signupCaption"></p>
+        <div class="chart-wrap" id="signupChart"></div>
+        <div class="axis-labels">
+          <span id="signupStart"></span>
+          <span>오늘</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <p class="label">작성한 일지</p>
+        <p class="hero">
+          <strong id="periodEntries">0건</strong>
+          <span id="periodActivePlayers">선수 0명 중 0명 작성</span>
+        </p>
+        <p class="chart-caption" id="entryCaption"></p>
+        <div class="chart-wrap" id="entryChart"></div>
+        <div class="axis-labels">
+          <span id="entryStart"></span>
+          <span>오늘</span>
+        </div>
+        <p class="chart-foot" id="feedbackFoot">피드백 0건 · 피드백을 쓴 코치 0명</p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">팀별 통계</h2>
+        <ul class="team-list" id="teamList"></ul>
+        <p class="note">팀별 숫자는 위에서 고른 기간 기준입니다. 선수 이름과 일지 내용은 표시하지 않습니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="../config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.ONPOINT_CONFIG || {};
+      const key = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
+      let currentDays = 0;
+
+      const el = (id) => document.getElementById(id);
+      const stateCard = el("stateCard");
+      const content = el("content");
+      const refreshBtn = el("refreshBtn");
+
+      function showState(title, desc) {
+        content.hidden = true;
+        stateCard.hidden = false;
+        stateCard.innerHTML = "";
+        const st = document.createElement("strong");
+        st.textContent = title;
+        const p = document.createElement("div");
+        p.textContent = desc;
+        stateCard.append(st, p);
+      }
+
+      function fmtDate(iso, todayIso) {
+        if (!iso) return "기록 없음";
+        if (iso === todayIso) return "오늘";
+        const parts = iso.split("-");
+        if (parts.length !== 3) return iso;
+        return Number(parts[1]) + "월 " + Number(parts[2]) + "일";
+      }
+
+      function niceMax(val) {
+        if (val <= 5) return 5;
+        if (val <= 10) return 10;
+        if (val <= 20) return 20;
+        if (val <= 50) return Math.ceil(val / 10) * 10;
+        return Math.ceil(val / 25) * 25;
+      }
+
+      function renderChart(container, captionEl, rows, valueKey, labelFn) {
+        container.innerHTML = "";
+        const maxRaw = rows.reduce((m, r) => Math.max(m, Number(r[valueKey] || 0)), 0);
+        const yMax = niceMax(maxRaw);
+        const yMid = Math.round(yMax / 2);
+
+        [
+          { y: 0, label: String(yMax) },
+          { y: 50, label: String(yMid) }
+        ].forEach((g) => {
+          const line = document.createElement("div");
+          line.className = "grid-line";
+          line.style.top = g.y + "%";
+          const lbl = document.createElement("em");
+          lbl.className = "grid-label";
+          lbl.style.top = g.y + "%";
+          lbl.textContent = g.label;
+          container.append(line, lbl);
+        });
+
+        const bars = document.createElement("div");
+        bars.className = "bars";
+        const selectedIdx = Math.max(0, rows.length - 1);
+
+        function selectBar(idx) {
+          bars.querySelectorAll(".bar-btn").forEach((b, i) => {
+            b.setAttribute("aria-pressed", i === idx ? "true" : "false");
+          });
+          if (rows[idx]) captionEl.textContent = labelFn(rows[idx]);
+        }
+
+        rows.forEach((r, idx) => {
+          const v = Number(r[valueKey] || 0);
+          const pct = v > 0 ? Math.max(4, Math.round((v / yMax) * 100)) : 0;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bar-btn";
+          btn.setAttribute("aria-label", labelFn(r));
+          btn.setAttribute("aria-pressed", idx === selectedIdx ? "true" : "false");
+          const fill = document.createElement("span");
+          fill.className = "bar-fill";
+          fill.style.height = pct + "%";
+          btn.appendChild(fill);
+          btn.addEventListener("click", () => selectBar(idx));
+          btn.addEventListener("mouseenter", () => selectBar(idx));
+          bars.appendChild(btn);
+        });
+
+        container.appendChild(bars);
+        selectBar(selectedIdx);
+      }
+
+      function render(data) {
+        const t = data.totals || {};
+        const p = data.period || {};
+        const today = data.today || "";
+
+        stateCard.hidden = true;
+        content.hidden = false;
+
+        el("totalUsers").textContent = (t.users || 0) + "명";
+        el("joinedToday").textContent = "오늘 +" + (t.joined_today || 0) + "명";
+        el("kpiTeams").textContent = String(t.teams || 0);
+        el("kpiCoaches").textContent = String(t.coaches || 0);
+        el("kpiPlayers").textContent = String(t.players || 0);
+        el("kpiEntries").textContent = String(t.entries || 0);
+        el("kpiFeedback").textContent = String(t.feedback || 0);
+        el("kpiAvg").textContent = Number(t.avg_entries_per_player || 0).toFixed(1);
+
+        el("periodNewUsers").textContent = (p.new_users || 0) + "명";
+        el("periodNewBreakdown").textContent = "선수 " + (p.new_players || 0) + "명 · 코치 " + (p.new_coaches || 0) + "명";
+        const sRows = data.daily_signups || [];
+        el("signupStart").textContent = sRows.length ? fmtDate(sRows[0].day, "") : "";
+        renderChart(
+          el("signupChart"),
+          el("signupCaption"),
+          sRows,
+          "cum_total",
+          (r) => fmtDate(r.day, "") + " · 누적 가입자 " + (r.cum_total || 0) + "명"
+        );
+
+        el("periodEntries").textContent = (p.entries || 0) + "건";
+        el("periodActivePlayers").textContent = "선수 " + (p.total_players || 0) + "명 중 " + (p.active_players || 0) + "명 작성";
+        const eRows = data.daily_entries || [];
+        el("entryStart").textContent = eRows.length ? fmtDate(eRows[0].day, "") : "";
+        renderChart(
+          el("entryChart"),
+          el("entryCaption"),
+          eRows,
+          "entries",
+          (r) => fmtDate(r.day, "") + " · 일지 " + (r.entries || 0) + "건"
+        );
+        el("feedbackFoot").textContent = "피드백 " + (p.feedback || 0) + "건 · 피드백을 쓴 코치 " + (p.feedback_coaches || 0) + "명";
+
+        const ul = el("teamList");
+        ul.innerHTML = "";
+        const teams = data.teams || [];
+        if (!teams.length) {
+          const li = document.createElement("li");
+          li.className = "team-item";
+          li.textContent = "아직 등록된 팀이 없습니다.";
+          ul.appendChild(li);
+          return;
+        }
+        teams.forEach((team) => {
+          const li = document.createElement("li");
+          li.className = "team-item";
+          const top = document.createElement("div");
+          top.className = "team-top";
+          const name = document.createElement("span");
+          name.className = "team-name";
+          name.textContent = team.label || "팀";
+          const date = document.createElement("span");
+          date.className = "team-date";
+          date.textContent = fmtDate(team.last_day, today);
+          top.append(name, date);
+          const meta = document.createElement("div");
+          meta.className = "team-meta";
+          meta.textContent =
+            "선수 " + (team.total_players || 0) + "명 중 " + (team.active_players || 0) + "명 작성 · 일지 " +
+            (team.entries || 0) + "건 · 피드백 " + (team.feedback || 0) + "건";
+          li.append(top, meta);
+          ul.appendChild(li);
+        });
+      }
+
+      async function load() {
+        if (!key) {
+          showState("전용 링크가 필요합니다", "링크 뒤의 #키가 포함된 전체 주소로 열어 주세요.");
+          return;
+        }
+        if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+          showState("설정 파일 오류", "Supabase 연결 정보를 불러오지 못했습니다.");
+          return;
+        }
+        refreshBtn.disabled = true;
+        try {
+          const res = await fetch(cfg.supabaseUrl.replace(/\/$/, "") + "/rest/v1/rpc/onpoint_stats", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": cfg.supabaseAnonKey,
+              "Authorization": "Bearer " + cfg.supabaseAnonKey
+            },
+            body: JSON.stringify({ p_key: key, p_days: currentDays })
+          });
+          if (!res.ok) {
+            if (res.status === 401 || res.status === 403) {
+              showState("접근할 수 없는 링크입니다", "키가 맞지 않거나 만료되었습니다.");
+              return;
+            }
+            throw new Error("HTTP " + res.status);
+          }
+          const data = await res.json();
+          render(data);
+        } catch (err) {
+          showState("통계를 불러오지 못했습니다", "잠시 뒤 새로고침을 눌러 주세요.");
+        } finally {
+          refreshBtn.disabled = false;
+        }
+      }
+
+      document.querySelectorAll(".tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentDays = Number(btn.dataset.days || 0);
+          document.querySelectorAll(".tab").forEach((b) => {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          load();
+        });
+      });
+
+      refreshBtn.addEventListener("click", load);
+      load();
+    })();
+  </script>
+</body>
+</html>
