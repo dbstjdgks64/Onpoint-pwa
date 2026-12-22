@@ -3164,6 +3164,24 @@
   .profile-role-hint b { color: var(--text); }
   .fbv-top .fbv-by { flex: 1; min-width: 0; text-align: right; font-size: 13px; font-weight: 500; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .input:disabled { background: var(--fill); color: var(--quiet); opacity: 1; -webkit-text-fill-color: var(--quiet); }
+
+  /* ===== v34 · 코치별 피드백 따로 쌓기 (multiple coach feedback per entry) ===== */
+  .fb-stack { display: flex; flex-direction: column; gap: 10px; }
+  .fbv.fbv-mine { background: #F8FAFC; border-color: #93C5FD; }
+  .fbv.fbv-other { background: #F1F5F9; border-color: #CBD5E1; }
+  .fbv.fbv-other .fbv-top { color: #334155; }
+  .fbv.fbv-other .fbv-top time { color: #64748B; }
+  .fbv.fbv-other .fbv-say { font-size: 16px; color: #1E293B; }
+  .fbv.fbv-other .fbv-row { border-top-color: #CBD5E1; }
+  #fb-others { display: flex; flex-direction: column; gap: 10px; }
+  #fb-others.hidden { display: none; }
+  .fb-others-label { font-size: 14px; font-weight: 800; color: #334155; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px; }
+  .fb-others-label::before { content: ''; width: 4px; height: 14px; border-radius: 2px; background: #64748B; display: inline-block; }
+  .fb-mine-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-top: 2px; }
+  .fb-mine-label { font-size: 16px; font-weight: 800; color: var(--text); letter-spacing: -.02em; display: inline-flex; align-items: center; gap: 6px; }
+  .fb-mine-label::before { content: ''; width: 4px; height: 15px; border-radius: 2px; background: var(--key); display: inline-block; }
+  .fb-mine-hint { font-size: 12px; font-weight: 600; color: var(--quiet); }
+  .fb-count-badge { flex: none; }
 </style>
 </head>
 <body>
@@ -4134,6 +4152,11 @@
     </div>
     <div class="sheet-body">
       <div class="sheet-recap" id="feedback-recap"></div>
+      <div class="fb-others hidden" id="fb-others"></div>
+      <div class="fb-mine-head">
+        <span class="fb-mine-label" id="fb-mine-label">내 피드백 작성</span>
+        <span class="fb-mine-hint">내 이름으로만 저장됩니다</span>
+      </div>
       <div>
         <label class="field-label" for="fb-comment">코칭 코멘트</label>
         <textarea class="textarea" id="fb-comment" data-quick="fb" maxlength="2000" placeholder="코칭 코멘트를 입력하세요"></textarea>
@@ -4576,6 +4599,7 @@
       entryId: r.entry_id,
       playerId: r.player_id,
       coachCode: r.coach_code || '',
+      authorId: r.author_id || '',
       coach: r.coach_name || '',
       comment: r.comment || '',
       drill: r.drill || '',
@@ -4616,11 +4640,11 @@
       ],
       coach_members: [
         {
-          id: '11000000-0000-4000-8000-000000000001', user_id: '10000000-0000-4000-8000-000000000011',
+          id: '11000000-0000-4000-8000-000000000001', user_id: 'demo-coach-1',
           coach_code: DEMO_COACH_CODE, name: '박영서', role: 'head', created_at: isoAgo(20), updated_at: isoAgo(20)
         },
         {
-          id: '11000000-0000-4000-8000-000000000002', user_id: '11000000-0000-4000-8000-000000000012',
+          id: '11000000-0000-4000-8000-000000000002', user_id: 'demo-coach-2',
           coach_code: DEMO_COACH_CODE, name: '최승우', role: 'assistant', created_at: isoAgo(9), updated_at: isoAgo(9)
         }
       ],
@@ -4679,17 +4703,27 @@
         {
           id: '40000000-0000-4000-8000-000000000001',
           entry_id: '30000000-0000-4000-8000-000000000001', player_id: DEMO_PLAYER_ID,
-          coach_code: DEMO_COACH_CODE, coach_name: '박영서',
+          coach_code: DEMO_COACH_CODE, author_id: 'demo-coach-1', coach_name: '박영서',
           comment: '수비 뒤 공간을 먼저 보는 시야가 좋았습니다. 패스게임에서 받기 전 스캔을 일관되게 가져가세요.',
           drill: '스캐닝 3초 루틴',
           mission: '다음 팀 훈련 전까지 벽패스 50회 × 2세트, 공을 받기 전 고개 돌려 시선 확보하기',
+          mission_done: false, mission_done_at: null,
+          created_at: isoAgo(1, 3), updated_at: isoAgo(1, 3)
+        },
+        {
+          id: '40000000-0000-4000-8000-000000000003',
+          entry_id: '30000000-0000-4000-8000-000000000001', player_id: DEMO_PLAYER_ID,
+          coach_code: DEMO_COACH_CODE, author_id: 'demo-coach-2', coach_name: '최승우',
+          comment: '첫 터치 방향이 좋아졌어요. 압박이 들어오기 전에 고개를 한 번 더 돌려 다음 패스 각을 미리 확인해 봅시다.',
+          drill: '원터치 벽패스 50회',
+          mission: '론도에서 볼 받기 전 2회 스캔 루틴 10분',
           mission_done: false, mission_done_at: null,
           created_at: isoAgo(1, 1), updated_at: isoAgo(1, 1)
         },
         {
           id: '40000000-0000-4000-8000-000000000002',
           entry_id: '30000000-0000-4000-8000-000000000003', player_id: '20000000-0000-4000-8000-000000000002',
-          coach_code: DEMO_COACH_CODE, coach_name: '박영서',
+          coach_code: DEMO_COACH_CODE, author_id: 'demo-coach-1', coach_name: '박영서',
           comment: '슈팅 준비 동작이 빨라졌습니다. 마무리 전 디딤발 방향을 계속 의식하세요.',
           drill: '약발 퍼스트 터치 30회',
           mission: '다음 훈련 전까지 약발 슈팅 30개',
@@ -4709,6 +4743,16 @@
         id: makeId(), user_id: makeId(), coach_code: c.invite_code, name: c.name || '',
         role: 'head', created_at: c.created_at || nowIso(), updated_at: c.updated_at || nowIso()
       }));
+    }
+    // v34: 예전 저장소의 단일 피드백에도 author_id 를 채워 넣는다 (이름 일치 → 팀 대표 코치)
+    if (Array.isArray(db.feedback)) {
+      db.feedback.forEach((f) => {
+        if (!f || f.author_id) return;
+        const members = db.coach_members || [];
+        const m = members.find((x) => x.coach_code === f.coach_code && x.name === f.coach_name)
+          || members.find((x) => x.coach_code === f.coach_code && x.role === 'head');
+        f.author_id = m ? m.user_id : '';
+      });
     }
     return db;
   }
@@ -4768,6 +4812,7 @@
         const myMember = coachMembers.find((m) => m.role === 'head') || null;
         coach.membersSupported = true;
         coach.teamRole = 'head';
+        coach.myUid = myMember ? myMember.userId : '';
         if (myMember) { coach.memberId = myMember.id; if (myMember.name) coach.name = myMember.name; }
         const players = db.players.filter((p) => p.coach_code === cRow.invite_code).map(playerFromRow)
           .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)) || String(a.id).localeCompare(String(b.id)));
@@ -4894,7 +4939,13 @@
         const db = readDemoDb();
         const entryRow = db.entries.find((e) => e.id === input.entryId);
         if (!entryRow) throw new AppError('일지 정보를 찾을 수 없습니다. 새로고침 후 다시 시도하세요.', 'entry_not_found');
-        const existing = db.feedback.find((f) => f.entry_id === input.entryId);
+        const authorId = input.authorId || '';
+        // v34: 같은 일지라도 '내가 쓴 행'만 찾아 수정한다 — 다른 코치의 피드백은 절대 건드리지 않는다.
+        const existing = db.feedback.find((f) => f.entry_id === input.entryId && (
+          authorId
+            ? (f.author_id ? f.author_id === authorId : f.coach_name === (input.coachName || ''))
+            : (!f.author_id && f.coach_name === (input.coachName || ''))
+        ));
         const missionChanged = Boolean(existing && String(existing.mission || '') !== String(input.mission || ''));
         let missionDone = existing ? Boolean(existing.mission_done) : false;
         let missionDoneAt = existing ? (existing.mission_done_at || null) : null;
@@ -4905,6 +4956,7 @@
         if (existing) {
           existing.player_id = input.playerId || entryRow.player_id;
           existing.coach_code = input.coachCode;
+          if (authorId) existing.author_id = authorId;
           existing.coach_name = input.coachName || '';
           existing.comment = input.comment || '';
           existing.drill = input.drill || '';
@@ -4916,7 +4968,7 @@
         } else {
           row = {
             id: makeId(), entry_id: input.entryId, player_id: input.playerId || entryRow.player_id,
-            coach_code: input.coachCode, coach_name: input.coachName || '',
+            coach_code: input.coachCode, author_id: authorId, coach_name: input.coachName || '',
             comment: input.comment || '', drill: input.drill || '', mission: input.mission || '',
             mission_done: missionDone, mission_done_at: missionDoneAt,
             created_at: stamps.created_at, updated_at: stamps.updated_at
@@ -4927,9 +4979,10 @@
         notifyDemo();
         return feedbackFromRow(row);
       },
-      async setMissionDone(entryId, done) {
+      async setMissionDone(feedbackId, done) {
         const db = readDemoDb();
-        const row = db.feedback.find((f) => f.entry_id === entryId);
+        // v34: 피드백 id 로 토글한다 (구버전 호출은 entry_id 로도 찾아 준다)
+        const row = db.feedback.find((f) => f.id === feedbackId) || db.feedback.find((f) => f.entry_id === feedbackId);
         if (!row) throw new AppError('피드백 정보를 찾을 수 없습니다.', 'not_found');
         const now = nowIso();
         row.mission_done = Boolean(done);
@@ -5155,6 +5208,7 @@
 
       const coach = coachFromRow(cRow);
       coach.membersSupported = membersSupported;
+      coach.myUid = uid;
       const myMember = uid ? coachMembers.find((m) => m.userId === uid) : null;
       if (myMember) {
         // 대표 코치든 공동 코치든, 화면에 보이는 이름·역할은 내 coach_members 행이 기준이다.
@@ -5248,8 +5302,21 @@
 
     api.saveFeedback = async function saveFeedback(input) {
       const client = requireClient();
-      const { data: existingRow, error: exErr } = await client.from('feedback').select('*').eq('entry_id', input.entryId).maybeSingle();
-      if (exErr) throw dbError(exErr);
+      const authorId = input.authorId || state.myUid || '';
+      // v34: (entry_id, author_id) 로 '내 행'만 찾아 수정하거나 새로 넣는다.
+      //      다른 코치의 행은 조회조건부터 맞지 않으므로 덮어쓸 수 없다.
+      let existingRow = null;
+      if (authorId) {
+        const ex = await client.from('feedback').select('*')
+          .eq('entry_id', input.entryId).eq('author_id', authorId).maybeSingle();
+        if (ex.error) throw dbError(ex.error);
+        existingRow = ex.data || null;
+      } else {
+        // 마이그레이션 전(단일 행) 호환: entry_id 로 한 건만 찾는다.
+        const ex = await client.from('feedback').select('*').eq('entry_id', input.entryId).maybeSingle();
+        if (ex.error) throw dbError(ex.error);
+        existingRow = ex.data || null;
+      }
       const missionChanged = Boolean(existingRow && String(existingRow.mission || '') !== String(input.mission || ''));
       let missionDone = existingRow ? Boolean(existingRow.mission_done) : false;
       let missionDoneAt = existingRow ? (existingRow.mission_done_at || null) : null;
@@ -5267,14 +5334,23 @@
         mission_done_at: missionDoneAt,
         updated_at: nowIso()
       };
-      const { data, error } = await client.from('feedback').upsert(payload, { onConflict: 'entry_id' }).select('*').single();
+      if (authorId) payload.author_id = authorId;
+      let saved, error;
+      if (existingRow) {
+        // RLS(feedback_edit)도 author_id = auth.uid() 인 내 행만 허용한다.
+        ({ data: saved, error } = await client.from('feedback').update(payload).eq('id', existingRow.id).select('*').single());
+      } else {
+        payload.created_at = nowIso();
+        ({ data: saved, error } = await client.from('feedback').insert(payload).select('*').single());
+      }
       if (error) throw dbError(error);
-      return feedbackFromRow(data);
+      return feedbackFromRow(saved);
     };
 
-    api.setMissionDone = async function setMissionDone(entryId, done) {
+    api.setMissionDone = async function setMissionDone(feedbackId, done) {
       const client = requireClient();
-      const { data, error } = await client.rpc('set_mission_done', { p_entry: entryId, p_done: Boolean(done) });
+      // v34: 같은 일지에 여러 코치 피드백이 쌓여도 누른 미션 행 하나만 정확히 토글한다.
+      const { data, error } = await client.rpc('set_mission_done_by_id', { p_feedback_id: feedbackId, p_done: Boolean(done) });
       if (error) throw dbError(error);
       if (!data || !data.length) throw new AppError('피드백 정보를 찾을 수 없습니다.', 'not_found');
       return feedbackFromRow(data[0]);
@@ -5345,6 +5421,7 @@
   const state = {
     view: 'gate',
     role: null,
+    myUid: '',
     player: null,
     coach: null,
     coachForPlayer: null,
@@ -5354,7 +5431,7 @@
     feedback: [],
     reportChecks: {}
   };
-  let feedbackMap = new Map();
+  let feedbackByEntry = new Map(); // v34: entryId -> [feedback] (작성 순)
   let playerMap = new Map();
 
   let activePlayerTab = 'write';
@@ -5416,22 +5493,62 @@
 
   function applyPlayerData(data) {
     state.player = data.player || null;
+    state.myUid = '';
     state.entries = Array.isArray(data.entries) ? data.entries.filter((e) => !hiddenIds.has(e.id)).sort(sortEntriesDesc) : [];
     state.feedback = Array.isArray(data.feedback) ? data.feedback.slice().sort(sortFeedbackDesc) : [];
     state.coachForPlayer = data.coach || null;
-    feedbackMap = new Map(state.feedback.map((f) => [f.entryId, f]));
+    rebuildFeedbackIndex();
   }
   function applyCoachData(data) {
     state.coach = data.coach || null;
+    state.myUid = (data.coach && data.coach.myUid) ? data.coach.myUid : '';
     state.coachMembers = Array.isArray(data.coachMembers) ? data.coachMembers : [];
     state.players = Array.isArray(data.players) ? data.players : [];
     state.entries = Array.isArray(data.entries) ? data.entries.slice().sort(sortEntriesDesc) : [];
     state.feedback = Array.isArray(data.feedback) ? data.feedback.slice().sort(sortFeedbackDesc) : [];
     state.reportChecks = (data.reportChecks && typeof data.reportChecks === 'object') ? data.reportChecks : {};
     playerMap = new Map(state.players.map((p) => [p.id, p]));
-    feedbackMap = new Map(state.feedback.map((f) => [f.entryId, f]));
+    rebuildFeedbackIndex();
     if (selectedReportPlayerId && !playerMap.has(selectedReportPlayerId)) selectedReportPlayerId = null;
     if (openPlayerId && !playerMap.has(openPlayerId)) openPlayerId = null;
+  }
+
+  /* ======================================================================
+     v34 · 코치별 피드백 목록 도우미
+     ====================================================================== */
+  function feedbackOrderAsc(a, b) {
+    return String(a.at || '').localeCompare(String(b.at || ''))
+      || String(a.authorId || '').localeCompare(String(b.authorId || ''))
+      || String(a.id || '').localeCompare(String(b.id || ''));
+  }
+  function rebuildFeedbackIndex() {
+    const map = new Map();
+    state.feedback.forEach((f) => {
+      if (!f || !f.entryId) return;
+      if (!map.has(f.entryId)) map.set(f.entryId, []);
+      map.get(f.entryId).push(f);
+    });
+    map.forEach((list) => list.sort(feedbackOrderAsc));
+    feedbackByEntry = map;
+  }
+  function getEntryFeedbacks(entryId) {
+    return entryId && feedbackByEntry.has(entryId) ? feedbackByEntry.get(entryId) : [];
+  }
+  function getMyFeedback(entryId) {
+    const list = getEntryFeedbacks(entryId);
+    if (!list.length) return null;
+    if (state.myUid) {
+      const mine = list.find((f) => f.authorId && f.authorId === state.myUid);
+      if (mine) return mine;
+    }
+    // v34 이전(단일 코치) 호환: author_id 가 비어 있는 한 건짜리 피드백은 내 것으로 다룬다.
+    if (list.length === 1 && !list[0].authorId) return list[0];
+    return null;
+  }
+  function latestFeedbackForEntry(entryId) {
+    const list = getEntryFeedbacks(entryId);
+    if (!list.length) return null;
+    return list.slice().sort((a, b) => feedbackTime(a) - feedbackTime(b) || feedbackOrderAsc(a, b)).pop();
   }
 
   function stopRealtime() {
@@ -5513,6 +5630,7 @@
   function resetWorkspaceState() {
     stopRealtime();
     state.role = null;
+    state.myUid = '';
     state.player = null;
     state.coach = null;
     state.coachForPlayer = null;
@@ -5521,7 +5639,7 @@
     state.entries = [];
     state.feedback = [];
     state.reportChecks = {};
-    feedbackMap = new Map();
+    feedbackByEntry = new Map();
     playerMap = new Map();
     activePlayerTab = 'write';
     activeCoachTab = 'pending';
@@ -6605,13 +6723,13 @@
   function saveFbDraft() {
     if (!fbEntryId || $('feedback-sheet').classList.contains('hidden')) return;
     const d = { comment: $('fb-comment').value, mission: $('fb-mission').value, drill: fbDrill, custom: $('fb-drill-custom').value };
-    const fb = feedbackMap.get(fbEntryId);
+    const fb = getMyFeedback(fbEntryId);
     const same = fb ? d.comment === (fb.comment || '') && d.mission === (fb.mission || '') && (d.custom.trim() || d.drill) === (fb.drill || '') : !(d.comment || d.mission || d.drill || d.custom);
     if (same) store.del(fbDraftKey()); else store.set(fbDraftKey(), d);
   }
 
-  /* 새 피드백 알림 */
-  const fbSig = (f) => `${f.entryId}|${[f.comment, f.mission, f.drill].join('|').length}|${(f.comment || '').slice(0, 24)}`;
+  /* 새 피드백 알림 — 같은 일지에 여러 코치 피드백이 쌓이므로 행 단위로 구분한다 */
+  const fbSig = (f) => `${f.id || f.authorId || ''}|${f.entryId}|${[f.comment, f.mission, f.drill].join('|').length}|${(f.comment || '').slice(0, 24)}`;
   let freshFeedback = new Set();
   function unseenFeedback() {
     if (!state.player) return [];
@@ -6906,10 +7024,10 @@
   /* 내 기록: 피드백 받은 것 / 기다리는 것 */
   let notesState = 'all';
   function matchesNotesState(item) {
-    return notesState === 'all' || (notesState === 'got') === feedbackMap.has(item.id);
+    return notesState === 'all' || (notesState === 'got') === (getEntryFeedbacks(item.id).length > 0);
   }
   function syncNotesTools(list) {
-    const got = list.filter((e) => feedbackMap.has(e.id)).length;
+    const got = list.filter((e) => getEntryFeedbacks(e.id).length > 0).length;
     $('notes-got').textContent = got;
     $('notes-wait').textContent = list.length - got;
     document.querySelectorAll('[data-notes]').forEach((b) => {
@@ -6982,7 +7100,9 @@
 
   function buildFeedbackBlock(fb, opts) {
     const options = opts || {};
-    const box = el('div', 'fbv');
+    const box = el('div', 'fbv' + (options.className ? ' ' + options.className : ''));
+    if (fb.id) box.dataset.fbId = fb.id;
+    if (fb.authorId) box.dataset.authorId = fb.authorId;
     const top = el('div', 'fbv-top');
     top.appendChild(el('span', '', options.title || '코치 피드백'));
     if (options.onEdit) {
@@ -7010,6 +7130,25 @@
     if (fb.drill) row('권장 드릴', fb.drill, fb.mission ? '' : fb.missionDone ? '완료' : '미완료', !fb.mission && fb.missionDone, options.canDo && !fb.mission && missionButton(fb));
     if (dl.children.length) box.appendChild(dl);
     return box;
+  }
+
+  /* v34: 한 일지에 쌓인 코치별 피드백을 차례로 그린다. 내 행(myId)에만 수정 버튼을 붙인다. */
+  function buildEntryFeedbackBlocks(entryId, opts) {
+    const options = opts || {};
+    const list = getEntryFeedbacks(entryId);
+    if (!list.length) return null;
+    const wrap = el('div', 'fb-stack');
+    list.forEach((fb) => {
+      const isMine = Boolean(options.myId && fb.id === options.myId);
+      const blockOpts = {
+        title: isMine ? (options.myTitle || '내 피드백') : (options.title || '코치 피드백'),
+        canDo: options.canDo
+      };
+      if (isMine && options.onEditMine) blockOpts.onEdit = () => options.onEditMine(fb);
+      if (isMine) blockOpts.className = 'fbv-mine';
+      wrap.appendChild(buildFeedbackBlock(fb, blockOpts));
+    });
+    return wrap;
   }
 
   function renderBarList(container, pairs) {
@@ -8354,13 +8493,15 @@
     return item.type === activeFilter;
   }
   function entryHaystack(item) {
-    const fb = feedbackMap.get(item.id);
+    const fbText = getEntryFeedbacks(item.id)
+      .map((fb) => [fb.coach, fb.comment, fb.mission, fb.drill].filter(Boolean).join(' '))
+      .join(' ');
     return [
       item.date, item.type, item.opponent, item.position, item.lineup, item.result,
       item.todayTraining, item.receivedFeedback, item.myThought, item.selfFeedback,
       item.goodMoments, item.badMoments, item.improveNext,
       ...(Array.isArray(item.tags) ? item.tags : []),
-      fb ? fb.comment : '', fb ? fb.mission : '', fb ? fb.drill : ''
+      fbText
     ].join(' ').toLowerCase();
   }
 
@@ -8413,12 +8554,12 @@
   function buildJournalCard(item) {
     const card = el('article', 'entry');
     card.dataset.id = item.id;
-    const fb = feedbackMap.get(item.id);
+    const fbs = getEntryFeedbacks(item.id);
     const isMatch = item.kind === 'match';
 
     const top = el('div', 'entry-top');
     const meta = metaRow(item);
-    if (fb && freshFeedback.has(item.id)) {
+    if (fbs.length && freshFeedback.has(item.id)) {
       const fresh = el('div', 'fresh', '새 피드백');
       fresh.lang = 'en';
       card.appendChild(fresh);
@@ -8460,8 +8601,11 @@
     const view = entryView(item);
     if (view) card.appendChild(view);
 
-    if (fb) {
-      card.appendChild(buildFeedbackBlock(fb, { title: '코치 피드백', canDo: true }));
+    if (fbs.length) {
+      // v34: 코치가 여러 명이면 피드백 카드를 코치별로 차례로 쌓아 보여 준다 (미션 토글도 각각 따로)
+      const stack = el('div', 'fb-stack');
+      fbs.forEach((fb) => stack.appendChild(buildFeedbackBlock(fb, { title: '코치 피드백', canDo: true })));
+      card.appendChild(stack);
     } else {
       const pending = el('div', 'pending-row');
       pending.innerHTML = `<span class="badge amber">${glyph('clock', 12)}코치 피드백 대기 중</span>`;
@@ -8671,17 +8815,18 @@
         date: e.date || '', tie: e.createdAt || '', order: 0, id: e.id,
         fields: fields.filter((f) => f[1]).map(([label, text]) => [label, String(text)])
       });
-      const fb = feedbackMap.get(e.id);
-      if (fb) {
+      // v34: 한 일지에 코치별 피드백이 여러 건이면 전부 분석 대상에 넣는다.
+      getEntryFeedbacks(e.id).forEach((fb, fbIndex) => {
         const fbFields = [];
-        if (fb.comment) fbFields.push(['코치 코멘트', fb.comment]);
-        if (fb.mission) fbFields.push(['다음 미션', fb.mission]);
-        if (fb.drill) fbFields.push(['권장 드릴', fb.drill]);
+        if (fb.comment) fbFields.push([fb.coach ? `${fb.coach} 코치 코멘트` : '코치 코멘트', fb.comment]);
+        if (fb.mission) fbFields.push([fb.coach ? `${fb.coach} 코치 미션` : '다음 미션', fb.mission]);
+        if (fb.drill) fbFields.push([fb.coach ? `${fb.coach} 코치 드릴` : '권장 드릴', fb.drill]);
+        if (!fbFields.length) return;
         records.push({
-          date: e.date || '', tie: fb.at || '', order: 1, id: e.id,
+          date: e.date || '', tie: fb.at || '', order: 1 + fbIndex * 0.01, id: e.id + ':' + (fb.id || fbIndex),
           fields: fbFields.map(([label, text]) => [label, String(text)])
         });
-      }
+      });
     });
     records.sort((a, b) =>
       String(a.date).localeCompare(String(b.date)) ||
@@ -8709,7 +8854,7 @@
       });
     });
     const ranked = cats.filter((c) => c.count > 0).sort((a, b) => b.count - a.count || a.index - b.index);
-    const feedbackCount = entries.filter((e) => feedbackMap.has(e.id)).length;
+    const feedbackCount = entries.reduce((n, e) => n + getEntryFeedbacks(e.id).length, 0);
     return { ranked, entryCount: entries.length, feedbackCount };
   }
 
@@ -8773,7 +8918,7 @@
     b.type = 'button';
     b.setAttribute('aria-pressed', String(done));
     b.setAttribute('aria-label', `${fb.mission || fb.drill} ${done ? '완료 취소' : '완료 처리'}`);
-    b.onclick = () => toggleMission(fb.entryId, b);
+    b.onclick = () => toggleMission(fb, b);
     return b;
   }
   let missionsOpen = false;
@@ -8798,7 +8943,7 @@
       const entry = state.entries.find((e) => e.id === fb.entryId);
       text.appendChild(el('b', '', fb.mission || fb.drill));
       if (fb.mission && fb.drill) text.appendChild(el('small', '', `권장 드릴: ${fb.drill}`));
-      if (entry) text.appendChild(el('small', '', `${dayWord(entry.date)} ${entry.type || (entry.kind === 'match' ? '경기' : '훈련')} 기록에 대한 피드백`));
+      if (entry) text.appendChild(el('small', '', `${fb.coach ? fb.coach + ' 코치 · ' : ''}${dayWord(entry.date)} ${entry.type || (entry.kind === 'match' ? '경기' : '훈련')} 기록에 대한 피드백`));
       li.append(text, missionButton(fb));
       ul.appendChild(li);
     });
@@ -8811,19 +8956,18 @@
     }
   }
 
-  async function toggleMission(entryId, btn) {
-    if (!entryId) return;
-    const fb = feedbackMap.get(entryId);
-    if (!fb) return;
+  async function toggleMission(fb, btn) {
+    if (!fb || !fb.id) return;
     const next = !fb.missionDone;
     setBusy(btn, true);
     try {
-      const updated = await Backend.setMissionDone(entryId, next);
-      const idx = state.feedback.findIndex((f) => f.entryId === entryId);
+      // v34: 같은 일지에 여러 코치 피드백이 있어도 누른 피드백 행 하나만 토글한다.
+      const updated = await Backend.setMissionDone(fb.id, next);
+      const idx = state.feedback.findIndex((f) => f.id === updated.id || f.id === fb.id);
       if (idx >= 0) state.feedback[idx] = updated;
       else state.feedback.push(updated);
       state.feedback.sort(sortFeedbackDesc);
-      feedbackMap = new Map(state.feedback.map((f) => [f.entryId, f]));
+      rebuildFeedbackIndex();
       renderPlayerApp();
       scheduleRefresh();
       showToast(next ? '미션 완료 · 코치에게 반영됩니다' : '미션 완료를 취소했습니다');
@@ -8849,21 +8993,25 @@
     const latest = entries[0];
     if (latest) {
       const isMatch = latest.kind === 'match';
-      const latestFb = feedbackMap.get(latest.id);
+      const latestList = getEntryFeedbacks(latest.id);
+      const latestFb = latestFeedbackForEntry(latest.id);
       $('p-remind-title').textContent = '내가 받은 피드백';
       let mainLine = '';
       let subLine = '';
+      // v34: 코치가 여러 명이어도 가장 최근에 남긴 코치의 피드백을 작성자 이름과 함께 보여 준다.
+      const fbLine = latestFb
+        ? `${latestFb.coach ? latestFb.coach + ' 코치 · ' : ''}${latestFb.comment || latestFb.mission || ''}`
+        : '';
       if (isMatch) {
-        mainLine = (latestFb && (latestFb.comment || latestFb.mission))
-          || latest.badMoments || latest.goodMoments || latest.receivedFeedback || '';
+        mainLine = fbLine || latest.badMoments || latest.goodMoments || latest.receivedFeedback || '';
         subLine = latest.improveNext ? `개선 목표 · ${latest.improveNext}` : '';
       } else {
-        mainLine = latest.receivedFeedback
-          || (latestFb && (latestFb.comment || latestFb.mission))
-          || '';
+        mainLine = fbLine || latest.receivedFeedback || '';
         if (latest.myThought) subLine = `느낀 점 · ${latest.myThought}`;
         else if (latest.selfFeedback) subLine = `개선 목표 · ${latest.selfFeedback}`;
-        else if (latestFb && latestFb.comment && latest.receivedFeedback && latestFb.comment !== latest.receivedFeedback) subLine = `코치 피드백 · ${latestFb.comment}`;
+      }
+      if (latestList.length > 1) {
+        subLine = [subLine, `코치 ${latestList.length}명 피드백 · 기록에서 모두 보기`].filter(Boolean).join(' · ');
       }
       if (!mainLine && !subLine) mainLine = '기록된 피드백·느낀 점이 없습니다.';
       $('p-remind-received').textContent = mainLine;
@@ -8993,18 +9141,18 @@
      COACH APP · DATA HELPERS
      ====================================================================== */
   function pendingEntries() {
-    return state.entries.filter((e) => !feedbackMap.has(e.id)).sort(sortEntriesDesc);
+    // v34: 피드백이 하나도 없는 일지 = 피드백 대기
+    return state.entries.filter((e) => getEntryFeedbacks(e.id).length === 0).sort(sortEntriesDesc);
+  }
+  function latestFeedbackTime(entryId) {
+    return getEntryFeedbacks(entryId).reduce((m, f) => Math.max(m, feedbackTime(f)), 0);
   }
   function doneEntries() {
+    // v34: 코치가 한 명이라도 피드백을 남긴 일지 = 완료 (코치별 행은 따로 쌓인다)
     return state.entries
-      .filter((e) => feedbackMap.has(e.id))
+      .filter((e) => getEntryFeedbacks(e.id).length > 0)
       .slice()
-      .sort((a, b) => {
-        const fa = feedbackMap.get(a.id);
-        const fb = feedbackMap.get(b.id);
-        return String((fb && (fb.updatedAt || fb.at)) || '').localeCompare(String((fa && (fa.updatedAt || fa.at)) || ''))
-          || sortEntriesDesc(a, b);
-      });
+      .sort((a, b) => latestFeedbackTime(b.id) - latestFeedbackTime(a.id) || sortEntriesDesc(a, b));
   }
   function entriesOfPlayer(playerId) {
     return state.entries.filter((e) => e.playerId === playerId).sort(sortEntriesDesc);
@@ -9024,16 +9172,29 @@
     return { total, done, rate: total ? Math.round((done / total) * 100) : null };
   }
   function latestFeedbackOfPlayer(playerId) {
-    const list = entriesOfPlayer(playerId)
-      .filter((e) => feedbackMap.has(e.id))
-      .sort((a, b) => {
-        const fa = feedbackMap.get(a.id);
-        const fb = feedbackMap.get(b.id);
-        return String(b.date).localeCompare(String(a.date))
-          || String((fb && (fb.updatedAt || fb.at)) || '').localeCompare(String((fa && (fa.updatedAt || fa.at)) || ''));
+    const highlights = latestFeedbacksByCoach(playerId);
+    return highlights.length ? highlights[0] : null;
+  }
+  /* v34: 선수에게 남은 피드백을 코치별로 가장 최근 것 하나씩 뽑는다 (작성 시각 내림차순). */
+  function latestFeedbacksByCoach(playerId) {
+    const byCoach = new Map();
+    entriesOfPlayer(playerId).forEach((entry) => {
+      getEntryFeedbacks(entry.id).forEach((fb) => {
+        const key = fb.authorId || fb.coach || fb.id;
+        const prev = byCoach.get(key);
+        const t = feedbackTime(fb);
+        const prevT = prev ? feedbackTime(prev.feedback) : -1;
+        if (!prev || t > prevT
+          || (t === prevT && String(entry.date || '') > String(prev.entry.date || ''))
+          || (t === prevT && String(entry.date || '') === String(prev.entry.date || '') && String(fb.id || '') > String(prev.feedback.id || ''))) {
+          byCoach.set(key, { entry, feedback: fb });
+        }
       });
-    if (!list.length) return null;
-    return { entry: list[0], feedback: feedbackMap.get(list[0].id) };
+    });
+    return [...byCoach.values()].sort((a, b) =>
+      feedbackTime(b.feedback) - feedbackTime(a.feedback)
+      || String(b.entry.date || '').localeCompare(String(a.entry.date || ''))
+      || String(a.feedback.coach || '').localeCompare(String(b.feedback.coach || '')));
   }
 
   /* ======================================================================
@@ -9041,7 +9202,9 @@
      ====================================================================== */
   function buildCoachEntryCard(item) {
     const player = playerMap.get(item.playerId) || { name: '선수', team: '', position: '', number: '', birthdate: '' };
-    const fb = feedbackMap.get(item.id);
+    const list = getEntryFeedbacks(item.id);
+    const mine = getMyFeedback(item.id);
+    const hasAny = list.length > 0;
     const isMatch = item.kind === 'match';
     const card = el('article', 'entry');
 
@@ -9054,7 +9217,8 @@
     if (player.number) meta.appendChild(el('span', 'badge', '#' + player.number));
     who.appendChild(meta);
     top.appendChild(who);
-    top.appendChild(el('span', 'badge ' + (fb ? 'green' : 'amber'), fb ? '피드백 완료' : '피드백 대기'));
+    top.appendChild(el('span', 'badge ' + (hasAny ? 'green' : 'amber'),
+      hasAny ? (list.length > 1 ? `${list.length}명 작성` : '피드백 완료') : '피드백 대기'));
     card.appendChild(top);
 
     card.appendChild(metaRow(item));
@@ -9062,13 +9226,22 @@
     const view = entryView(item);
     if (view) card.appendChild(view);
 
-    if (fb) card.appendChild(buildFeedbackBlock(fb, { title: '등록된 피드백' }));
+    if (hasAny) {
+      // v34: 코치별 피드백을 차례로 보여 주고, 내 행에만 수정 버튼을 붙인다.
+      card.appendChild(buildEntryFeedbackBlocks(item.id, {
+        title: '코치 피드백',
+        myTitle: '내 피드백',
+        myId: mine ? mine.id : '',
+        onEditMine: () => openFeedbackSheet(item.id)
+      }));
+    }
 
     const foot = el('div', 'entry-foot');
-    const btn = el('button', fb ? 'btn-ghost' : 'btn-main');
+    const btn = el('button', mine ? 'btn-ghost' : 'btn-main');
     btn.type = 'button';
-    btn.innerHTML = glyph(fb ? 'pencil' : 'megaphone', 15) + `<span>${fb ? '피드백 수정' : '피드백 작성'}</span>`;
-    if (fb) {
+    btn.innerHTML = glyph(mine ? 'pencil' : 'megaphone', 15)
+      + `<span>${mine ? '내 피드백 수정' : hasAny ? '내 피드백 추가' : '피드백 작성'}</span>`;
+    if (mine) {
       btn.style.minHeight = '44px';
       btn.style.fontSize = '14px';
     }
@@ -9205,7 +9378,8 @@
   }
   function buildCoachRow(item, waiting) {
     const pl = playerMap.get(item.playerId) || { name: '선수' };
-    const fb = feedbackMap.get(item.id);
+    const list = getEntryFeedbacks(item.id);
+    const mine = getMyFeedback(item.id);
     const isMatch = item.kind === 'match';
     const card = el('article', 'entry crow');
     const top = el('div', 'crow-top');
@@ -9214,6 +9388,8 @@
     who.appendChild(el('div', 'crow-name', pl.name || '선수'));
     top.appendChild(who);
     if (waiting > 1) top.appendChild(el('span', 'badge red-soft', `대기 ${waiting}건`));
+    // v34: 완료 탭 카드에는 몇 명의 코치가 썼는지 보여 준다.
+    if (list.length > 1) top.appendChild(el('span', 'badge green', `${list.length}명 작성`));
     card.appendChild(top);
     card.appendChild(metaRow(item));
     if (isMatch) card.appendChild(scoreboardEl(item, pl.team));
@@ -9221,8 +9397,21 @@
     if (gist) card.appendChild(gist);
     const boards = getEntryBoards(item);
     if (boards.length) card.appendChild(buildBoardsBlock(boards, { label: '전술 보드' }));
-    if (fb) {
-      card.appendChild(buildFeedbackBlock(fb, { title: '등록된 피드백', onEdit: () => openFeedbackSheet(item.id) }));
+    if (list.length) {
+      card.appendChild(buildEntryFeedbackBlocks(item.id, {
+        title: '코치 피드백',
+        myTitle: '내 피드백',
+        myId: mine ? mine.id : '',
+        onEditMine: () => openFeedbackSheet(item.id)
+      }));
+      if (!mine) {
+        // 다른 코치가 이미 썼더라도 내 피드백을 따로 추가할 수 있다.
+        const add = el('button', 'btn-main', '내 피드백 추가');
+        add.type = 'button';
+        add.setAttribute('data-add-feedback', item.id);
+        add.onclick = () => openFeedbackSheet(item.id);
+        card.appendChild(add);
+      }
     } else {
       const go = el('button', 'btn-main', '피드백 작성');
       go.type = 'button';
@@ -9395,10 +9584,13 @@
     const item = state.entries.find((e) => e.id === entryId);
     if (!item) return;
     fbEntryId = entryId;
-    const fb = feedbackMap.get(entryId);
-    $('feedback-sheet-title').textContent = fb ? '피드백 수정' : '피드백 작성';
+    const all = getEntryFeedbacks(entryId);
+    const mine = getMyFeedback(entryId);
+    const others = all.filter((f) => !mine || f.id !== mine.id);
+    $('feedback-sheet-title').textContent = mine ? '내 피드백 수정' : '내 피드백 작성';
+    $('fb-mine-label').textContent = mine ? '내 피드백 수정' : '내 피드백 작성';
     const saveSpan = $('fb-save-btn').querySelector('span');
-    if (saveSpan) saveSpan.textContent = fb ? '수정 저장' : '피드백 전송';
+    if (saveSpan) saveSpan.textContent = mine ? '수정 저장' : '피드백 전송';
 
     const pl = playerMap.get(item.playerId) || { name: '선수', team: '', position: '', number: '' };
     const recap = $('feedback-recap');
@@ -9412,12 +9604,26 @@
     if (item.kind === 'match') recap.appendChild(scoreboardEl(item, pl.team));
     const view = entryView(item);
     if (view) recap.appendChild(view);
-    const others = pendingEntries().filter((e) => e.id !== entryId && (!coachPlayerFilter || e.playerId === coachPlayerFilter));
-    $('fb-next-btn').classList.toggle('hidden', Boolean(fb) || !others.length);
 
-    $('fb-comment').value = fb ? (fb.comment || '') : '';
-    $('fb-mission').value = fb ? (fb.mission || '') : '';
-    const drillVal = fb ? (fb.drill || '') : '';
+    // v34: 다른 코치가 이미 남긴 피드백은 내 입력 폼 위에 읽기 전용 slate 카드로 보여 준다.
+    const othersBox = $('fb-others');
+    othersBox.innerHTML = '';
+    if (others.length) {
+      othersBox.classList.remove('hidden');
+      othersBox.appendChild(el('div', 'fb-others-label', `이미 등록된 다른 코치 피드백 ${others.length}건`));
+      others.forEach((fb) => {
+        othersBox.appendChild(buildFeedbackBlock(fb, { title: '다른 코치 피드백', className: 'fbv-other' }));
+      });
+    } else {
+      othersBox.classList.add('hidden');
+    }
+
+    const nextPending = pendingEntries().filter((e) => e.id !== entryId && (!coachPlayerFilter || e.playerId === coachPlayerFilter));
+    $('fb-next-btn').classList.toggle('hidden', Boolean(mine) || !nextPending.length);
+
+    $('fb-comment').value = mine ? (mine.comment || '') : '';
+    $('fb-mission').value = mine ? (mine.mission || '') : '';
+    const drillVal = mine ? (mine.drill || '') : '';
     if (DRILL_CHIPS.includes(drillVal)) {
       fbDrill = drillVal;
       $('fb-drill-custom').value = '';
@@ -9451,7 +9657,8 @@
     const drill = effectiveDrill();
     const mission = $('fb-mission').value.trim();
     const entryId = fbEntryId;
-    const wasEdit = Boolean(feedbackMap.get(entryId));
+    const prevMine = getMyFeedback(entryId);
+    const wasEdit = Boolean(prevMine);
     const btn = $('fb-save-btn');
     setBusy(btn, true);
     try {
@@ -9460,20 +9667,21 @@
         playerId: item.playerId,
         coachCode: state.coach.inviteCode,
         coachName: state.coach.name, // 내 개인 이름(coach_members) — 대표/공동 코치 중 누가 썼는지 구분된다
+        authorId: state.myUid || '',
         comment, drill, mission
       });
-      const idx = state.feedback.findIndex((f) => f.entryId === saved.entryId);
-      if (idx >= 0) state.feedback[idx] = saved;
-      else state.feedback.push(saved);
+      // v34: 내 이전 행(또는 저장된 행)만 교체한다 — 다른 코치의 피드백은 그대로 남는다.
+      state.feedback = state.feedback.filter((f) => f.id !== saved.id && (!prevMine || f.id !== prevMine.id));
+      state.feedback.push(saved);
       state.feedback.sort(sortFeedbackDesc);
-      feedbackMap = new Map(state.feedback.map((f) => [f.entryId, f]));
+      rebuildFeedbackIndex();
       store.del(fbDraftKey());
       fbEntryId = null;
       closeSheet('feedback-sheet');
       renderCoachApp();
       if (openPlayerId && !$('player-sheet').classList.contains('hidden')) renderPlayerSheet(true);
       scheduleRefresh();
-      showToast(wasEdit ? '피드백을 수정했습니다' : '피드백을 전송했습니다');
+      showToast(wasEdit ? '내 피드백을 수정했습니다' : '내 피드백을 전송했습니다');
       if (fbGoNext) {
         fbGoNext = false;
         const wait = pendingEntries().filter((e) => !coachPlayerFilter || e.playerId === coachPlayerFilter);
@@ -9497,7 +9705,9 @@
     const count = weekEntriesOfPlayer(playerId).length;
     const rate = Math.min(100, Math.round((count / WEEKLY_TARGET) * 100));
     const ms = missionStats(playerId);
-    const latest = latestFeedbackOfPlayer(playerId);
+    // v34: 코치별 가장 최근 피드백을 모두 모아 주간 리포트에 담는다.
+    const highlights = latestFeedbacksByCoach(playerId);
+    const latest = highlights.length ? highlights[0] : null;
     const key = `${playerId}|${isoWeekKey()}`;
     const sentAt = state.reportChecks[key] || '';
     return {
@@ -9505,6 +9715,7 @@
       from, to, count, rate, ms,
       feedback: latest ? latest.feedback : null,
       feedbackEntry: latest ? latest.entry : null,
+      feedbacks: highlights,
       key, sentAt
     };
   }
@@ -9530,10 +9741,24 @@
     }
     lines.push('');
     lines.push('■ 핵심 코칭 피드백');
-    lines.push(d.feedback && d.feedback.comment ? d.feedback.comment : '등록된 코치 피드백이 없습니다');
+    const fbList = (d.feedbacks || []).filter((h) => h.feedback && h.feedback.comment);
+    if (!fbList.length) {
+      lines.push('등록된 코치 피드백이 없습니다');
+    } else if (fbList.length === 1) {
+      lines.push(fbList[0].feedback.comment);
+    } else {
+      fbList.forEach((h) => lines.push(`- ${h.feedback.coach || '코치'}: ${h.feedback.comment}`));
+    }
     lines.push('');
     lines.push('■ 추천 연습');
-    lines.push(d.feedback && d.feedback.drill ? d.feedback.drill : '권장 드릴이 없습니다');
+    const drillList = (d.feedbacks || []).filter((h) => h.feedback && h.feedback.drill);
+    if (!drillList.length) {
+      lines.push('권장 드릴이 없습니다');
+    } else if (drillList.length === 1) {
+      lines.push(drillList[0].feedback.drill);
+    } else {
+      drillList.forEach((h) => lines.push(`- ${h.feedback.coach || '코치'}: ${h.feedback.drill}`));
+    }
     lines.push('');
     lines.push('이번 주도 수고 많았습니다. ONPOINT');
     return lines.join('\n');
@@ -9574,8 +9799,23 @@
     $('report-mission-text').textContent = d.ms.total
       ? `${d.ms.done} / ${d.ms.total}건 완료 (${d.ms.rate}%)` + (d.feedback && d.feedback.mission ? ` · 최근 미션: ${d.feedback.mission}` : '')
       : '등록된 미션이 없습니다';
-    $('report-feedback-text').textContent = d.feedback && d.feedback.comment ? d.feedback.comment : '등록된 코치 피드백이 없습니다';
-    $('report-drill-text').textContent = d.feedback && d.feedback.drill ? d.feedback.drill : '권장 드릴이 없습니다';
+    // v34: 코치가 여럿이면 이름과 함께 각 코치의 최신 피드백을 모두 보여 준다 (한 명이면 기존처럼 본문만).
+    const fbHighlights = (d.feedbacks || []).filter((h) => h.feedback && h.feedback.comment);
+    if (!fbHighlights.length) {
+      $('report-feedback-text').textContent = '등록된 코치 피드백이 없습니다';
+    } else if (fbHighlights.length === 1) {
+      $('report-feedback-text').textContent = fbHighlights[0].feedback.comment;
+    } else {
+      $('report-feedback-text').textContent = fbHighlights.map((h) => `- ${h.feedback.coach || '코치'}: ${h.feedback.comment}`).join('\n');
+    }
+    const drillHighlights = (d.feedbacks || []).filter((h) => h.feedback && h.feedback.drill);
+    if (!drillHighlights.length) {
+      $('report-drill-text').textContent = '권장 드릴이 없습니다';
+    } else if (drillHighlights.length === 1) {
+      $('report-drill-text').textContent = drillHighlights[0].feedback.drill;
+    } else {
+      $('report-drill-text').textContent = drillHighlights.map((h) => `- ${h.feedback.coach || '코치'}: ${h.feedback.drill}`).join('\n');
+    }
     $('report-copy-fallback').value = buildReportText(d, coach);
 
     const sentBtn = $('report-sent-btn');
