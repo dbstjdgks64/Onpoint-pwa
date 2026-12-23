@@ -4,40 +4,32 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#F4F5F7" />
+  <meta name="theme-color" content="#F4F6F9" />
   <title>ONPOINT Analytics</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <style>
     :root {
-      --bg: #F4F5F7;
+      --bg: #F4F6F9;
       --card: #FFFFFF;
-      --ink: #111318;
-      --ink-2: #4B5563;
-      --muted: #8E95A3;
-      --line: #ECEEF2;
-      --line-2: #F0F2F5;
-      --soft: #F7F8FA;
-      --green-1: #22D45A;
-      --green-2: #0EA842;
-      --green-soft: #EAFBF0;
-      --green-ink: #0B9A3D;
-      --blue-1: #4A8FFF;
-      --blue-2: #1D63ED;
-      --blue-soft: #EEF4FF;
-      --blue-ink: #1D63ED;
-      --pink-1: #FF5DA2;
-      --pink-2: #EC2678;
-      --pink-soft: #FFF0F6;
-      --pink-ink: #E62777;
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --muted: #94A3B8;
+      --line: #E6EAF0;
+      --soft: #F1F5F9;
+      --soft-2: #F8FAFC;
+      --blue: #2563EB;
+      --blue-2: #60A5FA;
+      --blue-soft: #EFF6FF;
       --amber: #F59E0B;
       --amber-soft: #FFF7E6;
-      --red: #F04452;
-      --red-soft: #FFF0F2;
-      --violet: #7C5CFC;
-      --violet-soft: #F3EFFF;
-      --radius: 24px;
-      --radius-sm: 16px;
-      --shadow: 0 4px 20px rgba(17, 24, 39, .04);
+      --green: #10B981;
+      --green-soft: #ECFDF5;
+      --red: #EF4444;
+      --red-soft: #FEF2F2;
+      --violet: #7C3AED;
+      --radius: 20px;
+      --radius-sm: 14px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 28px rgba(15, 23, 42, .045);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
@@ -51,533 +43,327 @@
       word-break: keep-all;
     }
     button { font-family: inherit; letter-spacing: inherit; color: inherit; }
-    button:focus-visible { outline: 2px solid var(--blue-2); outline-offset: 2px; }
+    button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     [hidden] { display: none !important; }
     .num { font-variant-numeric: tabular-nums; }
 
-    /* ---------- Top navigation (Cognify) ---------- */
+    /* ---------- Top navigation ---------- */
     .topbar {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(244, 245, 247, .88);
-      backdrop-filter: saturate(150%) blur(14px);
-      -webkit-backdrop-filter: saturate(150%) blur(14px);
-      border-bottom: 1px solid #E9EBEF;
+      background: rgba(244, 246, 249, .88);
+      backdrop-filter: saturate(150%) blur(12px);
+      -webkit-backdrop-filter: saturate(150%) blur(12px);
+      border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
-      position: relative;
-      max-width: 1240px; margin: 0 auto;
+      max-width: 1320px; margin: 0 auto;
       padding: 12px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; }
     .logo {
       width: 36px; height: 36px; border-radius: 12px; flex: 0 0 36px;
-      background: #111318;
+      background: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%);
       display: grid; place-items: center;
-      box-shadow: 0 6px 14px rgba(17, 19, 24, .22);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, .28);
     }
     .logo svg { width: 20px; height: 20px; display: block; }
     .brand-text { min-width: 0; }
-    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; white-space: nowrap; }
-    .brand-sub { font-size: 10.5px; font-weight: 500; color: var(--muted); margin-top: 3px; white-space: nowrap; }
-
-    .tabs {
-      position: absolute; left: 50%; transform: translateX(-50%);
-      display: flex; align-items: center; gap: 6px;
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; white-space: nowrap; }
+    .brand-sub { font-size: 11.5px; font-weight: 500; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .seg {
+      position: relative; display: inline-flex; align-items: center;
+      background: #E9EDF3; border-radius: 999px; padding: 3px;
     }
-    .tab-btn {
-      border: 0; background: #E8EAEE; color: #5B6472;
-      font-size: 12.5px; font-weight: 700; padding: 8px 18px;
+    .seg-btn {
+      border: 0; background: transparent; color: var(--ink-2);
+      font-size: 12.5px; font-weight: 700; padding: 6px 14px;
       border-radius: 999px; cursor: pointer; white-space: nowrap;
       transition: background .16s ease, color .16s ease, box-shadow .16s ease;
     }
-    .tab-btn:hover { background: #DFE2E8; color: var(--ink); }
-    .tab-btn[aria-pressed="true"] {
-      background: #111318; color: #fff;
-      box-shadow: 0 4px 12px rgba(17, 19, 24, .22);
-    }
-    .top-right { display: flex; align-items: center; gap: 10px; }
-    .icon-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid var(--line); background: #fff; color: var(--ink);
-      display: grid; place-items: center; cursor: pointer;
-      box-shadow: 0 2px 8px rgba(17, 24, 39, .04);
-      transition: background .15s ease, border-color .15s ease, transform .08s ease;
-    }
-    .icon-btn svg { width: 16px; height: 16px; display: block; }
-    .icon-btn:hover { background: var(--soft); border-color: #DCE0E7; }
-    .icon-btn:active { transform: scale(.95); }
-    .icon-btn:disabled { opacity: .45; cursor: default; }
-    .live-pill {
+    .seg-btn[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(15, 23, 42, .1); }
+    .ghost-btn {
       display: inline-flex; align-items: center; gap: 6px;
-      height: 36px; padding: 0 14px; border-radius: 999px;
-      background: #111318; color: #fff;
-      font-size: 11.5px; font-weight: 700; white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(17, 19, 24, .18);
+      border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+      font-size: 12.5px; font-weight: 700;
+      padding: 7px 11px; border-radius: 10px;
+      cursor: pointer; white-space: nowrap;
+      transition: border-color .15s ease, color .15s ease, background .15s ease, transform .08s ease;
     }
-    .live-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: #2BE06A; flex: 0 0 6px;
-      box-shadow: 0 0 0 3px rgba(43, 224, 106, .18);
-    }
+    .ghost-btn svg { width: 14px; height: 14px; display: block; flex: 0 0 14px; }
+    .ghost-btn:hover { border-color: #CBD5E1; color: var(--ink); }
+    .ghost-btn:active { transform: scale(.97); }
+    .ghost-btn:disabled { opacity: .45; cursor: default; }
+    .ghost-btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .ghost-btn.primary:hover { background: #1E293B; color: #fff; }
 
     /* ---------- Page shell ---------- */
-    main { max-width: 1240px; margin: 0 auto; padding: 20px 24px 56px; }
-    .page-head {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap; margin: 4px 2px 18px;
+    main { max-width: 1320px; margin: 0 auto; padding: 20px 24px 56px; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px; margin-bottom: 16px;
     }
-    .page-head h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.035em; line-height: 1.2; }
-    .page-head p { margin: 5px 0 0; font-size: 12.5px; font-weight: 500; color: var(--muted); }
-    .period-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #fff; border: 1px solid var(--line); border-radius: 999px;
-      padding: 7px 13px; font-size: 11.5px; font-weight: 700; color: var(--ink-2);
-      box-shadow: var(--shadow); white-space: nowrap;
+    .kpi {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 16px 16px 14px; box-shadow: var(--shadow); min-width: 0;
+      position: relative; overflow: hidden;
     }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px;
+      border-radius: 999px; white-space: nowrap; letter-spacing: -.01em;
+    }
+    .badge.blue { background: var(--blue-soft); color: var(--blue); }
+    .badge.green { background: var(--green-soft); color: #059669; }
+    .badge.amber { background: var(--amber-soft); color: #B45309; }
+    .badge.gray { background: var(--soft); color: var(--ink-2); }
+    .kpi-value { margin-top: 10px; display: flex; align-items: baseline; gap: 3px; }
+    .kpi-num { font-size: 30px; font-weight: 800; letter-spacing: -.045em; line-height: 1.05; }
+    .kpi-unit { font-size: 13px; font-weight: 700; color: var(--ink-2); margin-left: 1px; }
+    .kpi-sub { margin-top: 7px; font-size: 11.5px; font-weight: 500; color: var(--muted); line-height: 1.4; }
 
-    /* ---------- Cards ---------- */
+    .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+    .c12 { grid-column: span 12; }
+    .c7 { grid-column: span 7; }
+    .c5 { grid-column: span 5; }
     .card {
       background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
       box-shadow: var(--shadow); padding: 22px; min-width: 0;
     }
-    .card.full { margin-bottom: 16px; }
     .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .card-title-wrap { min-width: 0; }
-    .card-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.025em; line-height: 1.3; }
-    .card-sub { margin: 4px 0 0; font-size: 12px; font-weight: 500; color: var(--muted); line-height: 1.45; }
-    .soft-pill {
-      display: inline-flex; align-items: center;
-      font-size: 11px; font-weight: 700; color: #6B7280;
-      background: #F4F5F7; border: 1px solid #EEF0F3;
-      padding: 5px 10px; border-radius: 999px; white-space: nowrap;
-    }
-    .block-label { font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 10px; letter-spacing: -.015em; }
-    .block-label span { color: var(--muted); font-weight: 600; font-size: 11px; margin-left: 5px; letter-spacing: -.01em; }
-    .mini-note { margin: 12px 0 0; font-size: 10.5px; font-weight: 500; color: var(--muted); line-height: 1.5; }
-    .mini-note b { color: var(--ink-2); font-weight: 700; }
-
-    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
-    .dot.blue { background: #2F7BF6; }
-    .dot.pink { background: #FF3F8F; }
-    .dot.green { background: #16C15A; }
-    .dot.gray { background: #B6BCC8; }
-    .dot.amber { background: #F59E0B; }
+    .eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--blue); text-transform: uppercase; margin-bottom: 4px; }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -.025em; }
+    .card-sub { margin-top: 4px; font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.45; }
+    .card-body { margin-top: 18px; }
+    .legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 3px; flex: 0 0 8px; }
+    .dot.round { border-radius: 50%; }
+    .dot.blue { background: var(--blue); }
+    .dot.amber { background: var(--amber); }
+    .dot.green { background: var(--green); }
+    .dot.slate { background: #94A3B8; }
     .dot.red { background: var(--red); }
     .dot.violet { background: var(--violet); }
 
-    /* ---------- Row 1: KPI ---------- */
-    .kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
-    .kpi-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-      box-shadow: var(--shadow); padding: 20px 20px 18px; min-width: 0;
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .kpi-id { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .badge-ic {
-      width: 40px; height: 40px; border-radius: 50%; flex: 0 0 40px;
-      display: grid; place-items: center; color: #fff;
-    }
-    .badge-ic svg { width: 18px; height: 18px; display: block; }
-    .badge-ic.green { background: linear-gradient(135deg, var(--green-1), var(--green-2)); box-shadow: 0 6px 14px rgba(14, 168, 66, .28); }
-    .badge-ic.blue { background: linear-gradient(135deg, var(--blue-1), var(--blue-2)); box-shadow: 0 6px 14px rgba(29, 99, 237, .28); }
-    .badge-ic.pink { background: linear-gradient(135deg, var(--pink-1), var(--pink-2)); box-shadow: 0 6px 14px rgba(236, 38, 120, .26); }
-    .kpi-name { font-size: 13px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1.3; }
-    .kpi-arrow {
-      width: 30px; height: 30px; border-radius: 50%; flex: 0 0 30px;
-      border: 1px solid var(--line); background: #fff;
-      display: grid; place-items: center; color: var(--ink);
-    }
-    .kpi-arrow svg { width: 13px; height: 13px; display: block; }
-    .kpi-mid { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
-    .kpi-num { font-size: 38px; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: var(--ink); }
-    .kpi-num .unit { font-size: 15px; font-weight: 700; letter-spacing: -.02em; color: var(--ink-2); margin-left: 3px; }
-    .kpi-delta {
-      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
-      margin-bottom: 5px; white-space: nowrap;
-    }
-    .kpi-delta.green { color: var(--green-ink); background: var(--green-soft); }
-    .kpi-delta.blue { color: var(--blue-ink); background: var(--blue-soft); }
-    .kpi-delta.pink { color: var(--pink-ink); background: var(--pink-soft); }
-    .kpi-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
-    .kpi-desc { font-size: 11.5px; font-weight: 500; color: var(--muted); line-height: 1.35; }
-    .kpi-pill {
-      font-size: 10.5px; font-weight: 700; color: var(--ink-2);
-      background: #F4F5F7; border: 1px solid #EEF0F3;
-      padding: 5px 10px; border-radius: 999px; white-space: nowrap;
-    }
-
-    /* ---------- Row 2: Viz ---------- */
-    .viz-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
-    .viz-card { display: flex; flex-direction: column; }
-
-    /* Journey bars */
-    .journey-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 14px; }
-    .jb-num { font-size: 36px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
-    .jb-label { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 5px; }
-    .journey-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-    .journey-legend li { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 600; color: #6B7280; line-height: 1.2; white-space: nowrap; }
-    .journey-legend b { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink); margin-top: 1px; }
-    .journey-bars { display: flex; align-items: flex-end; height: 172px; margin-top: 16px; padding: 4px 2px 0; }
-    .jbar {
-      flex: 1 1 0; min-width: 0; border-radius: 22px; position: relative; overflow: hidden;
-      border: 3px solid #fff; box-shadow: 0 8px 18px rgba(17, 24, 39, .10);
-    }
-    .jbar + .jbar { margin-left: -14px; }
-    .jbar.pink { background: linear-gradient(180deg, #FF6BA8, #FF2E7E); }
-    .jbar.blue { background: linear-gradient(180deg, #5A9BFF, #1D63ED); }
-    .jbar.green { background: linear-gradient(180deg, #3AE06D, #11B547); }
-    .jbar-tag {
-      position: absolute; top: 9px; left: 9px;
-      background: rgba(255, 255, 255, .24); color: #fff;
-      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
-      white-space: nowrap; letter-spacing: -.01em;
-    }
-    .jbar-shine {
-      position: absolute; right: 8px; bottom: 8px; width: 56%; height: 42%;
-      border-radius: 16px; background: rgba(255, 255, 255, .18);
-    }
-
-    /* Donut */
-    .donut-wrap { position: relative; width: 176px; height: 176px; margin: 14px auto 4px; }
-    .donut-wrap #donutSvg { width: 100%; height: 100%; }
-    .donut-wrap #donutSvg svg { width: 100%; height: 100%; display: block; }
-    .donut-center {
-      position: absolute; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; pointer-events: none;
-    }
-    .donut-center b { font-size: 34px; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: var(--ink); }
-    .donut-center span { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 4px; }
-    .prog-list { display: flex; flex-direction: column; gap: 11px; margin-top: 10px; }
-    .prog-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11.5px; font-weight: 700; color: #374151; }
-    .prog-name { display: inline-flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
-    .prog-val { color: var(--muted); font-weight: 600; white-space: nowrap; }
-    .prog-val b { color: var(--ink); font-weight: 800; }
-    .prog-track { height: 8px; border-radius: 999px; background: var(--line-2); overflow: hidden; margin-top: 6px; }
-    .prog-track i { display: block; height: 100%; border-radius: 999px; transition: width .5s cubic-bezier(.22, 1, .36, 1); }
-    .prog-track i.green { background: linear-gradient(90deg, var(--green-1), var(--green-2)); }
-    .prog-track i.pink { background: linear-gradient(90deg, var(--pink-1), var(--pink-2)); }
-    .prog-track i.blue { background: linear-gradient(90deg, var(--blue-1), var(--blue-2)); }
-
-    /* Trend */
-    .mini-seg { display: inline-flex; gap: 3px; background: #F4F5F7; border-radius: 999px; padding: 3px; }
-    .mini-seg button {
-      border: 0; background: transparent; color: #6B7280;
-      font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
-      cursor: pointer; white-space: nowrap;
-      transition: background .15s ease, color .15s ease;
-    }
-    .mini-seg button[aria-pressed="true"] { background: #111318; color: #fff; box-shadow: 0 2px 6px rgba(17, 19, 24, .2); }
-    .trend-legend { display: flex; align-items: center; gap: 14px; margin-top: 12px; font-size: 11px; font-weight: 600; color: #6B7280; }
-    .trend-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-    .trend-chart { margin-top: 6px; min-height: 190px; }
-    .trend-chart svg { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: pan-y; }
-    .trend-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line-2); }
-    .ts-k { font-size: 10.5px; font-weight: 600; color: var(--muted); }
-    .ts-v { margin-top: 3px; font-size: 17px; font-weight: 800; letter-spacing: -.035em; white-space: nowrap; }
-    .ts-v small { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-left: 3px; letter-spacing: 0; }
-
-    /* ---------- Row 3: Aux (hourly + 7d) ---------- */
-    .aux-row { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
-    .legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
-    .legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-    .legend b { font-weight: 800; color: var(--ink); margin-left: 1px; }
-    .chart-box { margin-top: 14px; min-width: 0; }
+    /* ---------- Hourly ---------- */
+    .hourly-grid { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 20px; align-items: start; }
+    .chart-box { min-width: 0; }
     .chart-box svg { display: block; width: 100%; height: auto; }
-    .chart-note { margin-top: 8px; font-size: 11px; color: var(--muted); font-weight: 500; line-height: 1.5; }
-    .mini-title { font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; }
-    .mini-sub { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 3px; }
-    .spark { margin-top: 12px; }
-    .spark svg { display: block; width: 100%; height: 46px; }
+    .chart-note { margin-top: 8px; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .mini-side { border-left: 1px solid var(--line); padding-left: 18px; min-width: 0; }
+    .mini-title { font-size: 13px; font-weight: 800; }
+    .mini-sub { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .spark { margin-top: 10px; }
+    .spark svg { display: block; width: 100%; height: 42px; }
     .mini-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11.5px; }
-    .mini-table th {
-      text-align: right; font-weight: 700; color: var(--muted); font-size: 10.5px;
-      padding: 6px 4px; background: var(--soft); border-bottom: 1px solid var(--line);
-    }
-    .mini-table th:first-child { text-align: left; border-radius: 8px 0 0 8px; padding-left: 8px; }
-    .mini-table th:last-child { border-radius: 0 8px 8px 0; padding-right: 8px; }
+    .mini-table th { text-align: right; font-weight: 700; color: var(--muted); font-size: 10.5px; padding: 4px 0 6px; border-bottom: 1px solid var(--line); }
     .mini-table th:first-child, .mini-table td:first-child { text-align: left; }
-    .mini-table td { text-align: right; padding: 7px 4px; border-bottom: 1px solid #F3F4F6; color: var(--ink); font-weight: 600; }
-    .mini-table td:first-child { color: var(--ink-2); font-weight: 600; white-space: nowrap; padding-left: 8px; }
-    .mini-table td:last-child { padding-right: 8px; }
+    .mini-table td { text-align: right; padding: 5.5px 0; border-bottom: 1px solid #F1F5F9; color: var(--ink); font-weight: 600; }
+    .mini-table td:first-child { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
     .mini-table tr:last-child td { border-bottom: 0; }
-    .mini-table td.zero { color: #C3C9D4; font-weight: 500; }
-    .mini-table tr.hl-ent td { background: rgba(47, 123, 246, .055); }
-    .mini-table tr.hl-fb td { background: rgba(255, 63, 143, .065); }
-    .mini-foot { margin-top: 10px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+    .mini-table td.zero { color: #CBD5E1; font-weight: 500; }
+    .mini-table tr.hl-ent td { background: rgba(37, 99, 235, .05); }
+    .mini-table tr.hl-fb td { background: rgba(245, 158, 11, .07); }
+    .mini-foot { margin-top: 9px; font-size: 11px; color: var(--muted); line-height: 1.5; }
 
-    /* ---------- Row 4: Quality + Positions ---------- */
-    .main-row { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
-
-    /* Fill rate (작성률) */
-    .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-    .block-head .block-label { margin-bottom: 10px; }
-    .block-count { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-    .block-count b { color: var(--ink-2); font-weight: 800; }
-    .fill-list { display: flex; flex-direction: column; gap: 11px; }
-    .fill-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) 92px; align-items: center; gap: 12px; }
-    .fill-name { font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
-    .fill-track { height: 10px; border-radius: 999px; background: var(--line-2); overflow: hidden; }
-    .fill-track i { display: block; height: 100%; border-radius: 999px; min-width: 4px; transition: width .5s cubic-bezier(.22, 1, .36, 1); }
-    .fill-track i.green { background: linear-gradient(90deg, var(--green-1), var(--green-2)); }
-    .fill-track i.blue { background: linear-gradient(90deg, var(--blue-1), var(--blue-2)); }
-    .fill-track i.pink { background: linear-gradient(90deg, var(--pink-1), var(--pink-2)); }
-    .fill-track i.mix { background: linear-gradient(90deg, var(--blue-1), var(--green-1)); }
-    .fill-val { text-align: right; white-space: nowrap; line-height: 1.2; }
-    .fill-val b { font-size: 13px; font-weight: 800; letter-spacing: -.02em; margin-right: 4px; }
-    .fill-val span { font-size: 10.5px; font-weight: 600; color: var(--muted); }
-    .fill-note {
-      margin: 12px 0 18px; padding: 10px 12px; border-radius: 12px;
-      background: var(--soft); font-size: 11.5px; font-weight: 500; color: var(--ink-2); line-height: 1.5;
-    }
-    .quality-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 22px; align-items: start; }
-    .cond-chart svg { display: block; width: 100%; height: auto; }
-    .skill-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) 40px; align-items: center; gap: 9px; margin-bottom: 10px; font-size: 12px; }
-    .skill-name { font-weight: 600; color: var(--ink-2); white-space: nowrap; }
-    .skill-track { height: 9px; border-radius: 999px; background: var(--line-2); overflow: hidden; }
-    .skill-fill { height: 100%; border-radius: 999px; }
-    .skill-fill.green { background: linear-gradient(90deg, var(--green-1), var(--green-2)); }
-    .skill-fill.blue { background: linear-gradient(90deg, var(--blue-1), var(--blue-2)); }
-    .skill-fill.pink { background: linear-gradient(90deg, var(--pink-1), var(--pink-2)); }
-    .skill-fill.mix { background: linear-gradient(90deg, var(--blue-1), var(--pink-1)); }
-    .skill-val { text-align: right; font-weight: 800; font-size: 12px; }
-    .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 16px; }
-    .meta-tile { background: var(--soft); border: 1px solid #EEF0F4; border-radius: 14px; padding: 10px 12px; min-width: 0; }
-    .meta-k { font-size: 10.5px; color: var(--muted); font-weight: 600; }
-    .meta-v { margin-top: 3px; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; }
-    .meta-v small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; margin-top: 1px; }
-    .tag-wrap { margin-top: 14px; }
-    .tag-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag-chip {
-      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
-      border-radius: 999px; background: var(--soft); border: 1px solid #EEF0F4;
-      font-size: 11.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap;
-    }
-    .tag-chip b { color: var(--blue-ink); font-weight: 800; }
-
-    /* Positions */
-    .pos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
-    .pos-card { background: var(--soft); border: 1px solid #EEF0F4; border-radius: 18px; padding: 14px 14px 13px; min-width: 0; }
-    .pos-head { display: flex; align-items: baseline; gap: 7px; }
-    .pos-code { font-size: 22px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
-    .pos-card.tone-blue .pos-code { color: var(--blue-2); }
-    .pos-card.tone-green .pos-code { color: var(--green-2); }
-    .pos-card.tone-pink .pos-code { color: var(--pink-2); }
-    .pos-card.tone-violet .pos-code { color: var(--violet); }
-    .pos-name { font-size: 11.5px; font-weight: 600; color: var(--muted); }
-    .pos-players { margin-top: 7px; font-size: 13.5px; font-weight: 800; }
-    .pos-line { margin-top: 3px; font-size: 11px; color: var(--ink-2); font-weight: 500; line-height: 1.45; }
-    .pos-track { height: 8px; border-radius: 999px; background: #E9ECF1; overflow: hidden; margin-top: 10px; }
-    .pos-fill { height: 100%; border-radius: 999px; }
-    .pos-fill.blue { background: linear-gradient(90deg, var(--blue-1), var(--blue-2)); }
-    .pos-fill.green { background: linear-gradient(90deg, var(--green-1), var(--green-2)); }
-    .pos-fill.pink { background: linear-gradient(90deg, var(--pink-1), var(--pink-2)); }
-    .pos-fill.violet { background: linear-gradient(90deg, #9E86FF, var(--violet)); }
-    .pos-pct { margin-top: 5px; font-size: 10.5px; color: var(--muted); font-weight: 600; }
-    .pos-pct.warn { color: #B45309; }
-    .pos-pct.bad { color: #D92D6B; }
+    /* ---------- Response speed ---------- */
+    .stat-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .tile { background: var(--soft-2); border: 1px solid #EEF2F6; border-radius: 13px; padding: 10px 11px; min-width: 0; }
+    .tile-label { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+    .tile-value { margin-top: 3px; font-size: 20px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+    .tile-value small { font-size: 11px; font-weight: 700; color: var(--ink-2); margin-left: 1px; }
+    .hbar-list { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .hbar-row { display: grid; grid-template-columns: 62px minmax(0, 1fr) 82px; align-items: center; gap: 10px; font-size: 12px; }
+    .hbar-label { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+    .hbar-track { height: 10px; border-radius: 999px; background: #EEF2F6; overflow: hidden; }
+    .hbar-fill { height: 100%; border-radius: 999px; background: var(--blue); transition: width .6s cubic-bezier(.22, 1, .36, 1); }
+    .hbar-fill.dim { background: #93C5FD; }
+    .hbar-val { text-align: right; font-weight: 700; white-space: nowrap; color: var(--ink); font-size: 11.5px; }
+    .hbar-val.zero { color: #CBD5E1; font-weight: 500; }
     .card-foot { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); font-weight: 500; line-height: 1.55; }
     .card-foot b { color: var(--ink-2); font-weight: 700; }
-    .warn-chip { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--amber-soft); color: #B45309; font-weight: 700; font-size: 10.5px; }
+    .warn-chip { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--amber-soft); color: #B45309; font-weight: 700; font-size: 10.5px; }
 
-    /* Response speed (full width) */
-    .response-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 26px; align-items: start; margin-top: 16px; }
-    .stat-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
-    .tile { background: var(--soft); border: 1px solid #EEF0F4; border-radius: 16px; padding: 12px 13px; min-width: 0; }
-    .tile-label { font-size: 10.5px; font-weight: 600; color: var(--muted); }
-    .tile-value { margin-top: 4px; font-size: 21px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; white-space: nowrap; }
-    .tile-value small { font-size: 11px; font-weight: 700; color: var(--ink-2); margin-left: 1px; }
-    .hbar-list { display: flex; flex-direction: column; gap: 11px; }
-    .hbar-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 98px; align-items: center; gap: 10px; font-size: 12px; }
-    .hbar-label { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
-    .hbar-track { height: 10px; border-radius: 999px; background: var(--line-2); overflow: hidden; }
-    .hbar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue-1), var(--blue-2)); transition: width .5s cubic-bezier(.22, 1, .36, 1); }
-    .hbar-fill.dim { background: #B9D2FF; }
-    .hbar-val { text-align: right; font-weight: 700; white-space: nowrap; color: var(--ink); font-size: 11.5px; }
-    .hbar-val.zero { color: #C3C9D4; font-weight: 500; }
+    /* ---------- Quality ---------- */
+    .quality-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+    .block-label { font-size: 12px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+    .block-label span { color: var(--muted); font-weight: 600; margin-left: 4px; }
+    .skill-row { display: grid; grid-template-columns: 46px minmax(0, 1fr) 36px; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+    .skill-name { font-weight: 600; color: var(--ink-2); }
+    .skill-track { height: 9px; border-radius: 999px; background: #EEF2F6; overflow: hidden; }
+    .skill-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+    .skill-fill.green { background: var(--green); }
+    .skill-val { text-align: right; font-weight: 800; font-size: 12px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+    .meta-tile { background: var(--soft-2); border: 1px solid #EEF2F6; border-radius: 12px; padding: 9px 11px; min-width: 0; }
+    .meta-k { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .meta-v { margin-top: 2px; font-size: 13px; font-weight: 800; letter-spacing: -.02em; }
+    .meta-v small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+    .empty-rows { margin-top: 14px; display: flex; flex-direction: column; gap: 7px; }
+    .empty-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-2); font-weight: 600; }
+    .empty-row .track { height: 6px; border-radius: 999px; background: #EEF2F6; overflow: hidden; }
+    .empty-row .track i { display: block; height: 100%; border-radius: 999px; background: #2563EB; }
+    .empty-row .pct { text-align: right; font-weight: 700; font-size: 11px; color: var(--ink); white-space: nowrap; }
+    .empty-row .pct small { color: var(--muted); font-weight: 600; font-size: 10px; margin-left: 3px; }
+    .tag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: var(--soft); font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+    .tag-chip b { color: var(--blue); font-weight: 800; }
 
-    /* Env x Push */
-    .env-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 26px; align-items: start; margin-top: 16px; }
-    .split-bar { display: flex; gap: 4px; height: 44px; border-radius: 14px; overflow: hidden; background: var(--line-2); }
-    .split-seg { display: flex; align-items: center; justify-content: center; min-width: 0; font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; border-radius: 11px; }
-    .split-seg.standalone { background: linear-gradient(90deg, var(--blue-1), var(--blue-2)); color: #fff; }
-    .split-seg.browser { background: #DCE0E7; color: var(--ink-2); }
-    .split-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 11px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+    /* ---------- Positions ---------- */
+    .pos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .pos-card { background: var(--soft-2); border: 1px solid #EEF2F6; border-radius: 16px; padding: 13px 14px; min-width: 0; }
+    .pos-head { display: flex; align-items: baseline; gap: 7px; }
+    .pos-code { font-size: 21px; font-weight: 800; color: var(--blue); letter-spacing: -.03em; }
+    .pos-name { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .pos-players { margin-top: 4px; font-size: 13.5px; font-weight: 800; }
+    .pos-line { margin-top: 3px; font-size: 11px; color: var(--ink-2); font-weight: 500; line-height: 1.45; }
+    .pos-track { height: 8px; border-radius: 999px; background: #E8EDF4; overflow: hidden; margin-top: 10px; }
+    .pos-fill { height: 100%; border-radius: 999px; background: var(--green); }
+    .pos-fill.amber { background: var(--amber); }
+    .pos-fill.red { background: var(--red); }
+    .pos-pct { margin-top: 5px; font-size: 10.5px; color: var(--muted); font-weight: 600; }
+
+    /* ---------- Env push ---------- */
+    .env-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 22px; align-items: start; }
+    .split-bar { display: flex; gap: 3px; height: 38px; border-radius: 12px; overflow: hidden; background: #EEF2F6; }
+    .split-seg { display: flex; align-items: center; justify-content: center; min-width: 0; font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; border-radius: 9px; }
+    .split-seg.standalone { background: var(--blue); color: #fff; }
+    .split-seg.browser { background: #CBD5E1; color: var(--ink-2); }
+    .split-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
     .split-legend b { color: var(--ink); font-weight: 800; }
     .split-legend em { font-style: normal; color: var(--muted); font-weight: 700; margin-left: 3px; }
     .matrix-wrap { margin-top: 16px; overflow-x: auto; }
-    table.matrix { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 460px; }
-    table.matrix th {
-      text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted);
-      padding: 9px 6px; background: var(--soft); border-bottom: 1px solid var(--line); white-space: nowrap;
-    }
-    table.matrix th:first-child { border-radius: 8px 0 0 8px; }
-    table.matrix th:last-child { border-radius: 0 8px 8px 0; }
+    table.matrix { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 440px; }
+    table.matrix th { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted); padding: 8px 6px; background: var(--soft-2); border-bottom: 1px solid var(--line); white-space: nowrap; }
     table.matrix th:first-child, table.matrix td:first-child { text-align: left; }
-    table.matrix td { text-align: center; padding: 10px 6px; border-bottom: 1px solid #F3F4F6; font-weight: 600; white-space: nowrap; }
+    table.matrix td { text-align: center; padding: 9px 6px; border-bottom: 1px solid #F1F5F9; font-weight: 600; white-space: nowrap; }
     table.matrix td:first-child { color: var(--ink); font-weight: 700; }
     table.matrix td small { color: var(--muted); font-weight: 600; font-size: 10px; margin-left: 2px; }
     table.matrix tr.total td { background: var(--blue-soft); font-weight: 800; border-bottom: 0; }
     table.matrix tr.total td:first-child { border-radius: 8px 0 0 8px; }
     table.matrix tr.total td:last-child { border-radius: 0 8px 8px 0; }
-    .rate-good { color: var(--green-ink); font-weight: 800; }
+    .rate-good { color: #059669; font-weight: 800; }
     .rate-bad { color: var(--red); font-weight: 800; }
     .rate-mut { color: var(--muted); }
     .role-row { margin-bottom: 13px; }
-    .role-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 700; gap: 8px; }
+    .role-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 700; }
     .role-head span { color: var(--muted); font-weight: 600; font-size: 11px; }
-    .role-track { height: 9px; border-radius: 999px; background: var(--line-2); overflow: hidden; margin-top: 6px; }
-    .role-fill { height: 100%; border-radius: 999px; }
-    .role-fill.blue { background: linear-gradient(90deg, var(--blue-1), var(--blue-2)); }
-    .role-fill.green { background: linear-gradient(90deg, var(--green-1), var(--green-2)); }
-    .env-side-title { font-size: 12.5px; font-weight: 800; margin-bottom: 10px; letter-spacing: -.015em; }
-    .env-side-title.mt { margin-top: 20px; }
-    .env-side-title span { font-weight: 600; color: var(--muted); font-size: 10.5px; margin-left: 4px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .state-chip {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
-      border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
-    }
-    .state-chip b { font-weight: 800; }
-    .state-chip .sdot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px; }
-    .state-chip.on { background: var(--green-soft); color: #0B7A35; }
-    .state-chip.on .sdot { background: #16C15A; }
-    .state-chip.install { background: var(--violet-soft); color: #6D4AE0; }
-    .state-chip.install .sdot { background: var(--violet); }
-    .state-chip.none { background: #F3F4F6; color: #5B6472; }
-    .state-chip.none .sdot { background: #B6BCC8; }
-    .state-chip.off { background: var(--amber-soft); color: #B45309; }
-    .state-chip.off .sdot { background: var(--amber); }
-    .state-chip.denied { background: #FFF0F5; color: #D92D6B; }
-    .state-chip.denied .sdot { background: var(--red); }
-    .env-note { font-size: 10.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+    .role-track { height: 9px; border-radius: 999px; background: #EEF2F6; overflow: hidden; margin-top: 6px; }
+    .role-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--soft); color: var(--ink-2); white-space: nowrap; }
+    .chip.on { background: var(--green-soft); color: #059669; }
+    .chip.install { background: var(--blue-soft); color: var(--blue); }
+    .chip.off { background: var(--amber-soft); color: #B45309; }
+    .chip.denied { background: var(--red-soft); color: var(--red); }
+    .env-note { font-size: 10.5px; color: var(--muted); margin-top: 7px; line-height: 1.5; }
+    .env-side-title { font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+    .env-side-title.mt { margin-top: 18px; }
     .pushlog-strip { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
     .pushlog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .pushlog-head b { font-size: 13px; font-weight: 800; }
     .pushlog-head span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
     .pushlog-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    .pushlog-tile {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--soft); border: 1px solid #EEF0F4; border-radius: 16px; padding: 12px 14px; min-width: 0;
-    }
-    .pushlog-tile .pl-name { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
-    .pushlog-tile .pl-name em { font-style: normal; font-size: 10px; font-weight: 600; color: var(--muted); }
-    .pushlog-tile b { font-size: 19px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+    .pushlog-tile { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--soft-2); border: 1px solid #EEF2F6; border-radius: 13px; padding: 10px 12px; min-width: 0; }
+    .pushlog-tile .pl-name { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+    .pushlog-tile b { font-size: 18px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
     .pushlog-tile b small { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-left: 1px; }
 
-    /* Teams table */
-    .sort-pill { display: inline-flex; background: #F4F5F7; border-radius: 999px; padding: 4px; gap: 3px; flex-wrap: wrap; }
-    .sort-pill button {
-      border: 0; background: transparent; font-size: 11.5px; font-weight: 700; color: #6B7280;
-      padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
-      transition: background .15s ease, color .15s ease;
-    }
-    .sort-pill button[aria-pressed="true"] { background: #111318; color: #fff; box-shadow: 0 2px 6px rgba(17, 19, 24, .2); }
+    /* ---------- Teams table ---------- */
+    .team-tools { display: inline-flex; background: var(--soft); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+    .team-tools button { border: 0; background: transparent; font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+    .team-tools button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(15, 23, 42, .09); }
     .table-scroll { margin-top: 16px; overflow-x: auto; }
-    table.teams { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 800px; }
-    table.teams th {
-      text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted);
-      padding: 10px 8px; background: var(--soft); border-bottom: 1px solid var(--line); white-space: nowrap;
-    }
-    table.teams th:first-child { border-radius: 10px 0 0 10px; }
-    table.teams th:last-child { border-radius: 0 10px 10px 0; }
+    table.teams { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 780px; }
+    table.teams th { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted); padding: 9px 8px; background: var(--soft-2); border-bottom: 1px solid var(--line); white-space: nowrap; }
     table.teams th:first-child, table.teams td:first-child { text-align: left; padding-left: 12px; }
-    table.teams td { text-align: center; padding: 11px 8px; border-bottom: 1px solid #F3F4F6; font-weight: 600; white-space: nowrap; }
+    table.teams td { text-align: center; padding: 11px 8px; border-bottom: 1px solid #F1F5F9; font-weight: 600; white-space: nowrap; }
     table.teams td:first-child { font-weight: 800; color: var(--ink); }
     table.teams tr:last-child td { border-bottom: 0; }
-    table.teams tr.lead td { background: rgba(47, 123, 246, .05); }
+    table.teams tr.lead td { background: rgba(37, 99, 235, .045); }
     table.teams tr.totals td { background: var(--green-soft); font-weight: 800; border-bottom: 0; padding-top: 12px; padding-bottom: 12px; }
     table.teams tr.totals td:first-child { border-radius: 10px 0 0 10px; }
     table.teams tr.totals td:last-child { border-radius: 0 10px 10px 0; }
     .td-strong { font-weight: 800; color: var(--ink); }
-    .td-muted { color: #C3C9D4; font-weight: 500; }
-    .mini-bar-cell { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 86px; }
-    .mini-bar { width: 86px; height: 6px; border-radius: 999px; background: var(--line-2); overflow: hidden; }
-    .mini-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue-1), var(--blue-2)); }
+    .td-muted { color: #CBD5E1; font-weight: 500; }
+    .mini-bar-cell { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 82px; }
+    .mini-bar { width: 82px; height: 6px; border-radius: 999px; background: #EEF2F6; overflow: hidden; }
+    .mini-bar i { display: block; height: 100%; border-radius: 999px; background: var(--blue); }
     .team-foot { margin-top: 12px; font-size: 11.5px; color: var(--muted); font-weight: 500; line-height: 1.5; }
 
-    /* Insights */
-    .insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
-    .insight { background: var(--soft); border: 1px solid #EEF0F4; border-radius: 20px; padding: 18px 17px 16px; min-width: 0; }
-    .insight-head { display: flex; align-items: center; gap: 11px; }
-    .insight-num {
-      width: 38px; height: 38px; border-radius: 50%; flex: 0 0 38px;
-      display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 800;
-    }
-    .insight.blue .insight-num { background: linear-gradient(135deg, var(--blue-1), var(--blue-2)); box-shadow: 0 6px 14px rgba(29, 99, 237, .25); }
-    .insight.pink .insight-num { background: linear-gradient(135deg, var(--pink-1), var(--pink-2)); box-shadow: 0 6px 14px rgba(236, 38, 120, .24); }
-    .insight.green .insight-num { background: linear-gradient(135deg, var(--green-1), var(--green-2)); box-shadow: 0 6px 14px rgba(14, 168, 66, .24); }
-    .insight-title { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; white-space: pre-line; }
+    /* ---------- Insights ---------- */
+    .insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .insight { position: relative; background: var(--soft-2); border: 1px solid #EEF2F6; border-radius: 18px; padding: 18px 16px 16px; overflow: hidden; min-width: 0; }
+    .insight::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--blue); }
+    .insight.amber::before { background: var(--amber); }
+    .insight.green::before { background: var(--green); }
+    .insight-head { display: flex; align-items: flex-start; gap: 10px; }
+    .insight-num { width: 26px; height: 26px; border-radius: 50%; flex: 0 0 26px; display: grid; place-items: center; color: #fff; font-size: 12.5px; font-weight: 800; background: var(--blue); margin-top: 1px; }
+    .insight.amber .insight-num { background: var(--amber); }
+    .insight.green .insight-num { background: var(--green); }
+    .insight-title { font-size: 14px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; white-space: pre-line; }
     .insight-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
     .insight-list li { font-size: 11.5px; color: var(--ink-2); line-height: 1.5; padding-left: 10px; position: relative; }
-    .insight-list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: #C3C9D4; }
-    .insight-action { margin-top: 11px; font-size: 11.5px; font-weight: 800; line-height: 1.45; }
-    .insight.blue .insight-action { color: var(--blue-ink); }
-    .insight.pink .insight-action { color: var(--pink-ink); }
-    .insight.green .insight-action { color: var(--green-ink); }
+    .insight-list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: #CBD5E1; }
+    .insight-action { margin-top: 10px; font-size: 11.5px; font-weight: 800; color: var(--blue); line-height: 1.45; }
+    .insight.amber .insight-action { color: #B45309; }
+    .insight.green .insight-action { color: #059669; }
 
-    /* Skeleton / states */
-    .sk-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
-    .sk { background: linear-gradient(90deg, #EEF0F3 25%, #F8F9FA 37%, #EEF0F3 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; border-radius: 10px; }
+    /* ---------- Skeleton / states ---------- */
+    .skeleton-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+    .sk-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .sk { background: linear-gradient(90deg, #EEF2F6 25%, #F8FAFC 37%, #EEF2F6 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; border-radius: 8px; }
     @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
-    .state-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 36px 24px; text-align: center; }
+    .state-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 32px 24px; text-align: center; }
     .state-card strong { display: block; font-size: 16px; font-weight: 800; margin-bottom: 6px; }
     .state-card div { font-size: 13px; color: var(--muted); }
     #content.is-loading { opacity: .55; pointer-events: none; transition: opacity .15s ease; }
     .footnote { margin: 18px 2px 0; font-size: 11px; color: var(--muted); text-align: center; font-weight: 500; }
-    .toast {
-      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 18px);
-      background: rgba(17, 19, 24, .94); color: #fff; font-size: 12.5px; font-weight: 700;
-      padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
-      transition: opacity .2s ease, transform .2s ease; z-index: 60; white-space: nowrap;
-      box-shadow: 0 10px 24px rgba(17, 19, 24, .2);
-    }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 18px); background: rgba(15, 23, 42, .92); color: #fff; font-size: 12.5px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 60; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     .empty-msg { padding: 22px 12px; text-align: center; font-size: 12.5px; color: var(--muted); font-weight: 600; }
 
     /* ---------- Responsive ---------- */
-    @media (max-width: 1080px) {
-      .viz-row { grid-template-columns: minmax(0, 1fr); }
-      .aux-row { grid-template-columns: minmax(0, 1fr); }
-      .main-row { grid-template-columns: minmax(0, 1fr); }
-      .response-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-      .env-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-      .insight-grid { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 1120px) {
+      .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .c7, .c5 { grid-column: span 12; }
+      .hourly-grid { grid-template-columns: minmax(0, 1fr) 220px; }
     }
     @media (max-width: 860px) {
-      .tabs { position: static; transform: none; order: 3; width: 100%; justify-content: center; }
-      .topbar-inner { flex-wrap: wrap; padding: 10px 16px; }
-      .brand { margin-right: auto; }
-      .quality-grid { grid-template-columns: minmax(0, 1fr); }
-    }
-    @media (max-width: 700px) {
-      .kpi-row { grid-template-columns: minmax(0, 1fr); }
+      .quality-grid, .env-grid { grid-template-columns: minmax(0, 1fr); }
+      .insight-grid { grid-template-columns: minmax(0, 1fr); }
+      .hourly-grid { grid-template-columns: minmax(0, 1fr); }
+      .mini-side { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 14px; }
       .pushlog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
-      .brand-sub { display: none; }
-      .live-pill { height: 34px; padding: 0 11px; font-size: 10.5px; }
-      .icon-btn { width: 34px; height: 34px; }
-      .top-right { gap: 8px; }
+      .topbar-inner { padding: 10px 14px; gap: 8px; }
+      .brand-title { font-size: 15px; }
+      .brand-sub { font-size: 10.5px; }
+      .controls { width: 100%; justify-content: space-between; gap: 6px; }
+      .seg-btn { padding: 6px 11px; }
+      .ghost-btn { padding: 7px 9px; font-size: 12px; }
+      .ghost-btn .btn-text { display: none; }
+      .ghost-btn.primary .btn-text { display: inline; }
       main { padding: 14px 14px 44px; }
-      .page-head { margin-bottom: 14px; }
-      .page-head h1 { font-size: 21px; }
-      .kpi-row, .viz-row, .aux-row, .main-row { gap: 12px; margin-bottom: 12px; }
-      .card.full { margin-bottom: 12px; }
-      .card, .kpi-card { padding: 17px 15px; border-radius: 20px; }
-      .kpi-num { font-size: 34px; }
-      .jb-num { font-size: 32px; }
-      .jbar-tag { font-size: 9px; padding: 3px 6px; top: 7px; left: 6px; }
-      .jbar + .jbar { margin-left: -10px; }
-      .table-scroll, .matrix-wrap { margin-left: -4px; margin-right: -4px; }
-      .fill-row { grid-template-columns: 66px minmax(0, 1fr) 86px; gap: 8px; }
-      .fill-val b { font-size: 12.5px; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi { padding: 13px 13px 12px; }
+      .kpi-num { font-size: 25px; }
+      .card { padding: 17px 15px; border-radius: 18px; }
+      .bento { gap: 12px; }
       .stat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hbar-row { grid-template-columns: 56px minmax(0, 1fr) 82px; gap: 7px; }
       .pos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hbar-row { grid-template-columns: 56px minmax(0, 1fr) 72px; gap: 7px; }
+      .pushlog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .card-title { font-size: 15.5px; }
       .insight-list li { font-size: 12px; }
-      .heron { display: none; }
+      .team-tools button { padding: 5px 8px; }
     }
   </style>
 </head>
@@ -593,294 +379,216 @@
           </svg>
         </div>
         <div class="brand-text">
-          <div class="brand-title">ONPOINT</div>
+          <div class="brand-title">ONPOINT Analytics</div>
           <div class="brand-sub" id="metaStamp">불러오는 중…</div>
         </div>
       </div>
-
-      <div class="tabs" role="group" aria-label="조회 기간">
-        <button class="tab-btn" type="button" data-days="0" aria-pressed="true">전체</button>
-        <button class="tab-btn" type="button" data-days="7" aria-pressed="false">7일</button>
-        <button class="tab-btn" type="button" data-days="30" aria-pressed="false">30일</button>
-      </div>
-
-      <div class="top-right">
-        <div class="icon-actions">
-          <button class="icon-btn" type="button" id="copyBtn" aria-label="요약 복사" title="요약 복사">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          </button>
-          <button class="icon-btn" type="button" id="csvBtn" aria-label="CSV 다운로드" title="CSV 다운로드">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-          </button>
-          <button class="icon-btn" type="button" id="refreshBtn" aria-label="새로고침" title="새로고침">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
-          </button>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="조회 기간">
+          <button class="seg-btn" type="button" data-days="0" aria-pressed="true">전체</button>
+          <button class="seg-btn" type="button" data-days="7" aria-pressed="false">7일</button>
+          <button class="seg-btn" type="button" data-days="30" aria-pressed="false">30일</button>
         </div>
-        <span class="live-pill" id="livePill"><i class="live-dot"></i>실시간</span>
+        <button class="ghost-btn" type="button" id="copyBtn" aria-label="요약 복사">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span class="btn-text">요약 복사</span>
+        </button>
+        <button class="ghost-btn" type="button" id="csvBtn" aria-label="CSV 다운로드">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+          <span class="btn-text">CSV</span>
+        </button>
+        <button class="ghost-btn primary" type="button" id="refreshBtn" aria-label="새로고침">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+          <span class="btn-text">새로고침</span>
+        </button>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="page-head">
-      <div>
-        <h1>운영 개요</h1>
-        <p>팀·선수의 일지, 피드백, 알림 현황을 한눈에</p>
-      </div>
-      <span class="period-pill" id="periodPill">전체 기간</span>
-    </div>
-
     <!-- Skeleton -->
     <div id="skeleton">
-      <div class="kpi-row">
-        <div class="sk-card"><div class="sk" style="width:40px;height:40px;border-radius:50%"></div><div class="sk" style="width:40%;height:30px;margin-top:16px"></div><div class="sk" style="width:70%;height:11px;margin-top:12px"></div></div>
-        <div class="sk-card"><div class="sk" style="width:40px;height:40px;border-radius:50%"></div><div class="sk" style="width:40%;height:30px;margin-top:16px"></div><div class="sk" style="width:70%;height:11px;margin-top:12px"></div></div>
-        <div class="sk-card"><div class="sk" style="width:40px;height:40px;border-radius:50%"></div><div class="sk" style="width:40%;height:30px;margin-top:16px"></div><div class="sk" style="width:70%;height:11px;margin-top:12px"></div></div>
+      <div class="kpi-strip">
+        <div class="sk-card"><div class="sk" style="width:48%;height:11px"></div><div class="sk" style="width:64%;height:28px;margin-top:14px"></div></div>
+        <div class="sk-card"><div class="sk" style="width:48%;height:11px"></div><div class="sk" style="width:64%;height:28px;margin-top:14px"></div></div>
+        <div class="sk-card"><div class="sk" style="width:48%;height:11px"></div><div class="sk" style="width:64%;height:28px;margin-top:14px"></div></div>
+        <div class="sk-card"><div class="sk" style="width:48%;height:11px"></div><div class="sk" style="width:64%;height:28px;margin-top:14px"></div></div>
+        <div class="sk-card"><div class="sk" style="width:48%;height:11px"></div><div class="sk" style="width:64%;height:28px;margin-top:14px"></div></div>
+        <div class="sk-card"><div class="sk" style="width:48%;height:11px"></div><div class="sk" style="width:64%;height:28px;margin-top:14px"></div></div>
       </div>
-      <div class="viz-row">
-        <div class="sk-card" style="height:300px"><div class="sk" style="width:42%;height:16px"></div><div class="sk" style="height:210px;margin-top:18px;border-radius:16px"></div></div>
-        <div class="sk-card" style="height:300px"><div class="sk" style="width:42%;height:16px"></div><div class="sk" style="height:210px;margin-top:18px;border-radius:16px"></div></div>
-        <div class="sk-card" style="height:300px"><div class="sk" style="width:42%;height:16px"></div><div class="sk" style="height:210px;margin-top:18px;border-radius:16px"></div></div>
-      </div>
-      <div class="aux-row">
-        <div class="sk-card" style="height:260px"><div class="sk" style="width:36%;height:16px"></div><div class="sk" style="height:180px;margin-top:18px;border-radius:16px"></div></div>
-        <div class="sk-card" style="height:260px"><div class="sk" style="width:46%;height:16px"></div><div class="sk" style="height:180px;margin-top:18px;border-radius:16px"></div></div>
+      <div class="skeleton-grid">
+        <div class="sk-card" style="grid-column:span 7"><div class="sk" style="width:40%;height:16px"></div><div class="sk" style="height:220px;margin-top:18px;border-radius:12px"></div></div>
+        <div class="sk-card" style="grid-column:span 5"><div class="sk" style="width:50%;height:16px"></div><div class="sk" style="height:220px;margin-top:18px;border-radius:12px"></div></div>
+        <div class="sk-card" style="grid-column:span 12"><div class="sk" style="width:32%;height:16px"></div><div class="sk" style="height:170px;margin-top:18px;border-radius:12px"></div></div>
       </div>
     </div>
 
     <div class="state-card" id="stateCard" hidden></div>
 
     <div id="content" hidden>
-      <!-- Row 1: KPI -->
-      <section class="kpi-row" id="kpiRow" aria-label="핵심 지표"></section>
+      <!-- KPI strip -->
+      <section class="kpi-strip" id="kpiStrip" aria-label="핵심 지표"></section>
 
-      <!-- Row 2: Signature visualizations -->
-      <section class="viz-row">
-        <!-- Journey bars -->
-        <article class="card viz-card">
+      <div class="bento">
+        <!-- 1. Hourly -->
+        <section class="card c7">
           <div class="card-head">
             <div class="card-title-wrap">
-              <h2 class="card-title">선수 여정 진행률</h2>
-              <p class="card-sub">활성화 · 응답률 · 홈 추가</p>
-            </div>
-          </div>
-          <div class="journey-top">
-            <div>
-              <div class="jb-num" id="journeyBig">–</div>
-              <div class="jb-label" id="journeyBigLabel">선수 활성화율</div>
-            </div>
-            <ul class="journey-legend" id="journeyLegend"></ul>
-          </div>
-          <div class="journey-bars" id="journeyBars" role="img" aria-label="선수 여정 3단계 진행률"></div>
-        </article>
-
-        <!-- Project status donut -->
-        <article class="card viz-card">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <h2 class="card-title">접속 환경 &amp; 알림 상태</h2>
-              <p class="card-sub" id="donutSub"></p>
-            </div>
-            <span class="soft-pill">3분류</span>
-          </div>
-          <div class="donut-wrap">
-            <div id="donutSvg"></div>
-            <div class="donut-center"><b id="donutTotal">–</b><span>집계 인원</span></div>
-          </div>
-          <div class="prog-list" id="donutBars"></div>
-          <p class="mini-note" id="donutNote"></p>
-        </article>
-
-        <!-- Productivity trend -->
-        <article class="card viz-card">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <h2 class="card-title">활동 추이</h2>
-              <p class="card-sub" id="trendSub"></p>
-            </div>
-            <div class="mini-seg" id="trendMode" role="group" aria-label="추이 기준">
-              <button type="button" data-mode="hour" aria-pressed="true">시간대</button>
-              <button type="button" data-mode="day" aria-pressed="false">7일</button>
-            </div>
-          </div>
-          <div class="trend-legend">
-            <span><i class="dot blue"></i>일지 작성</span>
-            <span><i class="dot pink"></i>코치 피드백</span>
-          </div>
-          <div class="trend-chart" id="trendChart" role="img" aria-label="일지 작성과 코치 피드백 추이 곡선 차트"></div>
-          <div class="trend-stats">
-            <div>
-              <div class="ts-k">피크 시간대</div>
-              <div class="ts-v" id="trendPeak">–</div>
-            </div>
-            <div>
-              <div class="ts-k">평균 응답</div>
-              <div class="ts-v" id="trendResp">–</div>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <!-- Row 3: Hourly bars + 7 day -->
-      <section class="aux-row">
-        <article class="card">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <h2 class="card-title">시간대별 활동 패턴 <span style="font-weight:600;color:var(--muted);font-size:11.5px">KST 0~23시</span></h2>
+              <div class="eyebrow">Activity pattern</div>
+              <h2 class="card-title">시간대별 활동 패턴 <span style="font-weight:600;color:var(--muted);font-size:12px">KST 0~23시</span></h2>
               <p class="card-sub" id="hourlySub"></p>
             </div>
             <div class="legend">
               <span><i class="dot blue"></i>일지 작성 <b id="hourlyEntN">0</b></span>
-              <span><i class="dot pink"></i>코치 피드백 <b id="hourlyFbN">0</b></span>
+              <span><i class="dot amber"></i>코치 피드백 <b id="hourlyFbN">0</b></span>
             </div>
           </div>
-          <div class="chart-box">
-            <div id="hourlyChart" role="img" aria-label="시간대별 일지 작성 및 코치 피드백 막대 차트"></div>
-            <div class="chart-note" id="hourlyNote"></div>
+          <div class="card-body hourly-grid">
+            <div class="chart-box">
+              <div id="hourlyChart" role="img" aria-label="시간대별 일지 작성 및 코치 피드백 막대 차트"></div>
+              <div class="chart-note" id="hourlyNote"></div>
+            </div>
+            <aside class="mini-side">
+              <div class="mini-title">최근 7일 추이</div>
+              <div class="mini-sub" id="miniSub">가입 / 일지 / 피드백</div>
+              <div class="spark" id="miniSpark" aria-hidden="true"></div>
+              <table class="mini-table" id="miniTable"></table>
+              <div class="mini-foot" id="miniFoot"></div>
+            </aside>
           </div>
-        </article>
+        </section>
 
-        <article class="card">
-          <div class="mini-title">최근 7일 추이</div>
-          <div class="mini-sub" id="miniSub">가입 / 일지 / 피드백</div>
-          <div class="spark" id="miniSpark" aria-hidden="true"></div>
-          <table class="mini-table" id="miniTable"></table>
-          <div class="mini-foot" id="miniFoot"></div>
-        </article>
-      </section>
-
-      <!-- Row 4: Quality + Positions -->
-      <section class="main-row">
-        <article class="card">
+        <!-- 2. Response speed -->
+        <section class="card c5">
           <div class="card-head">
             <div class="card-title-wrap">
-              <h2 class="card-title">일지 품질 &amp; 선수 컨디션</h2>
+              <div class="eyebrow">Response time</div>
+              <h2 class="card-title">코치 피드백 응답 속도</h2>
+              <p class="card-sub" id="responseSub">일지 작성 → 첫 피드백까지 경과 시간</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="stat-tiles" id="respTiles"></div>
+            <div class="hbar-list" id="respBuckets"></div>
+            <div class="card-foot" id="respFoot"></div>
+          </div>
+        </section>
+
+        <!-- 3. Quality -->
+        <section class="card c7">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="eyebrow">Journal quality</div>
+              <h2 class="card-title">일지 품질 &amp; 컨디션</h2>
               <p class="card-sub" id="qualitySub"></p>
             </div>
           </div>
-          <div style="margin-top:16px">
-            <div class="block-head">
-              <div class="block-label">항목별 작성률</div>
-              <div class="block-count" id="fillCount"></div>
-            </div>
-            <div class="fill-list" id="fillList"></div>
-            <div class="fill-note" id="fillNote"></div>
+          <div class="card-body">
             <div class="quality-grid">
               <div>
-                <div class="block-label">선수 컨디션 분포 <span id="condAvg"></span></div>
-                <div class="cond-chart" id="condChart" role="img" aria-label="컨디션 1~5점 분포 차트"></div>
+                <div class="block-label">선수 컨디션 분포 (직접 체크 · 1~5점) <span id="condAvg"></span></div>
+                <div id="condChart" role="img" aria-label="컨디션 1~5점 분포 차트"></div>
+                <div class="block-label" style="margin-top:14px">항목별 작성률 <span id="fillCount"></span></div>
+                <div class="empty-rows" id="emptyRows"></div>
+                <div class="env-note" id="fillNote"></div>
               </div>
               <div>
                 <div class="block-label">4대 역량 자가평가 <span id="skillsN"></span></div>
                 <div id="skillBars"></div>
                 <div class="meta-grid" id="qualityMeta"></div>
-                <div class="tag-wrap">
-                  <div class="block-label" style="margin-bottom:7px">집중 포인트 태그</div>
-                  <div class="tag-chips" id="tagChips"></div>
-                </div>
+                <div class="tag-chips" id="tagChips"></div>
               </div>
             </div>
           </div>
-        </article>
+        </section>
 
-        <article class="card">
+        <!-- 4. Positions -->
+        <section class="card c5">
           <div class="card-head">
             <div class="card-title-wrap">
-              <h2 class="card-title">포지션 분포</h2>
+              <div class="eyebrow">Positions</div>
+              <h2 class="card-title">선수 포지션 분포 및 활성화</h2>
               <p class="card-sub" id="positionSub"></p>
             </div>
           </div>
-          <div class="pos-grid" id="posGrid"></div>
-          <div class="card-foot" id="posFoot"></div>
-        </article>
-      </section>
+          <div class="card-body">
+            <div class="pos-grid" id="posGrid"></div>
+            <div class="card-foot" id="posFoot"></div>
+          </div>
+        </section>
 
-      <!-- Row 5: Response speed -->
-      <section class="card full">
-        <div class="card-head">
-          <div class="card-title-wrap">
-            <h2 class="card-title">코치 피드백 응답 속도</h2>
-            <p class="card-sub" id="responseSub"></p>
-          </div>
-        </div>
-        <div class="response-grid">
-          <div>
-            <div class="stat-tiles" id="respTiles"></div>
-            <div class="card-foot" id="respFoot"></div>
-          </div>
-          <div>
-            <div class="block-label">응답 시간 구간별 분포 <span>일지 작성 → 첫 피드백</span></div>
-            <div class="hbar-list" id="respBuckets"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Row 6: Env x Push -->
-      <section class="card full">
-        <div class="card-head">
-          <div class="card-title-wrap">
-            <h2 class="card-title">알림 × 접속 환경 교차 분석</h2>
-            <p class="card-sub" id="envSub"></p>
-          </div>
-        </div>
-        <div class="env-grid">
-          <div>
-            <div class="split-bar" id="splitBar" role="img" aria-label="홈 화면 추가와 웹 브라우저 비율"></div>
-            <div class="split-legend" id="splitLegend"></div>
-            <div class="matrix-wrap">
-              <table class="matrix" id="envMatrix"></table>
+        <!-- 5. Env × Push -->
+        <section class="card c12">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="eyebrow">Notification &amp; environment</div>
+              <h2 class="card-title">알림 × 접속 환경 교차 분석</h2>
+              <p class="card-sub" id="envSub"></p>
             </div>
-            <div class="env-note" id="envNote"></div>
           </div>
-          <div>
-            <div class="env-side-title">역할별 알림 구독률</div>
-            <div id="rolePush"></div>
-            <div class="env-side-title mt">접속 상태 <span>user_client_env.push_state</span></div>
-            <div class="chips" id="pushStateChips"></div>
-            <div class="env-note" id="pushStateHint"></div>
-            <div class="env-note" id="pushStateNote"></div>
-            <div class="env-note" id="deviceNote"></div>
+          <div class="card-body env-grid">
+            <div>
+              <div class="split-bar" id="splitBar" role="img" aria-label="홈 화면 추가와 웹 브라우저 비율"></div>
+              <div class="split-legend" id="splitLegend"></div>
+              <div class="matrix-wrap">
+                <table class="matrix" id="envMatrix"></table>
+              </div>
+              <div class="env-note" id="envNote"></div>
+            </div>
+            <div>
+              <div class="env-side-title">역할별 알림 구독률</div>
+              <div id="rolePush"></div>
+              <div class="env-side-title mt">접속 상태 <span style="font-weight:600;color:var(--muted);font-size:10.5px">user_client_env.push_state</span></div>
+              <div class="chips" id="pushStateChips"></div>
+              <div class="env-note" id="pushStateNote"></div>
+              <div class="env-note" id="pushStateHint"></div>
+              <div class="env-note" id="deviceNote" style="margin-top:10px"></div>
+            </div>
           </div>
-        </div>
-        <div class="pushlog-strip">
-          <div class="pushlog-head">
-            <b>최근 24시간 푸시 로그 <span style="color:var(--muted);font-weight:600;font-size:11px">private.push_log</span></b>
-            <span id="pushlogTotal"></span>
+          <div class="pushlog-strip">
+            <div class="pushlog-head">
+              <b>최근 24시간 푸시 로그 <span style="color:var(--muted);font-weight:600;font-size:11px">private.push_log</span></b>
+              <span id="pushlogTotal"></span>
+            </div>
+            <div class="pushlog-grid" id="pushlogGrid"></div>
           </div>
-          <div class="pushlog-grid" id="pushlogGrid"></div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Row 7: Teams -->
-      <section class="card full">
-        <div class="card-head">
-          <div class="card-title-wrap">
-            <h2 class="card-title">팀별 퍼널 · 활성도</h2>
-            <p class="card-sub" id="teamSub"></p>
+        <!-- 6. Teams -->
+        <section class="card c12">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="eyebrow">Team funnel</div>
+              <h2 class="card-title">팀별 퍼널 · 활성도</h2>
+              <p class="card-sub" id="teamSub"></p>
+            </div>
+            <div class="team-tools" id="sortToggle" role="group" aria-label="팀 정렬">
+              <button type="button" data-sort="default" aria-pressed="true">기본</button>
+              <button type="button" data-sort="players" aria-pressed="false">선수 순</button>
+              <button type="button" data-sort="entries" aria-pressed="false">일지 순</button>
+              <button type="button" data-sort="activation" aria-pressed="false">활성화율 순</button>
+            </div>
           </div>
-          <div class="sort-pill" id="sortToggle" role="group" aria-label="팀 정렬">
-            <button type="button" data-sort="default" aria-pressed="true">기본</button>
-            <button type="button" data-sort="players" aria-pressed="false">선수 순</button>
-            <button type="button" data-sort="entries" aria-pressed="false">일지 순</button>
-            <button type="button" data-sort="activation" aria-pressed="false">활성화율 순</button>
+          <div class="table-scroll">
+            <table class="teams" id="teamTable"></table>
           </div>
-        </div>
-        <div class="table-scroll">
-          <table class="teams" id="teamTable"></table>
-        </div>
-        <div class="team-foot" id="teamFoot"></div>
-      </section>
+          <div class="team-foot" id="teamFoot"></div>
+        </section>
 
-      <!-- Row 8: Insights -->
-      <section class="card full">
-        <div class="card-head">
-          <div class="card-title-wrap">
-            <h2 class="card-title">자동 생성 데이터 인사이트 3</h2>
-            <p class="card-sub">지금 실시간 수치로 바로 결정할 수 있는 것</p>
+        <!-- 7. Insights -->
+        <section class="card c12">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="eyebrow">Auto insights</div>
+              <h2 class="card-title">자동 생성 데이터 인사이트 3</h2>
+              <p class="card-sub">지금 실시간 수치로 바로 결정할 수 있는 것</p>
+            </div>
           </div>
-        </div>
-        <div class="insight-grid" id="insightGrid"></div>
-      </section>
+          <div class="card-body">
+            <div class="insight-grid" id="insightGrid"></div>
+          </div>
+        </section>
+      </div>
 
       <p class="footnote" id="footStamp"></p>
     </div>
@@ -896,27 +604,17 @@
       const key = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
       const nf = new Intl.NumberFormat("ko-KR");
       const POS_NAMES = { MF: "미드필더", DF: "수비수", FW: "공격수", GK: "골키퍼" };
-      const POS_COLOR = { MF: "blue", DF: "green", FW: "pink", GK: "violet" };
       const FIELD_LABELS = [
-        ["todayTraining", "오늘 훈련", "green"],
-        ["receivedFeedback", "받은 피드백", "blue"],
-        ["myThought", "수행 소감", "pink"],
-        ["selfFeedback", "개선 목표", "mix"]
+        ["todayTraining", "오늘 훈련"],
+        ["receivedFeedback", "받은 피드백"],
+        ["myThought", "수행 소감"],
+        ["selfFeedback", "개선 목표"]
       ];
-      const PUSH_STATE_LABEL = {
-        on: "알림 켜짐",
-        install: "홈 추가 필요 (iOS)",
-        none: "미설정",
-        off: "알림 끔",
-        denied: "알림 차단"
-      };
+      const STATUS_LABEL = { alert: "주의", pending: "대기", healthy: "정상" };
+      const PUSH_STATE_LABEL = { on: "알림 켜짐", install: "홈 추가 필요 (iOS)", none: "미설정", off: "알림 끔", denied: "알림 차단" };
 
       let currentDays = 0;
       let currentSort = "default";
-      let trendMode = "hour";
-      let trendSelHour = null;
-      let trendSelDay = null;
-      let trendGeom = null;
       let data = null;
       let loading = false;
       let pendingReload = false;
@@ -930,7 +628,6 @@
         return Number.isFinite(n) ? n : (fallback === undefined ? 0 : fallback);
       }
       function nfNum(v) { return nf.format(Math.round(num(v))); }
-      function clampNum(v, a, b) { return Math.max(a, Math.min(b, v)); }
       function dec(v, d) {
         const n = Number(v);
         if (!Number.isFinite(n)) return "–";
@@ -981,16 +678,6 @@
         const top = Math.ceil(m / pow) * pow;
         return { top: top, mid: top / 2 };
       }
-      function estTextWidth(s, fs) {
-        let w = 0;
-        for (const ch of String(s)) {
-          const c = ch.codePointAt(0);
-          if (c > 0x2E80) w += fs;
-          else if (ch === " ") w += fs * 0.28;
-          else w += fs * 0.58;
-        }
-        return w;
-      }
       function showError(title, desc) {
         el("skeleton").hidden = true;
         el("content").hidden = true;
@@ -1005,340 +692,42 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
       }
+
+      /* ================================================================
+         KPI strip
+         ================================================================ */
+      function renderKpis(d) {
+        const t = d.totals || {};
+        const e = d.env_push_cross || {};
+        const ep = (e.role_push || []).find((r) => r.role === "player") || {};
+        const epc = (e.role_push || []).find((r) => r.role === "coach") || {};
+        const fbGood = num(t.feedback_rate) >= 90;
+        const actGood = num(t.activation_rate) >= 80;
+        const cards = [
+          { label: "실사용자 팀", num: nfNum(t.teams), unit: "팀", sub: "테스트 팀 3곳 제외", badge: "실시간", tone: "blue" },
+          { label: "코치", num: nfNum(t.coaches), unit: "명", sub: "알림 ON " + nfNum(t.push_coaches) + "명 · 활성 코치", badge: pctText(epc.rate_pct || 0) + " 알림", tone: "green" },
+          { label: "선수", num: nfNum(t.players), unit: "명", sub: "일지 작성 " + nfNum(t.activated_players) + "명 · 등록 선수", badge: pctText(t.activation_rate) + " 활성", tone: "blue" },
+          { label: "일지", num: nfNum(t.entries), unit: "건", sub: (num(d.days) > 0 ? "최근 " + num(d.days) + "일 · " : "1인당 ") + (num(d.days) > 0 ? "작성 " + nfNum(t.joined_today) + "명 가입" : numberOrDash(t.avg_entries_per_player) + "건"), badge: "작성 선수당 " + numberOrDash(d.entries_per_active_player) + "건", tone: "gray" },
+          { label: "피드백 응답률", num: pctText(t.feedback_rate), unit: "", sub: "평균 응답 " + hoursText(t.avg_response_hours) + "h · " + nfNum(t.feedback) + "건", badge: fbGood ? "루프 가동" : "확인 필요", tone: fbGood ? "green" : "amber" },
+          { label: "활성화율", num: pctText(t.activation_rate), unit: "", sub: nfNum(t.activated_players) + "/" + nfNum(t.players) + "명 · WAU " + pctText(t.wau_rate), badge: actGood ? "양호" : "확인 필요", tone: actGood ? "green" : "amber" }
+        ];
+        el("kpiStrip").innerHTML = cards.map((c) =>
+          '<article class="kpi">' +
+            '<div class="kpi-top"><span class="kpi-label">' + escapeHtml(c.label) + '</span>' +
+            '<span class="badge ' + c.tone + '">' + escapeHtml(c.badge) + '</span></div>' +
+            '<div class="kpi-value"><span class="kpi-num">' + escapeHtml(c.num) + '</span>' +
+            (c.unit ? '<span class="kpi-unit">' + escapeHtml(c.unit) + '</span>' : '') + '</div>' +
+            '<div class="kpi-sub">' + escapeHtml(c.sub) + '</div>' +
+          '</article>'
+        ).join("");
+      }
       function numberOrDash(v) {
         if (v === null || v === undefined || v === "") return "–";
         return escapeHtml(String(Math.round(num(v) * 100) / 100));
       }
 
       /* ================================================================
-         Row 1: KPI cards
-         ================================================================ */
-      const ICONS = {
-        users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.4c2.7-.3 4.4 1.3 4.9 4.1"/></svg>',
-        journal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 5.5 18 10"/></svg>',
-        bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>',
-        arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
-      };
-      function renderKpis(d) {
-        const t = d.totals || {};
-        const ce = d.client_env || {};
-        const de = Array.isArray(d.daily_entries) ? d.daily_entries : [];
-        const last7Ent = de.slice(-7).reduce((a, r) => a + num(r.entries), 0);
-        const pushUsers = num(t.push_players) + num(t.push_coaches);
-        const fbGood = num(t.feedback_rate) >= 90;
-        const cards = [
-          {
-            tone: "green", icon: ICONS.users,
-            name: "전체 사용자 · 활성 선수",
-            val: nfNum(t.players), unit: "명",
-            delta: "+" + nfNum(t.joined_today) + " 오늘",
-            desc: "활성 팀 " + nfNum(t.teams) + " · 코치 " + nfNum(t.coaches) + "명",
-            pill: "활성화 " + pctText(t.activation_rate)
-          },
-          {
-            tone: "blue", icon: ICONS.journal,
-            name: "일지 · 피드백",
-            val: nfNum(t.entries), unit: "건",
-            delta: "+" + nfNum(last7Ent) + " 최근 7일",
-            desc: "피드백 응답률 " + pctText(t.feedback_rate) + " · 평균 " + hoursText(t.avg_response_hours) + "h",
-            pill: fbGood ? "루프 가동" : "확인 필요"
-          },
-          {
-            tone: "pink", icon: ICONS.bell,
-            name: "알림 구독",
-            val: nfNum(pushUsers), unit: "명",
-            delta: "+" + nfNum(ce.standalone_users) + " 홈 추가",
-            desc: "선수 " + nfNum(t.push_players) + "명 · 코치 " + nfNum(t.push_coaches) + "명",
-            pill: "홈 추가 " + nfNum(ce.standalone_users) + "명"
-          }
-        ];
-        el("kpiRow").innerHTML = cards.map((c) =>
-          '<article class="kpi-card">' +
-            '<div class="kpi-top">' +
-              '<div class="kpi-id">' +
-                '<span class="badge-ic ' + c.tone + '" aria-hidden="true">' + c.icon + '</span>' +
-                '<div class="kpi-name">' + escapeHtml(c.name) + '</div>' +
-              '</div>' +
-              '<span class="kpi-arrow" aria-hidden="true">' + ICONS.arrow + '</span>' +
-            '</div>' +
-            '<div class="kpi-mid">' +
-              '<div class="kpi-num">' + escapeHtml(c.val) + '<span class="unit">' + escapeHtml(c.unit) + '</span></div>' +
-              '<span class="kpi-delta ' + c.tone + '">' + escapeHtml(c.delta) + '</span>' +
-            '</div>' +
-            '<div class="kpi-foot">' +
-              '<span class="kpi-desc">' + escapeHtml(c.desc) + '</span>' +
-              '<span class="kpi-pill">' + escapeHtml(c.pill) + '</span>' +
-            '</div>' +
-          '</article>'
-        ).join("");
-      }
-
-      /* ================================================================
-         Row 2A: Journey bars (Task Progress style)
-         ================================================================ */
-      function renderJourney(d) {
-        const t = d.totals || {};
-        const ce = d.client_env || {};
-        const act = clampNum(num(t.activation_rate), 0, 100);
-        const resp = clampNum(num(t.feedback_rate), 0, 100);
-        const home = clampNum(num(ce.standalone_rate), 0, 100);
-        const items = [
-          { tone: "pink", label: "활성화율", pct: act, tag: "활성화 " + pctText(act) },
-          { tone: "blue", label: "응답률", pct: resp, tag: "응답률 " + pctText(resp) },
-          { tone: "green", label: "홈 추가", pct: home, tag: "홈 추가 " + pctText(home) }
-        ];
-        el("journeyBig").textContent = pctText(act);
-        el("journeyBigLabel").textContent = "선수 활성화율";
-        el("journeyLegend").innerHTML = items.map((it) =>
-          '<li><i class="dot ' + it.tone + '"></i><div>' + escapeHtml(it.label) + '<b>' + pctText(it.pct) + '</b></div></li>'
-        ).join("");
-        el("journeyBars").setAttribute("aria-label",
-          "활성화율 " + pctText(act) + ", 응답률 " + pctText(resp) + ", 홈 추가 " + pctText(home));
-        el("journeyBars").innerHTML = items.map((it) => {
-          const h = Math.round(16 + (it.pct / 100) * 156);
-          return '<div class="jbar ' + it.tone + '" style="height:' + h + 'px">' +
-            '<span class="jbar-tag">' + escapeHtml(it.tag) + '</span>' +
-            '<i class="jbar-shine"></i>' +
-          '</div>';
-        }).join("");
-      }
-
-      /* ================================================================
-         Row 2B: Donut (Project Status style)
-         ================================================================ */
-      function renderDonut(d) {
-        const e = d.env_push_cross || {};
-        const ce = d.client_env || {};
-        const m = Array.isArray(e.matrix) ? e.matrix : [];
-        const st = m.filter((x) => x.install_mode === "standalone");
-        const bw = m.filter((x) => x.install_mode === "browser");
-        const stUsers = st.reduce((a, x) => a + num(x.users), 0);
-        const stOn = st.reduce((a, x) => a + num(x.push_on), 0);
-        const stOff = Math.max(0, stUsers - stOn);
-        const bwUsers = bw.reduce((a, x) => a + num(x.users), 0);
-        let total = stUsers + bwUsers;
-        if (total === 0) total = num(e.env_total || ce.tracked_users);
-        const segs = [
-          { tone: "green", label: "홈 추가 · 알림 ON", n: stOn },
-          { tone: "pink", label: "홈 추가 · 알림 OFF", n: stOff },
-          { tone: "blue", label: "웹 브라우저", n: bwUsers }
-        ];
-        el("donutTotal").textContent = nfNum(total);
-        el("donutSub").textContent = "접속 환경 기록 " + nfNum(total) + "명 기준";
-
-        const R = 70;
-        const C = 2 * Math.PI * R;
-        const gap = 7;
-        let offset = 0;
-        let svg = '<svg viewBox="0 0 200 200" role="presentation"><defs>' +
-          '<linearGradient id="dgGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D45A"/><stop offset="1" stop-color="#0EA842"/></linearGradient>' +
-          '<linearGradient id="dgPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5DA2"/><stop offset="1" stop-color="#EC2678"/></linearGradient>' +
-          '<linearGradient id="dgBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A8FFF"/><stop offset="1" stop-color="#1D63ED"/></linearGradient>' +
-          '</defs>' +
-          '<circle cx="100" cy="100" r="' + R + '" fill="none" stroke="#F0F2F5" stroke-width="18"/>';
-        if (total > 0) {
-          segs.forEach((s) => {
-            if (s.n <= 0) return;
-            const raw = (s.n / total) * C;
-            const len = Math.max(0.001, raw - gap);
-            const grad = s.tone.charAt(0).toUpperCase() + s.tone.slice(1);
-            svg += '<circle cx="100" cy="100" r="' + R + '" fill="none" stroke="url(#dg' + grad + ')" stroke-width="18" stroke-linecap="round" stroke-dasharray="' + len.toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 100 100)"/>';
-            offset += raw;
-          });
-        }
-        svg += '</svg>';
-        el("donutSvg").innerHTML = svg;
-
-        el("donutBars").innerHTML = segs.map((s) => {
-          const pct = total > 0 ? (s.n / total) * 100 : 0;
-          return '<div class="prog-row">' +
-            '<div class="prog-head"><span class="prog-name"><i class="dot ' + s.tone + '"></i>' + escapeHtml(s.label) + '</span>' +
-            '<span class="prog-val"><b>' + nfNum(s.n) + '</b> / ' + nfNum(total) + '</span></div>' +
-            '<div class="prog-track"><i class="' + s.tone + '" style="width:' + pct.toFixed(1) + '%"></i></div>' +
-          '</div>';
-        }).join("");
-        const untracked = e.untracked || {};
-        el("donutNote").textContent = "v45 이후 접속환경 기록 " + nfNum(total) + "명 기준 · 미기록 " +
-          nfNum(untracked.total) + "명(선수 " + nfNum(untracked.players) + " · 코치 " + nfNum(untracked.coaches) + ")";
-      }
-
-      /* ================================================================
-         Row 2C: Smooth dual curve trend (Productivity Trend style)
-         ================================================================ */
-      function smoothPath(pts, minY, maxY) {
-        if (!pts.length) return "";
-        if (pts.length === 1) return "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
-        const cy = (y) => clampNum(y, minY, maxY);
-        let d = "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
-        for (let i = 0; i < pts.length - 1; i++) {
-          const p0 = pts[i - 1] || pts[i];
-          const p1 = pts[i];
-          const p2 = pts[i + 1];
-          const p3 = pts[i + 2] || p2;
-          const t = 0.18;
-          const c1x = p1[0] + (p2[0] - p0[0]) * t;
-          const c1y = cy(p1[1] + (p2[1] - p0[1]) * t);
-          const c2x = p2[0] - (p3[0] - p1[0]) * t;
-          const c2y = cy(p2[1] - (p3[1] - p1[1]) * t);
-          d += " C" + c1x.toFixed(1) + "," + c1y.toFixed(1) + " " + c2x.toFixed(1) + "," + c2y.toFixed(1) + " " + p2[0].toFixed(1) + "," + p2[1].toFixed(1);
-        }
-        return d;
-      }
-
-      function trendSeries(d) {
-        if (trendMode === "day") {
-          const signMap = {}, entMap = {}, fbMap = {};
-          (Array.isArray(d.daily_signups) ? d.daily_signups : []).forEach((r) => { signMap[r.day] = num(r.new_total); });
-          (Array.isArray(d.daily_entries) ? d.daily_entries : []).forEach((r) => { entMap[r.day] = num(r.entries); });
-          (Array.isArray(d.daily_feedback) ? d.daily_feedback : []).forEach((r) => { fbMap[r.day] = num(r.feedback); });
-          const allDays = Array.from(new Set([].concat(Object.keys(signMap), Object.keys(entMap), Object.keys(fbMap)))).sort();
-          const days = allDays.slice(-7);
-          return {
-            n: days.length,
-            ent: days.map((day) => entMap[day] || 0),
-            fb: days.map((day) => fbMap[day] || 0),
-            tickIdx: days.map((_, i) => i),
-            xLabel: (i) => dayWeekday(days[i]),
-            tipLabel: (i) => shortDay(days[i]) + "(" + dayWeekday(days[i]) + ")"
-          };
-        }
-        const h = d.hourly || {};
-        const ent = Array.isArray(h.entries_by_hour) && h.entries_by_hour.length === 24 ? h.entries_by_hour.map((v) => num(v)) : new Array(24).fill(0);
-        const fb = Array.isArray(h.feedback_by_hour) && h.feedback_by_hour.length === 24 ? h.feedback_by_hour.map((v) => num(v)) : new Array(24).fill(0);
-        return {
-          n: 24,
-          ent: ent,
-          fb: fb,
-          tickIdx: [0, 4, 8, 12, 16, 20],
-          xLabel: (i) => String(i),
-          tipLabel: (i) => i + "시"
-        };
-      }
-
-      function renderTrend(d) {
-        const t = d.totals || {};
-        const h = d.hourly || {};
-        const ent = Array.isArray(h.entries_by_hour) && h.entries_by_hour.length === 24 ? h.entries_by_hour.map((v) => num(v)) : new Array(24).fill(0);
-        const peakE = ent.reduce((mi, v, i, arr) => (v > arr[mi] ? i : mi), 0);
-        el("trendSub").textContent = trendMode === "hour"
-          ? "0~23시 시간대별 추이 (KST) · 점을 눌러보세요"
-          : "최근 7일 일별 추이 · 점을 눌러보세요";
-        el("trendPeak").innerHTML = "피크 " + peakE + "시대<small>" + nfNum(ent[peakE]) + "건</small>";
-        el("trendResp").innerHTML = hoursText(t.avg_response_hours) + "h<small>응답률 " + pctText(t.feedback_rate) + "</small>";
-        drawTrend();
-      }
-
-      function drawTrend() {
-        const box = el("trendChart");
-        if (!box || !data) return;
-        const ser = trendSeries(data);
-        const n = ser.n;
-        if (!n) {
-          box.innerHTML = '<div class="empty-msg">표시할 추이 데이터가 없습니다</div>';
-          trendGeom = null;
-          return;
-        }
-        const ent = ser.ent, fb = ser.fb;
-        if (trendMode === "day") {
-          if (trendSelDay === null || trendSelDay < 0 || trendSelDay >= n) {
-            let best = n - 1;
-            for (let i = 0; i < n; i++) { if (ent[i] + fb[i] > 0) best = i; }
-            trendSelDay = best;
-          }
-        } else {
-          if (trendSelHour === null || trendSelHour < 0 || trendSelHour >= 24) {
-            trendSelHour = ent.reduce((mi, v, i, arr) => (v > arr[mi] ? i : mi), 0);
-          }
-        }
-        const sel = trendMode === "day" ? trendSelDay : trendSelHour;
-        const W = Math.max(240, Math.floor(box.clientWidth || 320));
-        const H = 190;
-        const padL = 10, padR = 10, padT = 34, padB = 30;
-        const cw = W - padL - padR;
-        const ch = H - padT - padB;
-        const maxVal = Math.max(1, ...ent, ...fb);
-        const top = maxVal <= 4 ? 4 : Math.ceil(maxVal / 4) * 4;
-        const xAt = (i) => padL + (n === 1 ? cw / 2 : (cw * i / (n - 1)));
-        const yAt = (v) => padT + ch - (v / top) * ch;
-        trendGeom = { padL: padL, cw: cw, n: n, W: W };
-
-        let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="presentation">';
-        // dotted grid
-        [0, .5, 1].forEach((f) => {
-          const yy = padT + ch - f * ch;
-          s += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="#E7EAF0" stroke-width="1" stroke-dasharray="2 5"/>';
-        });
-        // selected x line
-        const sx = xAt(sel);
-        s += '<line x1="' + sx.toFixed(1) + '" x2="' + sx.toFixed(1) + '" y1="' + (padT - 2) + '" y2="' + (padT + ch) + '" stroke="#D9DEE7" stroke-width="1" stroke-dasharray="3 4"/>';
-        // smooth curves
-        const ptsE = ent.map((v, i) => [xAt(i), yAt(v)]);
-        const ptsF = fb.map((v, i) => [xAt(i), yAt(v)]);
-        s += '<path d="' + smoothPath(ptsE, padT, padT + ch) + '" fill="none" stroke="#2F7BF6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
-        s += '<path d="' + smoothPath(ptsF, padT, padT + ch) + '" fill="none" stroke="#FF3F8F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
-        // selected dots
-        const dot = (v, color) => '<circle cx="' + sx.toFixed(1) + '" cy="' + yAt(v).toFixed(1) + '" r="4.6" fill="#fff" stroke="' + color + '" stroke-width="2.6"/>';
-        s += dot(fb[sel], "#FF3F8F");
-        s += dot(ent[sel], "#2F7BF6");
-        // floating black tooltip pill
-        const tipText = ser.tipLabel(sel) + " · 일지 " + nfNum(ent[sel]) + "건" + (fb[sel] > 0 ? " · 피드백 " + nfNum(fb[sel]) + "건" : "");
-        const tw = Math.min(W - 4, Math.max(64, estTextWidth(tipText, 10) + 22));
-        const topY = Math.min(yAt(ent[sel]), yAt(fb[sel]));
-        const pillX = clampNum(sx - tw / 2, 2, W - tw - 2);
-        const pillY = Math.max(2, topY - 30);
-        s += '<rect x="' + pillX.toFixed(1) + '" y="' + pillY.toFixed(1) + '" width="' + tw.toFixed(1) + '" height="22" rx="11" fill="#111318"/>';
-        s += '<text x="' + (pillX + tw / 2).toFixed(1) + '" y="' + (pillY + 14.5).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">' + escapeHtml(tipText) + '</text>';
-        // x labels with selected pill highlight
-        let ticks = ser.tickIdx.slice();
-        if (ticks.indexOf(sel) === -1) {
-          let nearest = -1, nd = 1e9;
-          ticks.forEach((i, k) => { const dd = Math.abs(i - sel); if (dd < nd) { nd = dd; nearest = k; } });
-          if (nearest >= 0) ticks.splice(nearest, 1);
-          ticks.push(sel);
-          ticks.sort((a, b) => a - b);
-        }
-        ticks.forEach((i) => {
-          const x = xAt(i);
-          if (i === sel) {
-            const lbl = ser.xLabel(i);
-            const pw = Math.max(24, estTextWidth(lbl, 10) + 14);
-            const px = clampNum(x - pw / 2, 1, W - pw - 1);
-            s += '<rect x="' + px.toFixed(1) + '" y="' + (H - 23) + '" width="' + pw.toFixed(1) + '" height="19" rx="9.5" fill="#fff" stroke="#111318" stroke-width="1.4"/>';
-            s += '<text x="' + x.toFixed(1) + '" y="' + (H - 9.5) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#111318">' + escapeHtml(lbl) + '</text>';
-          } else {
-            s += '<text x="' + x.toFixed(1) + '" y="' + (H - 9.5) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#9AA1AE">' + escapeHtml(ser.xLabel(i)) + '</text>';
-          }
-        });
-        if (!ent.some((v) => v > 0) && !fb.some((v) => v > 0)) {
-          s += '<text x="' + (W / 2) + '" y="' + (padT + ch / 2) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#9AA1AE">이 기간에 기록된 활동이 없습니다</text>';
-        }
-        s += '</svg>';
-        box.innerHTML = s;
-      }
-
-      function bindTrendPointer() {
-        const box = el("trendChart");
-        const onMove = (ev) => {
-          if (!data || !trendGeom) return;
-          const svg = box.querySelector("svg");
-          if (!svg) return;
-          const rect = svg.getBoundingClientRect();
-          if (!rect.width) return;
-          const x = ((ev.clientX - rect.left) / rect.width) * trendGeom.W;
-          let idx = trendGeom.n === 1 ? 0 : Math.round(((x - trendGeom.padL) / Math.max(1, trendGeom.cw)) * (trendGeom.n - 1));
-          idx = clampNum(idx, 0, trendGeom.n - 1);
-          if (trendMode === "day") {
-            if (trendSelDay !== idx) { trendSelDay = idx; drawTrend(); }
-          } else {
-            if (trendSelHour !== idx) { trendSelHour = idx; drawTrend(); }
-          }
-        };
-        box.addEventListener("pointermove", onMove);
-        box.addEventListener("click", onMove);
-      }
-
-      /* ================================================================
-         Row 3A: Hourly bars
+         1. Hourly activity
          ================================================================ */
       function drawHourly() {
         const box = el("hourlyChart");
@@ -1367,17 +756,17 @@
         // peak band 19:30 ~ 24:00
         const bandX1 = padL + slot * 19.5;
         const bandX2 = padL + cw;
-        s += '<rect x="' + bandX1.toFixed(1) + '" y="' + padT + '" width="' + Math.max(0, bandX2 - bandX1).toFixed(1) + '" height="' + ch + '" rx="8" fill="#2F7BF6" opacity="0.05"/>';
+        s += '<rect x="' + bandX1.toFixed(1) + '" y="' + padT + '" width="' + Math.max(0, bandX2 - bandX1).toFixed(1) + '" height="' + ch + '" rx="6" fill="#2563EB" opacity="0.05"/>';
         // grid
         [0, scale.mid, top].forEach((val) => {
           const yy = y(val);
-          s += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="' + (val === 0 ? '#DDE2EA' : '#EDF0F4') + '" stroke-width="1"' + (val === 0 ? '' : ' stroke-dasharray="2 4"') + '/>';
-          s += '<text x="' + (padL - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#9AA1AE" font-weight="600">' + val + '</text>';
+          s += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="' + (val === 0 ? '#DDE4EC' : '#EDF1F6') + '" stroke-width="1"/>';
+          s += '<text x="' + (padL - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#94A3B8" font-weight="600">' + val + '</text>';
         });
         // 17:00 reminder line
         const lineX = padL + slot * 17;
-        s += '<line x1="' + lineX.toFixed(1) + '" x2="' + lineX.toFixed(1) + '" y1="' + (padT - 2) + '" y2="' + (padT + ch) + '" stroke="#F04452" stroke-width="1.4" stroke-dasharray="4 3"/>';
-        s += '<text x="' + (lineX - 4).toFixed(1) + '" y="' + (padT - 9) + '" text-anchor="end" font-size="10" fill="#F04452" font-weight="700">17:00 리마인드</text>';
+        s += '<line x1="' + lineX.toFixed(1) + '" x2="' + lineX.toFixed(1) + '" y1="' + (padT - 2) + '" y2="' + (padT + ch) + '" stroke="#EF4444" stroke-width="1.4" stroke-dasharray="4 3"/>';
+        s += '<text x="' + (lineX - 4).toFixed(1) + '" y="' + (padT - 9) + '" text-anchor="end" font-size="10" fill="#EF4444" font-weight="700">17:00 리마인드</text>';
         // bars
         for (let hr = 0; hr < 24; hr++) {
           const x0 = cx(hr);
@@ -1385,23 +774,23 @@
           const showVal = !narrow || ev === maxVal || fv === maxVal;
           if (ev > 0) {
             const bh = Math.max(2, (ev / top) * ch);
-            s += '<rect x="' + (x0 - bw - 0.8).toFixed(1) + '" y="' + (padT + ch - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="#2F7BF6"/>';
-            if (showVal) s += '<text x="' + (x0 - bw / 2 - 0.8).toFixed(1) + '" y="' + (padT + ch - bh - 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#1D63ED">' + ev + '</text>';
+            s += '<rect x="' + (x0 - bw - 0.8).toFixed(1) + '" y="' + (padT + ch - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2.5" fill="#2563EB"/>';
+            if (showVal) s += '<text x="' + (x0 - bw / 2 - 0.8).toFixed(1) + '" y="' + (padT + ch - bh - 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">' + ev + '</text>';
           }
           if (fv > 0) {
             const bh = Math.max(2, (fv / top) * ch);
-            s += '<rect x="' + (x0 + 0.8).toFixed(1) + '" y="' + (padT + ch - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="#FF3F8F"/>';
-            if (showVal) s += '<text x="' + (x0 + bw / 2 + 0.8).toFixed(1) + '" y="' + (padT + ch - bh - 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#E62777">' + fv + '</text>';
+            s += '<rect x="' + (x0 + 0.8).toFixed(1) + '" y="' + (padT + ch - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2.5" fill="#F59E0B"/>';
+            if (showVal) s += '<text x="' + (x0 + bw / 2 + 0.8).toFixed(1) + '" y="' + (padT + ch - bh - 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">' + fv + '</text>';
           }
         }
         // x labels
         const every = narrow ? 6 : 3;
         for (let hr = 0; hr < 24; hr += every) {
-          s += '<text x="' + cx(hr).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="#9AA1AE" font-weight="600">' + hr + '</text>';
+          s += '<text x="' + cx(hr).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="#94A3B8" font-weight="600">' + hr + '</text>';
         }
-        s += '<text x="' + (W - padR) + '" y="' + (H - 8) + '" text-anchor="end" font-size="9" fill="#C3C9D4" font-weight="600">시 (KST)</text>';
+        s += '<text x="' + (W - padR) + '" y="' + (H - 8) + '" text-anchor="end" font-size="9" fill="#CBD5E1" font-weight="600">시 (KST)</text>';
         if (totalEnt === 0 && totalFb === 0) {
-          s += '<text x="' + (padL + cw / 2) + '" y="' + (padT + ch / 2) + '" text-anchor="middle" font-size="12" fill="#9AA1AE" font-weight="600">이 기간에 기록된 활동이 없습니다</text>';
+          s += '<text x="' + (padL + cw / 2) + '" y="' + (padT + ch / 2) + '" text-anchor="middle" font-size="12" fill="#94A3B8" font-weight="600">이 기간에 기록된 활동이 없습니다</text>';
         }
         s += '</svg>';
         box.innerHTML = s;
@@ -1426,9 +815,7 @@
           sub = "선택한 기간에 작성된 일지가 없습니다";
         }
         el("hourlySub").textContent = sub;
-        el("hourlyNote").textContent = totalEnt === 0
-          ? "※ 기간 내 활동 기록이 없습니다"
-          : "※ 17:00 리마인드(점선) 이후 작성 비중과 시간대별 작성·피드백 리듬을 실시간 집계합니다";
+        el("hourlyNote").textContent = totalEnt === 0 ? "※ 기간 내 활동 기록이 없습니다" : "※ 최근 7일 추이와 함께 시간대별 작성·피드백 리듬을 실시간 집계합니다";
 
         drawHourly();
 
@@ -1441,6 +828,7 @@
         const days = allDays.slice(-7);
         el("miniSub").textContent = (days.length ? shortDay(days[0]) + " ~ " + shortDay(days[days.length - 1]) + " · " : "") + "가입 / 일지 / 피드백";
         const rows = days.map((day) => ({ day: day, s: signMap[day] || 0, e: entMap[day] || 0, f: fbMap[day] || 0 }));
+        const maxE = Math.max(1, ...rows.map((r) => r.e));
         let html = '<thead><tr><th>날짜</th><th>가입</th><th>일지</th><th>피드백</th></tr></thead><tbody>';
         rows.forEach((r) => {
           const cls = r.f > 0 ? "hl-fb" : (r.e > 0 ? "hl-ent" : "");
@@ -1450,36 +838,17 @@
             '<td class="' + (r.f ? '' : 'zero') + '">' + nfNum(r.f) + '</td></tr>';
         });
         html += '</tbody>';
-        el("miniTable").innerHTML = rows.length ? html : '<tbody><tr><td colspan="4" style="text-align:center;color:#9AA1AE;padding:14px 0">표시할 일별 데이터가 없습니다</td></tr></tbody>';
+        el("miniTable").innerHTML = rows.length ? html : '<tbody><tr><td colspan="4" style="text-align:center;color:#94A3B8;padding:14px 0">표시할 일별 데이터가 없습니다</td></tr></tbody>';
 
         // sparkline (entries)
         if (rows.length >= 2) {
-          const w = 220, hgt = 46, pad = 6;
-          const maxE = Math.max(1, ...rows.map((r) => r.e));
+          const w = 200, hgt = 42, pad = 5;
           const step = (w - pad * 2) / (rows.length - 1);
-          const pts = rows.map((r, i) => [pad + i * step, hgt - pad - (r.e / maxE) * (hgt - pad * 2)]);
-          let line = "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
-          for (let i = 0; i < pts.length - 1; i++) {
-            const p0 = pts[i - 1] || pts[i];
-            const p1 = pts[i];
-            const p2 = pts[i + 1];
-            const p3 = pts[i + 2] || p2;
-            const t = 0.18;
-            const c1x = p1[0] + (p2[0] - p0[0]) * t;
-            const c1y = clampNum(p1[1] + (p2[1] - p0[1]) * t, pad, hgt - pad);
-            const c2x = p2[0] - (p3[0] - p1[0]) * t;
-            const c2y = clampNum(p2[1] - (p3[1] - p1[1]) * t, pad, hgt - pad);
-            line += " C" + c1x.toFixed(1) + "," + c1y.toFixed(1) + " " + c2x.toFixed(1) + "," + c2y.toFixed(1) + " " + p2[0].toFixed(1) + "," + p2[1].toFixed(1);
-          }
-          const area = line + " L" + pts[pts.length - 1][0].toFixed(1) + "," + (hgt - pad) + " L" + pts[0][0].toFixed(1) + "," + (hgt - pad) + " Z";
+          const pts = rows.map((r, i) => (pad + i * step).toFixed(1) + "," + (hgt - pad - (r.e / maxE) * (hgt - pad * 2)).toFixed(1)).join(" ");
+          const area = pad + "," + (hgt - pad) + " " + pts + " " + (pad + (rows.length - 1) * step).toFixed(1) + "," + (hgt - pad);
           el("miniSpark").innerHTML = '<svg viewBox="0 0 ' + w + ' ' + hgt + '" preserveAspectRatio="none" role="presentation">' +
-            '<defs><linearGradient id="spGrad" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0" stop-color="#4A8FFF" stop-opacity=".24"/><stop offset="1" stop-color="#4A8FFF" stop-opacity="0"/>' +
-            '</linearGradient></defs>' +
-            '<path d="' + area + '" fill="url(#spGrad)"/>' +
-            '<path d="' + line + '" fill="none" stroke="#2F7BF6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<circle cx="' + pts[pts.length - 1][0].toFixed(1) + '" cy="' + pts[pts.length - 1][1].toFixed(1) + '" r="3" fill="#fff" stroke="#2F7BF6" stroke-width="2"/>' +
-            '</svg>';
+            '<polygon points="' + area + '" fill="#DBEAFE" opacity="0.7"/>' +
+            '<polyline points="' + pts + '" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
         } else {
           el("miniSpark").innerHTML = "";
         }
@@ -1488,137 +857,7 @@
       }
 
       /* ================================================================
-         Row 4A: Quality & condition
-         ================================================================ */
-      function renderQuality(d) {
-        const q = d.quality || {};
-        const n = num(q.n);
-        el("qualitySub").textContent = "훈련 일지 " + nfNum(q.kind_training) + "건" +
-          (num(q.kind_match) > 0 ? " (경기 복기 " + nfNum(q.kind_match) + "건)" : "") +
-          " · 4대 역량 자가평가 n=" + nfNum((q.scores_avg || {}).n);
-        el("condAvg").textContent = "직접 체크 · 1~5점 · 평균 " + dec(q.condition_avg, 2);
-
-        // 작성률 = 채운 비율 (기존 empty_pct에서 반대로 계산)
-        const fields = q.fields || {};
-        el("fillCount").innerHTML = "일지 <b>" + nfNum(n) + "</b>건 기준";
-        el("fillList").innerHTML = FIELD_LABELS.map((f) => {
-          const info = fields[f[0]] || {};
-          const filled = n > 0
-            ? (info.nonempty !== undefined ? num(info.nonempty) : Math.round(n * (1 - num(info.empty_pct) / 100)))
-            : 0;
-          const rate = n > 0 ? clampNum((filled / n) * 100, 0, 100) : 0;
-          return '<div class="fill-row">' +
-            '<div class="fill-name">' + escapeHtml(f[1]) + '</div>' +
-            '<div class="fill-track"><i class="' + f[2] + '" style="width:' + rate.toFixed(1) + '%"></i></div>' +
-            '<div class="fill-val"><b>' + pctText(rate) + '</b><span>' + nfNum(filled) + '/' + nfNum(n) + '건</span></div>' +
-          '</div>';
-        }).join("");
-        const refl = [fields.myThought || {}, fields.selfFeedback || {}, fields.receivedFeedback || {}];
-        const maxEmpty = Math.max.apply(null, refl.map((x) => num(x.empty)).concat([0]));
-        let fillNote = "";
-        if (n === 0) fillNote = "아직 집계할 일지가 없습니다.";
-        else if (maxEmpty === 0) fillNote = "모든 일지가 네 항목을 모두 채웠어요.";
-        else {
-          const p = Math.round((maxEmpty / n) * 1000) / 10;
-          fillNote = "나머지 " + nfNum(maxEmpty) + "건(" + pctText(p) + ")은 오늘 훈련·컨디션만 적고 회고 3칸을 비워 뒀어요.";
-        }
-        el("fillNote").textContent = fillNote;
-
-        // condition chart
-        const dist = q.condition_dist || {};
-        const vals = [1, 2, 3, 4, 5].map((k) => num(dist[String(k)]));
-        const maxV = Math.max(1, ...vals);
-        const cw = 300, ch = 156, padL = 26, padR = 6, padT = 18, padB = 24;
-        const iw = cw - padL - padR, ih = ch - padT - padB;
-        const maxAxis = Math.max(4, Math.ceil(maxV / 4) * 4);
-        let svg = '<svg viewBox="0 0 ' + cw + ' ' + ch + '" width="100%" height="auto" role="presentation">' +
-          '<defs>' +
-          '<linearGradient id="cgPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6BA8"/><stop offset="1" stop-color="#FF2E7E"/></linearGradient>' +
-          '<linearGradient id="cgBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A9BFF"/><stop offset="1" stop-color="#1D63ED"/></linearGradient>' +
-          '<linearGradient id="cgGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3AE06D"/><stop offset="1" stop-color="#11B547"/></linearGradient>' +
-          '</defs>';
-        [0, maxAxis / 2, maxAxis].forEach((v) => {
-          const yy = padT + ih - (v / maxAxis) * ih;
-          svg += '<line x1="' + padL + '" x2="' + (cw - padR) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="' + (v === 0 ? '#DDE2EA' : '#EDF0F4') + '"' + (v === 0 ? '' : ' stroke-dasharray="2 4"') + '/>';
-          svg += '<text x="' + (padL - 5) + '" y="' + (yy + 3) + '" text-anchor="end" font-size="8.5" fill="#9AA1AE" font-weight="600">' + v + '</text>';
-        });
-        const slot = iw / 5;
-        vals.forEach((v, i) => {
-          const bw = Math.min(28, slot * 0.52);
-          const x = padL + slot * (i + 0.5) - bw / 2;
-          const bh = v > 0 ? Math.max(3, (v / maxAxis) * ih) : 0;
-          const yy = padT + ih - bh;
-          const fillId = i + 1 <= 2 ? "url(#cgPink)" : (i + 1 === 3 ? "url(#cgBlue)" : "url(#cgGreen)");
-          const txtCol = i + 1 <= 2 ? "#E62777" : (i + 1 === 3 ? "#1D63ED" : "#0B9A3D");
-          if (v > 0) svg += '<rect x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="7" fill="' + fillId + '"/>';
-          svg += '<text x="' + (padL + slot * (i + 0.5)).toFixed(1) + '" y="' + (yy - 5).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="800" fill="' + (v ? txtCol : '#C3C9D4') + '">' + v + '</text>';
-          svg += '<text x="' + (padL + slot * (i + 0.5)).toFixed(1) + '" y="' + (ch - 6) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#9AA1AE">' + (i + 1) + '점</text>';
-        });
-        if (n === 0) svg += '<text x="' + (cw / 2) + '" y="' + (padT + ih / 2) + '" text-anchor="middle" font-size="11" fill="#9AA1AE">컨디션 데이터가 없습니다</text>';
-        svg += '</svg>';
-        el("condChart").innerHTML = svg;
-
-        // 4 skills
-        const sc = q.scores_avg || {};
-        el("skillsN").textContent = "5점 만점 · n=" + nfNum(sc.n);
-        const skills = [["피지컬", sc.phys, "green"], ["멘탈", sc.mental, "pink"], ["기술", sc.tech, "blue"], ["전술", sc.tact, "mix"]];
-        el("skillBars").innerHTML = skills.map((sk) => {
-          const v = num(sk[1]);
-          const w = Math.max(0, Math.min(100, (v / 5) * 100));
-          return '<div class="skill-row"><span class="skill-name">' + sk[0] + '</span>' +
-            '<div class="skill-track"><div class="skill-fill ' + sk[2] + '" style="width:' + w + '%"></div></div>' +
-            '<span class="skill-val">' + (num(sc.n) > 0 ? dec(v, 2) : '–') + '</span></div>';
-        }).join("");
-
-        const all3 = num(q.all3_reflection_empty_and_no_scores);
-        el("qualityMeta").innerHTML =
-          '<div class="meta-tile"><div class="meta-k">평균 본문 글자</div><div class="meta-v">' + dec(q.avg_chars, 1) + '자<small>최소 ' + nfNum(q.min_chars) + ' · 최대 ' + nfNum(q.max_chars) + '</small></div></div>' +
-          '<div class="meta-tile"><div class="meta-k">평균 훈련 시간</div><div class="meta-v">' + dec(q.avg_minutes, 1) + '분</div></div>' +
-          '<div class="meta-tile"><div class="meta-k">전술보드 첨부</div><div class="meta-v">' + nfNum(q.board_count) + '건<small>' + (n > 0 ? pctText(Math.round((num(q.board_count) / n) * 1000) / 10) : '0%') + '</small></div></div>' +
-          '<div class="meta-tile"><div class="meta-k">회고·역량 모두 비어 있음</div><div class="meta-v">' + nfNum(all3) + '건<small>' + (n > 0 ? pctText(Math.round((all3 / n) * 1000) / 10) : '0%') + '</small></div></div>';
-
-        const tags = Array.isArray(q.top_tags) ? q.top_tags : [];
-        el("tagChips").innerHTML = tags.length
-          ? tags.map((t) => '<span class="tag-chip">' + escapeHtml(t.tag) + ' <b>' + nfNum(t.n) + '</b></span>').join("")
-          : '<span class="empty-msg" style="padding:0">집중 포인트 태그가 없습니다</span>';
-      }
-
-      /* ================================================================
-         Row 4B: Positions
-         ================================================================ */
-      function renderPositions(d) {
-        const list = Array.isArray(d.positions) ? d.positions : [];
-        const t = d.totals || {};
-        el("positionSub").textContent = "선수 " + nfNum(t.players) + "명 · 일지 작성 선수 " + nfNum(t.activated_players) + "명 · 일지 " + nfNum(t.entries) + "건";
-        if (!list.length) {
-          el("posGrid").innerHTML = '<div class="empty-msg" style="grid-column:span 2">포지션 데이터가 없습니다</div>';
-          el("posFoot").textContent = "";
-          return;
-        }
-        el("posGrid").innerHTML = list.map((p) => {
-          const rate = num(p.activation_pct);
-          const col = POS_COLOR[p.pos] || "blue";
-          const pctCls = rate >= 90 ? "" : (rate >= 75 ? " warn" : " bad");
-          const hasPlayers = num(p.players) > 0;
-          return '<div class="pos-card tone-' + col + '">' +
-            '<div class="pos-head"><span class="pos-code">' + escapeHtml(p.pos) + '</span><span class="pos-name">' + escapeHtml(POS_NAMES[p.pos] || "") + '</span></div>' +
-            '<div class="pos-players">선수 ' + nfNum(p.players) + '명</div>' +
-            '<div class="pos-line">일지 작성 ' + (hasPlayers ? nfNum(p.active_players) + '명 · ' + pctText(rate) : '–') + '</div>' +
-            '<div class="pos-line">일지 ' + nfNum(p.entries) + '건 · 1인당 ' + dec(p.avg_entries, 1) + '건</div>' +
-            '<div class="pos-track"><div class="pos-fill ' + col + '" style="width:' + Math.max(0, Math.min(100, rate)) + '%"></div></div>' +
-            '<div class="pos-pct' + (hasPlayers ? pctCls : '') + '">활성화율 ' + (hasPlayers ? pctText(rate) : '–') + '</div>' +
-          '</div>';
-        }).join("");
-
-        const hist = Array.isArray(d.entries_per_player_hist) ? d.entries_per_player_hist : [];
-        const totalActive = hist.reduce((a, h) => a + num(h.players), 0);
-        let foot = "작성 선수(" + nfNum(totalActive || t.activated_players) + "명) 기준 1인당 평균 일지 " + numberOrDash(d.entries_per_active_player) + "건";
-        if (hist.length) foot += " · " + hist.map((h) => nfNum(h.players) + "명 " + nfNum(h.entries) + "건").join(" / ");
-        el("posFoot").textContent = foot;
-      }
-
-      /* ================================================================
-         Row 5: Response speed
+         2. Response speed
          ================================================================ */
       function renderResponse(d) {
         const r = d.response_speed || {};
@@ -1654,7 +893,123 @@
       }
 
       /* ================================================================
-         Row 6: Env × Push
+         3. Quality & condition
+         ================================================================ */
+      function renderQuality(d) {
+        const q = d.quality || {};
+        const n = num(q.n);
+        el("qualitySub").textContent = "훈련 일지 " + nfNum(q.kind_training) + "건 (경기 복기 " + nfNum(q.kind_match) + "건) · 4대 역량 자가평가 n=" + nfNum((q.scores_avg || {}).n);
+        el("condAvg").textContent = "평균 " + dec(q.condition_avg, 2);
+
+        const dist = q.condition_dist || {};
+        const vals = [1, 2, 3, 4, 5].map((k) => num(dist[String(k)]));
+        const maxV = Math.max(1, ...vals);
+        const cw = 280, ch = 150, padL = 26, padR = 6, padT = 16, padB = 22;
+        const iw = cw - padL - padR, ih = ch - padT - padB;
+        const maxAxis = Math.max(4, Math.ceil(maxV / 4) * 4);
+        let svg = '<svg viewBox="0 0 ' + cw + ' ' + ch + '" width="100%" height="auto" role="presentation">';
+        [0, maxAxis / 2, maxAxis].forEach((v) => {
+          const yy = padT + ih - (v / maxAxis) * ih;
+          svg += '<line x1="' + padL + '" x2="' + (cw - padR) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="' + (v === 0 ? '#DDE4EC' : '#EDF1F6') + '"/>';
+          svg += '<text x="' + (padL - 5) + '" y="' + (yy + 3) + '" text-anchor="end" font-size="8.5" fill="#94A3B8" font-weight="600">' + v + '</text>';
+        });
+        const slot = iw / 5;
+        vals.forEach((v, i) => {
+          const bw = Math.min(26, slot * 0.52);
+          const x = padL + slot * (i + 0.5) - bw / 2;
+          const bh = v > 0 ? Math.max(2, (v / maxAxis) * ih) : 0;
+          const yy = padT + ih - bh;
+          if (v > 0) svg += '<rect x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4" fill="' + (i + 1 >= 3 ? '#2563EB' : '#A5C8FB') + '"/>';
+          svg += '<text x="' + (padL + slot * (i + 0.5)).toFixed(1) + '" y="' + (yy - 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + (v ? '#1E40AF' : '#CBD5E1') + '">' + v + '</text>';
+          svg += '<text x="' + (padL + slot * (i + 0.5)).toFixed(1) + '" y="' + (ch - 6) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#94A3B8">' + (i + 1) + '점</text>';
+        });
+        if (n === 0) svg += '<text x="' + (cw / 2) + '" y="' + (padT + ih / 2) + '" text-anchor="middle" font-size="11" fill="#94A3B8">컨디션 데이터가 없습니다</text>';
+        svg += '</svg>';
+        el("condChart").innerHTML = svg;
+
+        const fields = q.fields || {};
+        el("fillCount").textContent = "일지 " + nfNum(n) + "건 기준";
+        el("emptyRows").innerHTML = FIELD_LABELS.map((f) => {
+          const info = fields[f[0]] || {};
+          const filled = n > 0
+            ? (info.nonempty !== undefined && info.nonempty !== null ? num(info.nonempty) : Math.round(n * (1 - num(info.empty_pct) / 100)))
+            : 0;
+          const rate = n > 0 ? Math.max(0, Math.min(100, (filled / n) * 100)) : 0;
+          return '<div class="empty-row"><span>' + escapeHtml(f[1]) + '</span><div class="track"><i style="width:' + rate.toFixed(1) + '%"></i></div><span class="pct">' + pctText(rate) + '<small>' + nfNum(filled) + '/' + nfNum(n) + '건</small></span></div>';
+        }).join("");
+        const refl = [fields.receivedFeedback || {}, fields.myThought || {}, fields.selfFeedback || {}];
+        const maxEmpty = Math.max.apply(null, refl.map((x) => num(x.empty)).concat([0]));
+        const all3Empty = num(q.all3_reflection_empty_and_no_scores);
+        let fillNote = "";
+        if (n === 0) fillNote = "아직 집계할 일지가 없습니다.";
+        else if (maxEmpty === 0) fillNote = "모든 일지가 네 항목을 모두 채웠어요.";
+        else if (all3Empty > 0) {
+          const p = Math.round((all3Empty / n) * 1000) / 10;
+          fillNote = "나머지 " + nfNum(all3Empty) + "건(" + pctText(p) + ")은 오늘 훈련·컨디션만 적고 회고 3칸을 비워 뒀어요.";
+        } else {
+          fillNote = "일부 일지가 회고 항목을 비워 뒀어요. 항목별 작성률을 확인해 보세요.";
+        }
+        el("fillNote").textContent = fillNote;
+
+        const sc = q.scores_avg || {};
+        el("skillsN").textContent = "5점 · n=" + nfNum(sc.n);
+        const skills = [["피지컬", sc.phys], ["멘탈", sc.mental], ["기술", sc.tech], ["전술", sc.tact]];
+        el("skillBars").innerHTML = skills.map((sk) => {
+          const v = num(sk[1]);
+          const w = Math.max(0, Math.min(100, (v / 5) * 100));
+          return '<div class="skill-row"><span class="skill-name">' + sk[0] + '</span>' +
+            '<div class="skill-track"><div class="skill-fill' + (v >= 3.7 ? ' green' : '') + '" style="width:' + w + '%"></div></div>' +
+            '<span class="skill-val">' + (num(sc.n) > 0 ? dec(v, 2) : '–') + '</span></div>';
+        }).join("");
+
+        const all3 = num(q.all3_reflection_empty_and_no_scores);
+        el("qualityMeta").innerHTML =
+          '<div class="meta-tile"><div class="meta-k">평균 본문 글자</div><div class="meta-v">' + dec(q.avg_chars, 1) + '자<small>최소 ' + nfNum(q.min_chars) + ' · 최대 ' + nfNum(q.max_chars) + '</small></div></div>' +
+          '<div class="meta-tile"><div class="meta-k">평균 훈련 시간</div><div class="meta-v">' + dec(q.avg_minutes, 1) + '분</div></div>' +
+          '<div class="meta-tile"><div class="meta-k">전술보드 첨부</div><div class="meta-v">' + nfNum(q.board_count) + '건<small>' + (n > 0 ? pctText(Math.round((num(q.board_count) / n) * 1000) / 10) : '0%') + '</small></div></div>' +
+          '<div class="meta-tile"><div class="meta-k">회고·역량 모두 비어 있음</div><div class="meta-v">' + nfNum(all3) + '건<small>' + (n > 0 ? pctText(Math.round((all3 / n) * 1000) / 10) : '0%') + '</small></div></div>';
+
+        const tags = Array.isArray(q.top_tags) ? q.top_tags : [];
+        el("tagChips").innerHTML = tags.length
+          ? tags.map((t) => '<span class="tag-chip">' + escapeHtml(t.tag) + ' <b>' + nfNum(t.n) + '</b></span>').join("")
+          : '<span class="empty-msg" style="padding:0">집중 포인트 태그가 없습니다</span>';
+      }
+
+      /* ================================================================
+         4. Positions
+         ================================================================ */
+      function renderPositions(d) {
+        const list = Array.isArray(d.positions) ? d.positions : [];
+        const t = d.totals || {};
+        el("positionSub").textContent = "선수 " + nfNum(t.players) + "명 · 일지 작성 선수 " + nfNum(t.activated_players) + "명 · 일지 " + nfNum(t.entries) + "건";
+        if (!list.length) {
+          el("posGrid").innerHTML = '<div class="empty-msg" style="grid-column:span 2">포지션 데이터가 없습니다</div>';
+          el("posFoot").textContent = "";
+          return;
+        }
+        el("posGrid").innerHTML = list.map((p) => {
+          const rate = num(p.activation_pct);
+          const cls = rate >= 90 ? "" : (rate >= 75 ? " amber" : " red");
+          const hasPlayers = num(p.players) > 0;
+          return '<div class="pos-card">' +
+            '<div class="pos-head"><span class="pos-code">' + escapeHtml(p.pos) + '</span><span class="pos-name">' + escapeHtml(POS_NAMES[p.pos] || "") + '</span></div>' +
+            '<div class="pos-players">선수 ' + nfNum(p.players) + '명</div>' +
+            '<div class="pos-line">일지 작성 ' + (hasPlayers ? nfNum(p.active_players) + '명 · ' + pctText(rate) : '–') + '</div>' +
+            '<div class="pos-line">일지 ' + nfNum(p.entries) + '건 · 작성 선수당 ' + dec(p.avg_entries, 1) + '건</div>' +
+            '<div class="pos-track"><div class="pos-fill' + cls + '" style="width:' + Math.max(0, Math.min(100, rate)) + '%"></div></div>' +
+            '<div class="pos-pct">활성화율 ' + (hasPlayers ? pctText(rate) : '–') + '</div>' +
+          '</div>';
+        }).join("");
+
+        const hist = Array.isArray(d.entries_per_player_hist) ? d.entries_per_player_hist : [];
+        const totalActive = hist.reduce((a, h) => a + num(h.players), 0);
+        let foot = "작성 선수(" + nfNum(totalActive || t.activated_players) + "명) 기준 1인당 평균 일지 " + numberOrDash(d.entries_per_active_player) + "건";
+        if (hist.length) foot += " · " + hist.map((h) => nfNum(h.players) + "명 " + nfNum(h.entries) + "건").join(" / ");
+        el("posFoot").textContent = foot;
+      }
+
+      /* ================================================================
+         5. Env × Push
          ================================================================ */
       function renderEnv(d) {
         const e = d.env_push_cross || {};
@@ -1684,8 +1039,8 @@
           bar.append(s1, s2);
         }
         el("splitLegend").innerHTML =
-          '<span><i class="dot blue"></i>홈 화면 추가 <b>' + nfNum(standalone) + '명</b><em>' + (tracked ? pctText(ce.standalone_rate) : "–") + '</em></span>' +
-          '<span><i class="dot gray"></i>웹 브라우저 <b>' + nfNum(browser) + '명</b><em>' + (tracked ? pctText(100 - num(ce.standalone_rate)) : "–") + '</em></span>';
+          '<span><i class="dot round blue"></i>홈 화면 추가 <b>' + nfNum(standalone) + '명</b><em>' + (tracked ? pctText(ce.standalone_rate) : "–") + '</em></span>' +
+          '<span><i class="dot round" style="background:#CBD5E1"></i>웹 브라우저 <b>' + nfNum(browser) + '명</b><em>' + (tracked ? pctText(100 - num(ce.standalone_rate)) : "–") + '</em></span>';
 
         // matrix
         const m = Array.isArray(e.matrix) ? e.matrix : [];
@@ -1695,11 +1050,7 @@
           const android = rows.filter((x) => x.os === "android").reduce((a, x) => a + num(x.users), 0);
           const users = rows.reduce((a, x) => a + num(x.users), 0);
           const on = rows.reduce((a, x) => a + num(x.push_on), 0);
-          return {
-            ios: ios, android: android, users: users, on: on,
-            iosOn: rows.filter((x) => x.os === "ios").reduce((a, x) => a + num(x.push_on), 0),
-            androidOn: rows.filter((x) => x.os === "android").reduce((a, x) => a + num(x.push_on), 0)
-          };
+          return { ios: ios, android: android, users: users, on: on, iosOn: rows.filter((x) => x.os === "ios").reduce((a, x) => a + num(x.push_on), 0), androidOn: rows.filter((x) => x.os === "android").reduce((a, x) => a + num(x.push_on), 0) };
         }
         const st = modeRow("standalone"), bw = modeRow("browser");
         const untracked = e.untracked || {};
@@ -1727,35 +1078,34 @@
         // role push
         const roles = Array.isArray(e.role_push) ? e.role_push : [];
         const roleNames = { player: "선수", coach: "코치" };
-        const roleTones = { player: "blue", coach: "green" };
         el("rolePush").innerHTML = roles.length ? roles.map((r) => {
           const p = Math.max(0, Math.min(100, num(r.rate_pct)));
           return '<div class="role-row"><div class="role-head"><span style="color:var(--ink)">' + (roleNames[r.role] || r.role) + ' <span style="font-weight:600;color:var(--muted)">(미기록 ' + nfNum(r.untracked) + '명)</span></span>' +
             '<span style="color:var(--ink);font-weight:800;font-size:12px">' + nfNum(r.push_on) + '/' + nfNum(r.users) + ' · ' + pctText(r.rate_pct) + '</span></div>' +
-            '<div class="role-track"><div class="role-fill ' + (roleTones[r.role] || "blue") + '" style="width:' + Math.max(p > 0 ? 3 : 0, p) + '%"></div></div></div>';
+            '<div class="role-track"><div class="role-fill" style="width:' + Math.max(p > 0 ? 3 : 0, p) + '%"></div></div></div>';
         }).join("") : '<div class="empty-msg" style="padding:8px 0">역할별 구독률 데이터가 없습니다</div>';
 
-        // push state chips (쉬운 한글 라벨)
+        // push state chips
         const ps = e.push_state || {};
         const order = ["on", "install", "none", "off", "denied"];
         el("pushStateChips").innerHTML = order.map((k) =>
-          '<span class="state-chip ' + k + '"><i class="sdot"></i><span>' + escapeHtml(PUSH_STATE_LABEL[k]) + '</span><b>' + nfNum(ps[k]) + '</b></span>'
+          '<span class="chip ' + k + '">' + PUSH_STATE_LABEL[k] + ' <b>' + nfNum(ps[k]) + '</b></span>'
         ).join("");
-        el("pushStateHint").textContent = "홈 추가 필요 (iOS) = iOS 브라우저(홈 화면 미추가) · 알림 켜짐 = 홈 화면 추가 상태에서 알림 ON";
-        el("pushStateNote").textContent = "알림 차단 = 사용자가 폰·브라우저 설정에서 직접 허용해야 풀려요.";
+        el("pushStateNote").textContent = "홈 추가 필요 (iOS) " + nfNum(ps.install) + "명 = iOS 브라우저(홈 화면 미추가) · 알림 켜짐 " + nfNum(ps.on) + "명 = standalone 알림 ON";
+        el("pushStateHint").textContent = "알림 차단 = 사용자가 폰·브라우저 설정에서 직접 허용해야 풀려요.";
         el("deviceNote").textContent = "기기 " + nfNum(e.devices_total) + "대 · 등록 사용자 " + nfNum(e.device_users) + "명 · 멀티기기 " + nfNum(e.multi_device_users) + "명 · 활동 선수 중 알림 ON " + nfNum(e.active_players_with_push) + "명";
 
         // push log 24h
         const pl = d.push_log_24h || {};
-        const plItems = [["entry", "일지", "blue"], ["feedback", "피드백", "pink"], ["test", "테스트", "green"], ["join", "가입", "gray"]];
+        const plItems = [["entry", "entry", "blue"], ["feedback", "feedback", "amber"], ["test", "test", "green"], ["join", "join", "slate"]];
         el("pushlogTotal").textContent = "총 " + nfNum(pl.total) + "건";
         el("pushlogGrid").innerHTML = plItems.map((it) =>
-          '<div class="pushlog-tile"><span class="pl-name"><i class="dot ' + it[2] + '"></i>' + it[1] + '<em>' + it[0] + '</em></span><b>' + nfNum(pl[it[0]]) + '<small>건</small></b></div>'
+          '<div class="pushlog-tile"><span class="pl-name"><i class="dot ' + it[2] + '"></i>' + it[1] + '</span><b>' + nfNum(pl[it[0]]) + '<small>건</small></b></div>'
         ).join("");
       }
 
       /* ================================================================
-         Row 7: Teams
+         6. Teams
          ================================================================ */
       function sortTeams(list) {
         const arr = list.slice();
@@ -1815,7 +1165,7 @@
       }
 
       /* ================================================================
-         Row 8: Auto insights
+         7. Auto insights
          ================================================================ */
       function buildInsights(d) {
         const t = d.totals || {};
@@ -1826,6 +1176,7 @@
         const ent = Array.isArray(h.entries_by_hour) ? h.entries_by_hour.map((v) => num(v)) : new Array(24).fill(0);
         const fb = Array.isArray(h.feedback_by_hour) ? h.feedback_by_hour.map((v) => num(v)) : new Array(24).fill(0);
         const entTotal = ent.reduce((a, b) => a + b, 0);
+        const fbTotal = fb.reduce((a, b) => a + b, 0);
         const peakE = ent.slice().reduce((mi, v, i, arr) => (v > arr[mi] ? i : mi), 0);
         const peakF = fb.slice().reduce((mi, v, i, arr) => (v > arr[mi] ? i : mi), 0);
         const late = ent.slice(19).reduce((a, b) => a + b, 0);
@@ -1854,9 +1205,9 @@
           const action = diff > 0
             ? "→ 발송 시각을 " + Math.max(18, Math.min(21, peakE - 1)) + "~" + Math.min(23, peakE) + "시로 옮기고 알림 ON 유도 우선"
             : "→ 현재 리마인드 시각 유지 또는 알림 ON 유도 우선";
-          out.push({ tone: "blue", num: "1", title: escapeHtml(title), bullets: [b1, b2, b3], action: action });
+          out.push({ tone: "", num: "1", title: escapeHtml(title), bullets: [b1, b2, b3], action: action });
         } else {
-          out.push({ tone: "blue", num: "1", title: "시간대 데이터 부족", bullets: ["선택한 기간에 작성된 일지가 없어 작성 리듬을 아직 계산하지 못했습니다."], action: "→ 일지 작성이 쌓이면 피크 시간대를 자동 분석" });
+          out.push({ tone: "", num: "1", title: "시간대 데이터 부족", bullets: ["선택한 기간에 작성된 일지가 없어 작성 리듬을 아직 계산하지 못했습니다."], action: "→ 일지 작성이 쌓이면 피크 시간대를 자동 분석" });
         }
 
         // 2. Feedback loop
@@ -1869,15 +1220,16 @@
           : "아직 응답 속도를 계산할 피드백이 없습니다";
         const b23 = "미션 포함 " + nfNum(md.mission_nonempty) + "/" + nfNum(md.feedback_total) + "(" + pctText(md.mission_pct) + ") · 미션 완료 " + nfNum(md.mission_done) + "건 · 드릴 " + nfNum(md.drill_nonempty) + "건";
         out.push({
-          tone: "pink", num: "2", title: escapeHtml(title2), bullets: [b21, b22, b23],
+          tone: "amber", num: "2", title: escapeHtml(title2), bullets: [b21, b22, b23],
           action: oneCoach ? "→ 코치 분담 + 미션 완료 체크 루프 활성화" : "→ 코치별 응답 시간 모니터링 유지"
         });
 
         // 3. Notification gate
         const stRate = st.users > 0 ? Math.round((st.on / st.users) * 1000) / 10 : 0;
         const bwRate = bw.users > 0 ? Math.round((bw.on / bw.users) * 1000) / 10 : 0;
+        const title3 = "알림의 관문은\n'홈 화면 추가'";
         out.push({
-          tone: "green", num: "3", title: escapeHtml("알림의 관문은\n'홈 화면 추가'"),
+          tone: "green", num: "3", title: escapeHtml(title3),
           bullets: [
             "홈 화면 추가 " + nfNum(st.users) + "명 중 알림 ON " + nfNum(st.on) + "명(" + pctText(stRate) + ")",
             "웹 브라우저 " + nfNum(bw.users) + "명 중 알림 ON " + nfNum(bw.on) + "명(" + pctText(bwRate) + ")",
@@ -1908,17 +1260,10 @@
         el("content").hidden = false;
 
         const stamp = (d.generated_at_kst || d.today || "");
-        const tm = String(stamp).match(/(\d{1,2}:\d{2})/);
         el("metaStamp").textContent = "익명 운영 통계 · 기준 " + stamp + " KST";
-        el("livePill").innerHTML = '<i class="live-dot"></i>' + (tm ? "기준 " + tm[1] + " KST" : "실시간");
-        const days = num(d.days);
-        el("periodPill").textContent = days === 7 ? "최근 7일 기준" : (days === 30 ? "최근 30일 기준" : "전체 기간 기준");
         el("footStamp").textContent = "익명 집계 · 개인정보(실명·연락처·일지/피드백 원문) 미포함 · 기준 " + stamp + " KST · SQL 실시간 집계";
 
         renderKpis(d);
-        renderJourney(d);
-        renderDonut(d);
-        renderTrend(d);
         renderHourly(d);
         renderResponse(d);
         renderQuality(d);
@@ -1951,15 +1296,6 @@
         lines.push("• 팀 " + nfNum(t.teams) + " · 코치 " + nfNum(t.coaches) + " · 선수 " + nfNum(t.players) + " · 일지 " + nfNum(t.entries) + "건 · 피드백 응답률 " + pctText(t.feedback_rate) + " · 활성화율 " + pctText(t.activation_rate));
         if (entTotal > 0) lines.push("• 시간대: 작성 피크 " + peakE + "시대 · 19~23시 작성 " + Math.round((ent.slice(19).reduce((a, b) => a + b, 0) / entTotal) * 100) + "% · 17:00 리마인드 기준");
         lines.push("• 응답 속도: 중앙값 " + hoursText(rs.p50_h) + "h · 평균 " + hoursText(rs.avg_h) + "h · 최대 " + hoursText(rs.max_h) + "h · 작성 코치 " + nfNum(rs.active_coaches) + "명");
-        const qf = q.fields || {};
-        const qn = num(q.n);
-        const fillRate = (k) => {
-          const info = qf[k] || {};
-          if (qn <= 0) return "–";
-          const nn = info.nonempty !== undefined ? num(info.nonempty) : Math.round(qn * (1 - num(info.empty_pct) / 100));
-          return pctText((nn / qn) * 100);
-        };
-        lines.push("• 작성률: 오늘 훈련 " + fillRate("todayTraining") + " · 받은 피드백 " + fillRate("receivedFeedback") + " · 수행 소감 " + fillRate("myThought") + " · 개선 목표 " + fillRate("selfFeedback"));
         lines.push("• 일지 품질: 평균 " + dec(q.avg_chars, 1) + "자 · 컨디션 평균 " + dec(q.condition_avg, 2) + " · 역량(피지컬 " + dec((q.scores_avg || {}).phys, 2) + " / 멘탈 " + dec((q.scores_avg || {}).mental, 2) + " / 기술 " + dec((q.scores_avg || {}).tech, 2) + " / 전술 " + dec((q.scores_avg || {}).tact, 2) + ") · 전술보드 " + nfNum(q.board_count) + "건");
         lines.push("• 미션: 포함 " + nfNum(md.mission_nonempty) + "/" + nfNum(md.feedback_total) + "(" + pctText(md.mission_pct) + ") · 완료 " + nfNum(md.mission_done) + "건");
         lines.push("• 접속환경 " + nfNum(e.env_total) + "명 중 홈 화면 추가 " + nfNum((d.client_env || {}).standalone_users) + "명 · 알림 ON " + nfNum(e.device_users) + "명 · 선수 구독률 " + pctText((e.role_push || []).find((r) => r.role === "player") ? (e.role_push || []).find((r) => r.role === "player").rate_pct : 0));
@@ -1998,7 +1334,7 @@
       }
       function csvCell(v) {
         const s = String(v === null || v === undefined ? "" : v);
-        return /["\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
       }
       function downloadCsv() {
         if (!data) return;
@@ -2035,7 +1371,7 @@
          Load
          ================================================================ */
       function syncPeriodButtons() {
-        document.querySelectorAll(".tab-btn").forEach((b) => {
+        document.querySelectorAll(".seg-btn").forEach((b) => {
           b.setAttribute("aria-pressed", Number(b.dataset.days || 0) === currentDays ? "true" : "false");
         });
       }
@@ -2102,27 +1438,13 @@
       /* ================================================================
          Events
          ================================================================ */
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
+      document.querySelectorAll(".seg-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const nextDays = Number(btn.dataset.days || 0);
           if (nextDays === currentDays) return;
           currentDays = nextDays;
-          trendSelHour = null;
-          trendSelDay = null;
           syncPeriodButtons();
           load();
-        });
-      });
-
-      document.querySelectorAll("#trendMode button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const next = btn.dataset.mode;
-          if (next === trendMode) return;
-          trendMode = next;
-          document.querySelectorAll("#trendMode button").forEach((b) => {
-            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-          });
-          if (data) renderTrend(data);
         });
       });
 
@@ -2139,8 +1461,6 @@
       });
 
       el("refreshBtn").addEventListener("click", async () => {
-        trendSelHour = null;
-        trendSelDay = null;
         const ok = await load();
         if (ok) showToast("최신 데이터로 새로고침했습니다");
       });
@@ -2156,12 +1476,9 @@
 
       window.addEventListener("resize", () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-          if (data) { drawHourly(); drawTrend(); }
-        }, 140);
+        resizeTimer = setTimeout(() => { if (data) drawHourly(); }, 140);
       });
 
-      bindTrendPointer();
       load();
     })();
   </script>
