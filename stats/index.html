@@ -4,37 +4,40 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#F2F4F6" />
-  <title>ONPOINT 통계</title>
+  <meta name="theme-color" content="#F4F6F9" />
+  <title>ONPOINT Analytics</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <style>
     :root {
-      --bg: #F2F4F6;
+      --bg: #F4F6F9;
       --card: #FFFFFF;
-      --ink: #191F28;
-      --ink-2: #4E5968;
-      --muted: #8B95A1;
-      --line: #F2F4F6;
-      --seg: #E5E8EB;
-      --bar: #E5E8EB;
-      --blue: #3182F6;
-      --blue-soft: #E8F3FF;
-      --green: #00C471;
-      --green-ink: #00A862;
-      --amber: #FF9F0A;
-      --amber-ink: #ED8B00;
-      --red: #F04452;
-      --red-soft: #FDEDEE;
-      --radius: 24px;
-      --shadow: 0 2px 12px rgba(0, 0, 0, .03);
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --muted: #94A3B8;
+      --line: #E6EAF0;
+      --soft: #F1F5F9;
+      --soft-2: #F8FAFC;
+      --blue: #2563EB;
+      --blue-2: #60A5FA;
+      --blue-soft: #EFF6FF;
+      --amber: #F59E0B;
+      --amber-soft: #FFF7E6;
+      --green: #10B981;
+      --green-soft: #ECFDF5;
+      --red: #EF4444;
+      --red-soft: #FEF2F2;
+      --violet: #7C3AED;
+      --radius: 20px;
+      --radius-sm: 14px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 28px rgba(15, 23, 42, .045);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
     body {
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
-      font-size: 16px;
-      line-height: 1.4;
+      font-size: 15px;
+      line-height: 1.45;
       letter-spacing: -.01em;
       font-variant-numeric: tabular-nums;
       word-break: keep-all;
@@ -42,468 +45,546 @@
     button { font-family: inherit; letter-spacing: inherit; color: inherit; }
     button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     [hidden] { display: none !important; }
+    .num { font-variant-numeric: tabular-nums; }
 
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 20px calc(40px + env(safe-area-inset-bottom));
-    }
-
-    /* ---------- Top bar ---------- */
+    /* ---------- Top navigation ---------- */
     .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; padding: 20px 2px 14px;
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(244, 246, 249, .88);
+      backdrop-filter: saturate(150%) blur(12px);
+      -webkit-backdrop-filter: saturate(150%) blur(12px);
+      border-bottom: 1px solid var(--line);
     }
-    .brand { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
-    .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
-    .brand-tag { font-size: 13px; font-weight: 600; color: var(--muted); }
-    .actions { display: flex; align-items: center; gap: 2px; }
-    .ghost-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      border: 0; background: transparent; color: var(--ink-2);
-      font-size: 13px; font-weight: 600;
-      padding: 8px 10px; border-radius: 10px;
-      cursor: pointer; white-space: nowrap;
-      transition: background .15s ease, color .15s ease, transform .08s ease;
+    .topbar-inner {
+      max-width: 1320px; margin: 0 auto;
+      padding: 12px 24px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
     }
-    .ghost-btn svg { width: 16px; height: 16px; flex: 0 0 16px; display: block; }
-    .ghost-btn:hover { background: rgba(25, 31, 40, .05); color: var(--ink); }
-    .ghost-btn:active { transform: scale(.96); }
-    .ghost-btn:disabled { opacity: .45; cursor: default; }
-    .icon-btn { width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 999px; }
-
-    /* ---------- Layout ---------- */
-    .stack { display: flex; flex-direction: column; gap: 16px; transition: opacity .15s ease; }
-    #content.is-loading { opacity: .55; pointer-events: none; }
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 28px;
-      min-width: 0;
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 12px; flex: 0 0 36px;
+      background: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%);
+      display: grid; place-items: center;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, .28);
     }
-    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .card-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
-
-    /* ---------- Hero ---------- */
-    .hero { padding: 26px 28px 28px; }
-    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .logo svg { width: 20px; height: 20px; display: block; }
+    .brand-text { min-width: 0; }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; white-space: nowrap; }
+    .brand-sub { font-size: 11.5px; font-weight: 500; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .seg {
       position: relative; display: inline-flex; align-items: center;
-      background: var(--seg); border-radius: 999px; padding: 4px;
-    }
-    .seg-thumb {
-      position: absolute; top: 4px; bottom: 4px; left: 0; width: 52px;
-      border-radius: 999px; background: #fff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
-      transition: transform .25s cubic-bezier(.22, 1, .36, 1), width .25s cubic-bezier(.22, 1, .36, 1);
+      background: #E9EDF3; border-radius: 999px; padding: 3px;
     }
     .seg-btn {
-      position: relative; z-index: 1;
       border: 0; background: transparent; color: var(--ink-2);
-      font-size: 13.5px; font-weight: 700; padding: 7px 16px;
+      font-size: 12.5px; font-weight: 700; padding: 6px 14px;
       border-radius: 999px; cursor: pointer; white-space: nowrap;
-      transition: color .15s ease;
+      transition: background .16s ease, color .16s ease, box-shadow .16s ease;
     }
-    .seg-btn[aria-pressed="true"] { color: var(--ink); }
-    .stamp { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
-    .hero-label { margin-top: 26px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
-    .hero-value-row { display: flex; align-items: baseline; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
-    .hero-num { font-size: 44px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; color: var(--ink); }
-    .hero-unit { font-size: 20px; font-weight: 700; color: var(--ink-2); margin-left: 2px; }
-    .delta-wrap { margin-left: 10px; align-self: center; }
-    .delta {
-      display: inline-flex; align-items: center; font-size: 13px; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; white-space: nowrap; letter-spacing: -.01em;
+    .seg-btn[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(15, 23, 42, .1); }
+    .ghost-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+      font-size: 12.5px; font-weight: 700;
+      padding: 7px 11px; border-radius: 10px;
+      cursor: pointer; white-space: nowrap;
+      transition: border-color .15s ease, color .15s ease, background .15s ease, transform .08s ease;
     }
-    .delta.up { background: var(--blue-soft); color: var(--blue); }
-    .delta.down { background: var(--red-soft); color: var(--red); }
-    .delta.flat { background: var(--bg); color: var(--muted); }
-    .hero-sub { margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--muted); line-height: 1.5; }
+    .ghost-btn svg { width: 14px; height: 14px; display: block; flex: 0 0 14px; }
+    .ghost-btn:hover { border-color: #CBD5E1; color: var(--ink); }
+    .ghost-btn:active { transform: scale(.97); }
+    .ghost-btn:disabled { opacity: .45; cursor: default; }
+    .ghost-btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .ghost-btn.primary:hover { background: #1E293B; color: #fff; }
 
-    /* ---------- Ring gauges ---------- */
-    .rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
-    .ring-item { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
-    .ring { position: relative; width: 112px; height: 112px; }
-    .ring svg { width: 100%; height: 100%; display: block; }
-    .ring-track { fill: none; stroke: var(--bg); stroke-width: 10; }
-    .ring-arc {
-      fill: none; stroke: var(--blue); stroke-width: 10; stroke-linecap: round;
-      transform: rotate(-90deg); transform-origin: 60px 60px;
-      stroke-dasharray: 314.159; stroke-dashoffset: 314.159;
-      transition: stroke-dashoffset .8s cubic-bezier(.22, 1, .36, 1);
+    /* ---------- Page shell ---------- */
+    main { max-width: 1320px; margin: 0 auto; padding: 20px 24px 56px; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px; margin-bottom: 16px;
     }
-    .ring-arc.amber { stroke: var(--amber); }
-    .ring-val {
-      position: absolute; inset: 0; display: grid; place-items: center;
-      font-size: 21px; font-weight: 800; letter-spacing: -.03em; color: var(--ink);
+    .kpi {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 16px 16px 14px; box-shadow: var(--shadow); min-width: 0;
+      position: relative; overflow: hidden;
     }
-    .ring-label { margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--ink); }
-    .ring-sub { margin-top: 4px; font-size: 12px; font-weight: 500; color: var(--muted); }
-    .status-row {
-      display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
-      gap: 8px 22px; margin-top: 22px; padding-top: 18px;
-      border-top: 1px solid var(--line);
-      font-size: 12.5px; color: var(--muted); font-weight: 500;
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px;
+      border-radius: 999px; white-space: nowrap; letter-spacing: -.01em;
     }
-    .stat { display: inline-flex; align-items: center; white-space: nowrap; }
-    .stat b { color: var(--ink); font-weight: 700; margin-left: 5px; }
-    .stat b.danger { color: var(--red); }
-    .stat small { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; }
-    .sdot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px; }
-    .sdot.healthy, .sdot.green { background: var(--green); }
-    .sdot.pending, .sdot.amber { background: var(--amber); }
-    .sdot.alert, .sdot.red { background: var(--red); }
-    .sdot.blue { background: var(--blue); }
+    .badge.blue { background: var(--blue-soft); color: var(--blue); }
+    .badge.green { background: var(--green-soft); color: #059669; }
+    .badge.amber { background: var(--amber-soft); color: #B45309; }
+    .badge.gray { background: var(--soft); color: var(--ink-2); }
+    .kpi-value { margin-top: 10px; display: flex; align-items: baseline; gap: 3px; }
+    .kpi-num { font-size: 30px; font-weight: 800; letter-spacing: -.045em; line-height: 1.05; }
+    .kpi-unit { font-size: 13px; font-weight: 700; color: var(--ink-2); margin-left: 1px; }
+    .kpi-sub { margin-top: 7px; font-size: 11.5px; font-weight: 500; color: var(--muted); line-height: 1.4; }
 
-    /* ---------- Client environment (v45) ---------- */
-    .env-tracked { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
-    .env-bar {
-      display: flex; align-items: stretch; gap: 3px;
-      height: 44px; margin-top: 20px; border-radius: 14px; overflow: hidden;
-      background: var(--bg);
+    .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+    .c12 { grid-column: span 12; }
+    .c7 { grid-column: span 7; }
+    .c5 { grid-column: span 5; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 22px; min-width: 0;
     }
-    .env-seg {
-      display: flex; align-items: center; justify-content: center; min-width: 0;
-      border-radius: 10px; overflow: hidden;
-      transition: flex-grow .6s cubic-bezier(.22, 1, .36, 1);
-    }
-    .env-seg.standalone { background: var(--blue); color: #fff; }
-    .env-seg.browser { background: #D1D6DB; color: var(--ink-2); }
-    .env-seg.empty-full { background: #E5E8EB; }
-    .env-seg-label {
-      font-size: 13px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
-      padding: 0 8px; overflow: hidden; text-overflow: ellipsis;
-    }
-    .env-legend {
-      display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px;
-      font-size: 13px; font-weight: 600; color: var(--ink-2);
-    }
-    .env-leg { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-    .env-leg b { color: var(--ink); font-weight: 700; }
-    .env-leg em { font-style: normal; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .env-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
-    .env-dot.standalone { background: var(--blue); }
-    .env-dot.browser { background: #D1D6DB; }
-    .env-empty {
-      margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: #F8F9FA;
-      text-align: center; font-size: 13.5px; font-weight: 600; color: var(--muted);
-    }
-    .env-foot {
-      display: flex; flex-wrap: wrap; gap: 4px 14px;
-      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
-      font-size: 12.5px; font-weight: 500; color: var(--muted);
-    }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .card-title-wrap { min-width: 0; }
+    .eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--blue); text-transform: uppercase; margin-bottom: 4px; }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -.025em; }
+    .card-sub { margin-top: 4px; font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.45; }
+    .card-body { margin-top: 18px; }
+    .legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 3px; flex: 0 0 8px; }
+    .dot.round { border-radius: 50%; }
+    .dot.blue { background: var(--blue); }
+    .dot.amber { background: var(--amber); }
+    .dot.green { background: var(--green); }
+    .dot.slate { background: #94A3B8; }
+    .dot.red { background: var(--red); }
+    .dot.violet { background: var(--violet); }
 
-    /* ---------- Funnel ---------- */
-    .funnel { display: flex; flex-direction: column; gap: 18px; margin-top: 22px; }
-    .fstep-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-    .fname { font-size: 14px; font-weight: 600; color: var(--ink-2); }
-    .fval { font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
-    .fval b { font-weight: 800; }
-    .fval span { color: var(--muted); font-weight: 600; }
-    .ftrack { height: 12px; border-radius: 999px; background: var(--bg); overflow: hidden; }
-    .ffill { height: 100%; border-radius: 999px; width: 0; transition: width .7s cubic-bezier(.22, 1, .36, 1); }
+    /* ---------- Hourly ---------- */
+    .hourly-grid { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 20px; align-items: start; }
+    .chart-box { min-width: 0; }
+    .chart-box svg { display: block; width: 100%; height: auto; }
+    .chart-note { margin-top: 8px; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .mini-side { border-left: 1px solid var(--line); padding-left: 18px; min-width: 0; }
+    .mini-title { font-size: 13px; font-weight: 800; }
+    .mini-sub { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .spark { margin-top: 10px; }
+    .spark svg { display: block; width: 100%; height: 42px; }
+    .mini-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11.5px; }
+    .mini-table th { text-align: right; font-weight: 700; color: var(--muted); font-size: 10.5px; padding: 4px 0 6px; border-bottom: 1px solid var(--line); }
+    .mini-table th:first-child, .mini-table td:first-child { text-align: left; }
+    .mini-table td { text-align: right; padding: 5.5px 0; border-bottom: 1px solid #F1F5F9; color: var(--ink); font-weight: 600; }
+    .mini-table td:first-child { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+    .mini-table tr:last-child td { border-bottom: 0; }
+    .mini-table td.zero { color: #CBD5E1; font-weight: 500; }
+    .mini-table tr.hl-ent td { background: rgba(37, 99, 235, .05); }
+    .mini-table tr.hl-fb td { background: rgba(245, 158, 11, .07); }
+    .mini-foot { margin-top: 9px; font-size: 11px; color: var(--muted); line-height: 1.5; }
 
-    /* ---------- Trend ---------- */
-    .toggle { display: inline-flex; background: var(--bg); border-radius: 999px; padding: 3px; gap: 2px; }
-    .toggle button {
-      border: 0; background: transparent; color: var(--muted);
-      font-size: 12.5px; font-weight: 700; padding: 6px 11px;
-      border-radius: 999px; cursor: pointer; white-space: nowrap;
-      transition: background .15s ease, color .15s ease;
-    }
-    .toggle button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .07); }
-    .trend-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 20px; min-height: 20px; }
-    .trend-caption { font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
-    .trend-total { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
-    .chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 168px; margin-top: 12px; }
-    .bar-btn {
-      flex: 1 1 0; min-width: 0; height: 100%;
-      display: flex; align-items: flex-end; justify-content: center;
-      border: 0; background: transparent; padding: 0; border-radius: 8px; cursor: pointer;
-    }
-    .bar-fill {
-      display: block; width: 100%; max-width: 38px;
-      border-radius: 6px 6px 2px 2px; background: var(--bar);
-      transition: height .4s cubic-bezier(.22, 1, .36, 1), background .15s ease;
-    }
-    .bar-btn:hover .bar-fill { background: #B9D3F8; }
-    .bar-btn[aria-pressed="true"] .bar-fill { background: var(--blue); }
-    .chart-axis { display: flex; gap: 8px; margin-top: 8px; }
-    .axis-cell { flex: 1 1 0; min-width: 0; text-align: center; font-size: 11.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+    /* ---------- Response speed ---------- */
+    .stat-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .tile { background: var(--soft-2); border: 1px solid #EEF2F6; border-radius: 13px; padding: 10px 11px; min-width: 0; }
+    .tile-label { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+    .tile-value { margin-top: 3px; font-size: 20px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+    .tile-value small { font-size: 11px; font-weight: 700; color: var(--ink-2); margin-left: 1px; }
+    .hbar-list { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .hbar-row { display: grid; grid-template-columns: 62px minmax(0, 1fr) 82px; align-items: center; gap: 10px; font-size: 12px; }
+    .hbar-label { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+    .hbar-track { height: 10px; border-radius: 999px; background: #EEF2F6; overflow: hidden; }
+    .hbar-fill { height: 100%; border-radius: 999px; background: var(--blue); transition: width .6s cubic-bezier(.22, 1, .36, 1); }
+    .hbar-fill.dim { background: #93C5FD; }
+    .hbar-val { text-align: right; font-weight: 700; white-space: nowrap; color: var(--ink); font-size: 11.5px; }
+    .hbar-val.zero { color: #CBD5E1; font-weight: 500; }
+    .card-foot { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); font-weight: 500; line-height: 1.55; }
+    .card-foot b { color: var(--ink-2); font-weight: 700; }
+    .warn-chip { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--amber-soft); color: #B45309; font-weight: 700; font-size: 10.5px; }
 
-    /* ---------- Team list ---------- */
-    .team-list { margin-top: 14px; }
-    .team-row {
-      display: grid; grid-template-columns: minmax(0, 1fr) 88px 104px;
-      align-items: center; gap: 16px;
-      padding: 16px 0; border-bottom: 1px solid var(--line);
-    }
-    .team-row:last-child { border-bottom: 0; padding-bottom: 4px; }
-    .team-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
-    .team-main .sdot { margin-top: 6px; }
-    .team-text { min-width: 0; }
-    .team-name {
-      font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -.01em;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .team-meta { margin-top: 3px; font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
-    .team-bar { height: 6px; border-radius: 999px; background: var(--bg); overflow: hidden; }
-    .team-bar i { display: block; height: 100%; border-radius: 999px; background: var(--blue); }
-    .team-fig { text-align: right; font-size: 15px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
-    .fig-amber { color: var(--amber-ink); }
-    .fig-red { color: var(--red); }
-    .fig-green { color: var(--green-ink); }
-    .fig-ink { color: var(--ink); }
-    .fig-muted { color: var(--muted); font-weight: 600; }
-    .team-empty { padding: 28px 0 12px; text-align: center; font-size: 13.5px; color: var(--muted); }
+    /* ---------- Quality ---------- */
+    .quality-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+    .block-label { font-size: 12px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+    .block-label span { color: var(--muted); font-weight: 600; margin-left: 4px; }
+    .skill-row { display: grid; grid-template-columns: 46px minmax(0, 1fr) 36px; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+    .skill-name { font-weight: 600; color: var(--ink-2); }
+    .skill-track { height: 9px; border-radius: 999px; background: #EEF2F6; overflow: hidden; }
+    .skill-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+    .skill-fill.green { background: var(--green); }
+    .skill-val { text-align: right; font-weight: 800; font-size: 12px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+    .meta-tile { background: var(--soft-2); border: 1px solid #EEF2F6; border-radius: 12px; padding: 9px 11px; min-width: 0; }
+    .meta-k { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .meta-v { margin-top: 2px; font-size: 13px; font-weight: 800; letter-spacing: -.02em; }
+    .meta-v small { font-size: 10.5px; color: var(--muted); font-weight: 600; margin-left: 3px; }
+    .empty-rows { margin-top: 14px; display: flex; flex-direction: column; gap: 7px; }
+    .empty-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) 46px; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-2); font-weight: 600; }
+    .empty-row .track { height: 6px; border-radius: 999px; background: #EEF2F6; overflow: hidden; }
+    .empty-row .track i { display: block; height: 100%; border-radius: 999px; background: #FBBF24; }
+    .empty-row .pct { text-align: right; font-weight: 700; font-size: 11px; color: var(--ink); }
+    .tag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: var(--soft); font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+    .tag-chip b { color: var(--blue); font-weight: 800; }
 
-    .footnote { margin: 2px 0 0; text-align: center; font-size: 12px; font-weight: 500; color: var(--muted); line-height: 1.5; }
+    /* ---------- Positions ---------- */
+    .pos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .pos-card { background: var(--soft-2); border: 1px solid #EEF2F6; border-radius: 16px; padding: 13px 14px; min-width: 0; }
+    .pos-head { display: flex; align-items: baseline; gap: 7px; }
+    .pos-code { font-size: 21px; font-weight: 800; color: var(--blue); letter-spacing: -.03em; }
+    .pos-name { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .pos-players { margin-top: 4px; font-size: 13.5px; font-weight: 800; }
+    .pos-line { margin-top: 3px; font-size: 11px; color: var(--ink-2); font-weight: 500; line-height: 1.45; }
+    .pos-track { height: 8px; border-radius: 999px; background: #E8EDF4; overflow: hidden; margin-top: 10px; }
+    .pos-fill { height: 100%; border-radius: 999px; background: var(--green); }
+    .pos-fill.amber { background: var(--amber); }
+    .pos-fill.red { background: var(--red); }
+    .pos-pct { margin-top: 5px; font-size: 10.5px; color: var(--muted); font-weight: 600; }
 
-    /* ---------- States ---------- */
-    .state-card {
-      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
-      padding: 52px 24px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.6;
-    }
-    .state-card strong { display: block; margin-bottom: 6px; font-size: 17px; font-weight: 700; color: var(--ink); }
+    /* ---------- Env push ---------- */
+    .env-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 22px; align-items: start; }
+    .split-bar { display: flex; gap: 3px; height: 38px; border-radius: 12px; overflow: hidden; background: #EEF2F6; }
+    .split-seg { display: flex; align-items: center; justify-content: center; min-width: 0; font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; border-radius: 9px; }
+    .split-seg.standalone { background: var(--blue); color: #fff; }
+    .split-seg.browser { background: #CBD5E1; color: var(--ink-2); }
+    .split-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+    .split-legend b { color: var(--ink); font-weight: 800; }
+    .split-legend em { font-style: normal; color: var(--muted); font-weight: 700; margin-left: 3px; }
+    .matrix-wrap { margin-top: 16px; overflow-x: auto; }
+    table.matrix { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 440px; }
+    table.matrix th { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted); padding: 8px 6px; background: var(--soft-2); border-bottom: 1px solid var(--line); white-space: nowrap; }
+    table.matrix th:first-child, table.matrix td:first-child { text-align: left; }
+    table.matrix td { text-align: center; padding: 9px 6px; border-bottom: 1px solid #F1F5F9; font-weight: 600; white-space: nowrap; }
+    table.matrix td:first-child { color: var(--ink); font-weight: 700; }
+    table.matrix td small { color: var(--muted); font-weight: 600; font-size: 10px; margin-left: 2px; }
+    table.matrix tr.total td { background: var(--blue-soft); font-weight: 800; border-bottom: 0; }
+    table.matrix tr.total td:first-child { border-radius: 8px 0 0 8px; }
+    table.matrix tr.total td:last-child { border-radius: 0 8px 8px 0; }
+    .rate-good { color: #059669; font-weight: 800; }
+    .rate-bad { color: var(--red); font-weight: 800; }
+    .rate-mut { color: var(--muted); }
+    .role-row { margin-bottom: 13px; }
+    .role-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 700; }
+    .role-head span { color: var(--muted); font-weight: 600; font-size: 11px; }
+    .role-track { height: 9px; border-radius: 999px; background: #EEF2F6; overflow: hidden; margin-top: 6px; }
+    .role-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--soft); color: var(--ink-2); white-space: nowrap; }
+    .chip.on { background: var(--green-soft); color: #059669; }
+    .chip.install { background: var(--blue-soft); color: var(--blue); }
+    .chip.off { background: var(--amber-soft); color: #B45309; }
+    .chip.denied { background: var(--red-soft); color: var(--red); }
+    .env-note { font-size: 10.5px; color: var(--muted); margin-top: 7px; line-height: 1.5; }
+    .env-side-title { font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+    .env-side-title.mt { margin-top: 18px; }
+    .pushlog-strip { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .pushlog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .pushlog-head b { font-size: 13px; font-weight: 800; }
+    .pushlog-head span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .pushlog-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .pushlog-tile { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--soft-2); border: 1px solid #EEF2F6; border-radius: 13px; padding: 10px 12px; min-width: 0; }
+    .pushlog-tile .pl-name { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+    .pushlog-tile b { font-size: 18px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+    .pushlog-tile b small { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-left: 1px; }
 
-    .toast {
-      position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(10px);
-      background: var(--ink); color: #fff; font-size: 13px; font-weight: 600;
-      padding: 11px 18px; border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, .2);
-      opacity: 0; pointer-events: none;
-      transition: opacity .18s ease, transform .18s ease;
-      z-index: 50; white-space: nowrap; max-width: calc(100vw - 32px);
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    /* ---------- Teams table ---------- */
+    .team-tools { display: inline-flex; background: var(--soft); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+    .team-tools button { border: 0; background: transparent; font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+    .team-tools button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(15, 23, 42, .09); }
+    .table-scroll { margin-top: 16px; overflow-x: auto; }
+    table.teams { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 780px; }
+    table.teams th { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted); padding: 9px 8px; background: var(--soft-2); border-bottom: 1px solid var(--line); white-space: nowrap; }
+    table.teams th:first-child, table.teams td:first-child { text-align: left; padding-left: 12px; }
+    table.teams td { text-align: center; padding: 11px 8px; border-bottom: 1px solid #F1F5F9; font-weight: 600; white-space: nowrap; }
+    table.teams td:first-child { font-weight: 800; color: var(--ink); }
+    table.teams tr:last-child td { border-bottom: 0; }
+    table.teams tr.lead td { background: rgba(37, 99, 235, .045); }
+    table.teams tr.totals td { background: var(--green-soft); font-weight: 800; border-bottom: 0; padding-top: 12px; padding-bottom: 12px; }
+    table.teams tr.totals td:first-child { border-radius: 10px 0 0 10px; }
+    table.teams tr.totals td:last-child { border-radius: 0 10px 10px 0; }
+    .td-strong { font-weight: 800; color: var(--ink); }
+    .td-muted { color: #CBD5E1; font-weight: 500; }
+    .mini-bar-cell { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 82px; }
+    .mini-bar { width: 82px; height: 6px; border-radius: 999px; background: #EEF2F6; overflow: hidden; }
+    .mini-bar i { display: block; height: 100%; border-radius: 999px; background: var(--blue); }
+    .team-foot { margin-top: 12px; font-size: 11.5px; color: var(--muted); font-weight: 500; line-height: 1.5; }
 
-    /* ---------- Skeleton ---------- */
-    .sk {
-      background: linear-gradient(90deg, #F2F4F6 25%, #E9ECEF 37%, #F2F4F6 63%);
-      background-size: 400% 100%;
-      animation: shimmer 1.4s ease infinite;
-      border-radius: 8px;
-    }
-    .sk-ring {
-      width: 112px; height: 112px; border-radius: 50%;
-      background: linear-gradient(90deg, #F2F4F6 25%, #E9ECEF 37%, #F2F4F6 63%);
-      background-size: 400% 100%;
-      animation: shimmer 1.4s ease infinite;
-    }
-    .sk-rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; justify-items: center; }
-    @keyframes shimmer {
-      0% { background-position: 100% 0; }
-      100% { background-position: -100% 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .sk, .sk-ring { animation: none; }
-      .ring-arc, .ffill, .bar-fill, .seg-thumb { transition: none; }
-    }
+    /* ---------- Insights ---------- */
+    .insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .insight { position: relative; background: var(--soft-2); border: 1px solid #EEF2F6; border-radius: 18px; padding: 18px 16px 16px; overflow: hidden; min-width: 0; }
+    .insight::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--blue); }
+    .insight.amber::before { background: var(--amber); }
+    .insight.green::before { background: var(--green); }
+    .insight-head { display: flex; align-items: flex-start; gap: 10px; }
+    .insight-num { width: 26px; height: 26px; border-radius: 50%; flex: 0 0 26px; display: grid; place-items: center; color: #fff; font-size: 12.5px; font-weight: 800; background: var(--blue); margin-top: 1px; }
+    .insight.amber .insight-num { background: var(--amber); }
+    .insight.green .insight-num { background: var(--green); }
+    .insight-title { font-size: 14px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; white-space: pre-line; }
+    .insight-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .insight-list li { font-size: 11.5px; color: var(--ink-2); line-height: 1.5; padding-left: 10px; position: relative; }
+    .insight-list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: #CBD5E1; }
+    .insight-action { margin-top: 10px; font-size: 11.5px; font-weight: 800; color: var(--blue); line-height: 1.45; }
+    .insight.amber .insight-action { color: #B45309; }
+    .insight.green .insight-action { color: #059669; }
+
+    /* ---------- Skeleton / states ---------- */
+    .skeleton-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+    .sk-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .sk { background: linear-gradient(90deg, #EEF2F6 25%, #F8FAFC 37%, #EEF2F6 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; border-radius: 8px; }
+    @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+    .state-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 32px 24px; text-align: center; }
+    .state-card strong { display: block; font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .state-card div { font-size: 13px; color: var(--muted); }
+    #content.is-loading { opacity: .55; pointer-events: none; transition: opacity .15s ease; }
+    .footnote { margin: 18px 2px 0; font-size: 11px; color: var(--muted); text-align: center; font-weight: 500; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 18px); background: rgba(15, 23, 42, .92); color: #fff; font-size: 12.5px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 60; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .empty-msg { padding: 22px 12px; text-align: center; font-size: 12.5px; color: var(--muted); font-weight: 600; }
 
     /* ---------- Responsive ---------- */
+    @media (max-width: 1120px) {
+      .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .c7, .c5 { grid-column: span 12; }
+      .hourly-grid { grid-template-columns: minmax(0, 1fr) 220px; }
+    }
+    @media (max-width: 860px) {
+      .quality-grid, .env-grid { grid-template-columns: minmax(0, 1fr); }
+      .insight-grid { grid-template-columns: minmax(0, 1fr); }
+      .hourly-grid { grid-template-columns: minmax(0, 1fr); }
+      .mini-side { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 14px; }
+      .pushlog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 600px) {
-      main { padding: 0 14px calc(36px + env(safe-area-inset-bottom)); }
-      .topbar { padding: 16px 2px 10px; }
-      .card { padding: 24px; border-radius: 22px; }
-      .hero { padding: 22px 24px 24px; }
-      .hero-num { font-size: 40px; }
-      .hero-label { margin-top: 22px; }
-      .ring { width: 96px; height: 96px; }
-      .ring-val { font-size: 18px; }
-      .sk-ring { width: 96px; height: 96px; }
-      .rings { gap: 6px; margin-top: 20px; }
-      .ring-label { margin-top: 12px; font-size: 13px; }
-      .ring-sub { font-size: 11.5px; }
-      .status-row { gap: 8px 16px; font-size: 12px; }
-      .chart-bars { height: 150px; }
-      .trend-meta { margin-top: 18px; }
-    }
-    @media (max-width: 430px) {
-      .team-row { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
-      .team-bar { display: none; }
-      .ghost-btn { padding: 8px; }
-    }
-    @media (max-width: 350px) {
-      .ring { width: 80px; height: 80px; }
-      .ring-val { font-size: 15px; }
-      .brand-tag { display: none; }
-      .seg-btn { padding: 7px 12px; }
+      .topbar-inner { padding: 10px 14px; gap: 8px; }
+      .brand-title { font-size: 15px; }
+      .brand-sub { font-size: 10.5px; }
+      .controls { width: 100%; justify-content: space-between; gap: 6px; }
+      .seg-btn { padding: 6px 11px; }
+      .ghost-btn { padding: 7px 9px; font-size: 12px; }
+      .ghost-btn .btn-text { display: none; }
+      .ghost-btn.primary .btn-text { display: inline; }
+      main { padding: 14px 14px 44px; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi { padding: 13px 13px 12px; }
+      .kpi-num { font-size: 25px; }
+      .card { padding: 17px 15px; border-radius: 18px; }
+      .bento { gap: 12px; }
+      .stat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hbar-row { grid-template-columns: 56px minmax(0, 1fr) 72px; gap: 7px; }
+      .pushlog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .card-title { font-size: 15.5px; }
+      .insight-list li { font-size: 12px; }
+      .team-tools button { padding: 5px 8px; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header class="topbar">
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-name">ONPOINT</span>
-        <span class="brand-tag">통계</span>
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.2" stroke="white" stroke-width="2.4"/>
+            <circle cx="12" cy="12" r="3.2" fill="white"/>
+            <path d="M12 2.4v3.2M12 18.4v3.2M2.4 12h3.2M18.4 12h3.2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">ONPOINT Analytics</div>
+          <div class="brand-sub" id="metaStamp">불러오는 중…</div>
+        </div>
       </div>
-      <div class="actions">
-        <button id="copyBtn" class="ghost-btn" type="button" title="회의·메신저 공유용 요약 복사">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M5 15h-.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"></path></svg>
-          <span>요약 복사</span>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="조회 기간">
+          <button class="seg-btn" type="button" data-days="0" aria-pressed="true">전체</button>
+          <button class="seg-btn" type="button" data-days="7" aria-pressed="false">7일</button>
+          <button class="seg-btn" type="button" data-days="30" aria-pressed="false">30일</button>
+        </div>
+        <button class="ghost-btn" type="button" id="copyBtn" aria-label="요약 복사">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span class="btn-text">요약 복사</span>
         </button>
-        <button id="csvBtn" class="ghost-btn" type="button" title="팀 현황 CSV 다운로드">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
-          <span>CSV</span>
+        <button class="ghost-btn" type="button" id="csvBtn" aria-label="CSV 다운로드">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+          <span class="btn-text">CSV</span>
         </button>
-        <button id="refreshBtn" class="ghost-btn icon-btn" type="button" aria-label="새로고침" title="새로고침">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"></path><path d="M21 3v6h-6"></path></svg>
+        <button class="ghost-btn primary" type="button" id="refreshBtn" aria-label="새로고침">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+          <span class="btn-text">새로고침</span>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <section id="stateCard" class="state-card" hidden></section>
-
-    <div id="skeleton" class="stack" aria-hidden="true">
-      <section class="card">
-        <div class="sk" style="width:170px;height:38px;border-radius:999px"></div>
-        <div class="sk" style="width:84px;height:13px;margin-top:28px"></div>
-        <div class="sk" style="width:150px;height:44px;margin-top:12px"></div>
-        <div class="sk" style="width:250px;max-width:100%;height:13px;margin-top:14px"></div>
-      </section>
-      <section class="card">
-        <div class="sk" style="width:96px;height:16px"></div>
-        <div class="sk-rings"><div class="sk-ring"></div><div class="sk-ring"></div><div class="sk-ring"></div></div>
-        <div class="sk" style="height:12px;margin-top:24px"></div>
-      </section>
-      <section class="card">
-        <div class="sk" style="width:76px;height:16px"></div>
-        <div class="sk" style="height:12px;margin-top:24px;border-radius:999px"></div>
-        <div class="sk" style="height:12px;margin-top:18px;border-radius:999px"></div>
-        <div class="sk" style="height:12px;margin-top:18px;border-radius:999px"></div>
-        <div class="sk" style="height:12px;margin-top:18px;border-radius:999px;width:70%"></div>
-      </section>
-      <section class="card">
-        <div class="sk" style="width:56px;height:16px"></div>
-        <div class="sk" style="height:150px;margin-top:24px;border-radius:12px"></div>
-      </section>
-      <section class="card">
-        <div class="sk" style="width:76px;height:16px"></div>
-        <div class="sk" style="height:18px;margin-top:24px"></div>
-        <div class="sk" style="height:18px;margin-top:22px"></div>
-        <div class="sk" style="height:18px;margin-top:22px"></div>
-      </section>
+  <main>
+    <!-- Skeleton -->
+    <div id="skeleton">
+      <div class="kpi-strip">
+        <div class="sk-card"><div class="sk" style="width:48%;height:11px"></div><div class="sk" style="width:64%;height:28px;margin-top:14px"></div></div>
+        <div class="sk-card"><div class="sk" style="width:48%;height:11px"></div><div class="sk" style="width:64%;height:28px;margin-top:14px"></div></div>
+        <div class="sk-card"><div class="sk" style="width:48%;height:11px"></div><div class="sk" style="width:64%;height:28px;margin-top:14px"></div></div>
+        <div class="sk-card"><div class="sk" style="width:48%;height:11px"></div><div class="sk" style="width:64%;height:28px;margin-top:14px"></div></div>
+        <div class="sk-card"><div class="sk" style="width:48%;height:11px"></div><div class="sk" style="width:64%;height:28px;margin-top:14px"></div></div>
+        <div class="sk-card"><div class="sk" style="width:48%;height:11px"></div><div class="sk" style="width:64%;height:28px;margin-top:14px"></div></div>
+      </div>
+      <div class="skeleton-grid">
+        <div class="sk-card" style="grid-column:span 7"><div class="sk" style="width:40%;height:16px"></div><div class="sk" style="height:220px;margin-top:18px;border-radius:12px"></div></div>
+        <div class="sk-card" style="grid-column:span 5"><div class="sk" style="width:50%;height:16px"></div><div class="sk" style="height:220px;margin-top:18px;border-radius:12px"></div></div>
+        <div class="sk-card" style="grid-column:span 12"><div class="sk" style="width:32%;height:16px"></div><div class="sk" style="height:170px;margin-top:18px;border-radius:12px"></div></div>
+      </div>
     </div>
 
-    <div id="content" class="stack" hidden>
-      <!-- 1. Header + Hero summary -->
-      <section class="card hero">
-        <div class="hero-top">
-          <div class="seg" id="periodSeg" role="group" aria-label="조회 기간">
-            <span class="seg-thumb" aria-hidden="true"></span>
-            <button class="seg-btn" type="button" data-days="0" aria-pressed="true">전체</button>
-            <button class="seg-btn" type="button" data-days="7" aria-pressed="false">7일</button>
-            <button class="seg-btn" type="button" data-days="30" aria-pressed="false">30일</button>
-          </div>
-          <span class="stamp" id="metaStamp"></span>
-        </div>
-        <div class="hero-label">전체 사용자</div>
-        <div class="hero-value-row">
-          <span class="hero-num" id="heroUsers">0</span><span class="hero-unit">명</span>
-          <span id="heroDelta" class="delta-wrap"></span>
-        </div>
-        <div class="hero-sub" id="heroSub"></div>
-      </section>
+    <div class="state-card" id="stateCard" hidden></div>
 
-      <!-- 2. Core health — 3 ring gauges -->
-      <section class="card">
-        <div class="card-head"><h2 class="card-title">핵심 건강도</h2></div>
-        <div class="rings">
-          <div class="ring-item">
-            <div class="ring" id="ringActivation" role="img">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <circle class="ring-track" cx="60" cy="60" r="50"></circle>
-                <circle class="ring-arc" id="arcActivation" cx="60" cy="60" r="50"></circle>
-              </svg>
-              <div class="ring-val" id="valActivation">0%</div>
+    <div id="content" hidden>
+      <!-- KPI strip -->
+      <section class="kpi-strip" id="kpiStrip" aria-label="핵심 지표"></section>
+
+      <div class="bento">
+        <!-- 1. Hourly -->
+        <section class="card c7">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="eyebrow">Activity pattern</div>
+              <h2 class="card-title">시간대별 활동 패턴 <span style="font-weight:600;color:var(--muted);font-size:12px">KST 0~23시</span></h2>
+              <p class="card-sub" id="hourlySub"></p>
             </div>
-            <div class="ring-label">활성화율</div>
-            <div class="ring-sub" id="subActivation"></div>
-          </div>
-          <div class="ring-item">
-            <div class="ring" id="ringFeedback" role="img">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <circle class="ring-track" cx="60" cy="60" r="50"></circle>
-                <circle class="ring-arc amber" id="arcFeedback" cx="60" cy="60" r="50"></circle>
-              </svg>
-              <div class="ring-val" id="valFeedback">0%</div>
+            <div class="legend">
+              <span><i class="dot blue"></i>일지 작성 <b id="hourlyEntN">0</b></span>
+              <span><i class="dot amber"></i>코치 피드백 <b id="hourlyFbN">0</b></span>
             </div>
-            <div class="ring-label">피드백 응답률</div>
-            <div class="ring-sub" id="subFeedback"></div>
           </div>
-          <div class="ring-item">
-            <div class="ring" id="ringMission" role="img">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <circle class="ring-track" cx="60" cy="60" r="50"></circle>
-                <circle class="ring-arc" id="arcMission" cx="60" cy="60" r="50"></circle>
-              </svg>
-              <div class="ring-val" id="valMission">0%</div>
+          <div class="card-body hourly-grid">
+            <div class="chart-box">
+              <div id="hourlyChart" role="img" aria-label="시간대별 일지 작성 및 코치 피드백 막대 차트"></div>
+              <div class="chart-note" id="hourlyNote"></div>
             </div>
-            <div class="ring-label">미션 완료율</div>
-            <div class="ring-sub" id="subMission"></div>
+            <aside class="mini-side">
+              <div class="mini-title">최근 7일 추이</div>
+              <div class="mini-sub" id="miniSub">가입 / 일지 / 피드백</div>
+              <div class="spark" id="miniSpark" aria-hidden="true"></div>
+              <table class="mini-table" id="miniTable"></table>
+              <div class="mini-foot" id="miniFoot"></div>
+            </aside>
           </div>
-        </div>
-        <div class="status-row">
-          <span class="stat" id="statPending"></span>
-          <span class="stat" id="statReport"></span>
-          <span class="stat" id="statPush"></span>
-        </div>
-      </section>
+        </section>
 
-      <!-- 3. Client environment (v45) -->
-      <section class="card" id="envCard">
-        <div class="card-head">
-          <h2 class="card-title">접속 환경</h2>
-          <span class="env-tracked" id="envTracked"></span>
-        </div>
-        <div class="env-bar" id="envBar" role="img" aria-label="접속 환경 비율"></div>
-        <div class="env-legend" id="envLegend">
-          <span class="env-leg"><i class="env-dot standalone"></i>홈 화면 추가 <b id="envStandaloneCount">0명</b><em id="envStandalonePct">0%</em></span>
-          <span class="env-leg"><i class="env-dot browser"></i>웹 브라우저 <b id="envBrowserCount">0명</b><em id="envBrowserPct">0%</em></span>
-        </div>
-        <div class="env-empty" id="envEmpty" hidden>적용 이후 접속부터 집계돼요</div>
-        <div class="env-foot" id="envFoot"></div>
-      </section>
-
-      <!-- 4. Player journey funnel -->
-      <section class="card">
-        <div class="card-head"><h2 class="card-title">선수 여정</h2></div>
-        <div class="funnel" id="funnel"></div>
-      </section>
-
-      <!-- 4. Trend -->
-      <section class="card">
-        <div class="card-head">
-          <h2 class="card-title">추이</h2>
-          <div class="toggle" id="chartToggle" role="group" aria-label="추이 지표">
-            <button type="button" data-chart="entries" aria-pressed="true">일지</button>
-            <button type="button" data-chart="signups" aria-pressed="false">가입</button>
+        <!-- 2. Response speed -->
+        <section class="card c5">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="eyebrow">Response time</div>
+              <h2 class="card-title">코치 피드백 응답 속도</h2>
+              <p class="card-sub" id="responseSub">일지 작성 → 첫 피드백까지 경과 시간</p>
+            </div>
           </div>
-        </div>
-        <div class="trend-meta">
-          <span class="trend-caption" id="trendCaption"></span>
-          <span class="trend-total" id="trendTotal"></span>
-        </div>
-        <div class="chart-bars" id="trendBars"></div>
-        <div class="chart-axis" id="trendAxis"></div>
-      </section>
-
-      <!-- 5. Teams -->
-      <section class="card">
-        <div class="card-head">
-          <h2 class="card-title">팀 현황</h2>
-          <div class="toggle" id="sortToggle" role="group" aria-label="팀 정렬">
-            <button type="button" data-sort="pending" aria-pressed="true">대기 순</button>
-            <button type="button" data-sort="players" aria-pressed="false">선수 순</button>
-            <button type="button" data-sort="recent" aria-pressed="false">최신 순</button>
+          <div class="card-body">
+            <div class="stat-tiles" id="respTiles"></div>
+            <div class="hbar-list" id="respBuckets"></div>
+            <div class="card-foot" id="respFoot"></div>
           </div>
-        </div>
-        <div class="team-list" id="teamList"></div>
-      </section>
+        </section>
+
+        <!-- 3. Quality -->
+        <section class="card c7">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="eyebrow">Journal quality</div>
+              <h2 class="card-title">일지 품질 &amp; 컨디션</h2>
+              <p class="card-sub" id="qualitySub"></p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="quality-grid">
+              <div>
+                <div class="block-label">컨디션 분포 <span id="condAvg"></span></div>
+                <div id="condChart" role="img" aria-label="컨디션 1~5점 분포 차트"></div>
+                <div class="empty-rows" id="emptyRows"></div>
+              </div>
+              <div>
+                <div class="block-label">4대 역량 자가평가 <span id="skillsN"></span></div>
+                <div id="skillBars"></div>
+                <div class="meta-grid" id="qualityMeta"></div>
+                <div class="tag-chips" id="tagChips"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Positions -->
+        <section class="card c5">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="eyebrow">Positions</div>
+              <h2 class="card-title">선수 포지션 분포 및 활성화</h2>
+              <p class="card-sub" id="positionSub"></p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="pos-grid" id="posGrid"></div>
+            <div class="card-foot" id="posFoot"></div>
+          </div>
+        </section>
+
+        <!-- 5. Env × Push -->
+        <section class="card c12">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="eyebrow">Notification &amp; environment</div>
+              <h2 class="card-title">알림 × 접속 환경 교차 분석</h2>
+              <p class="card-sub" id="envSub"></p>
+            </div>
+          </div>
+          <div class="card-body env-grid">
+            <div>
+              <div class="split-bar" id="splitBar" role="img" aria-label="홈 화면 추가와 웹 브라우저 비율"></div>
+              <div class="split-legend" id="splitLegend"></div>
+              <div class="matrix-wrap">
+                <table class="matrix" id="envMatrix"></table>
+              </div>
+              <div class="env-note" id="envNote"></div>
+            </div>
+            <div>
+              <div class="env-side-title">역할별 알림 구독률</div>
+              <div id="rolePush"></div>
+              <div class="env-side-title mt">접속 상태 <span style="font-weight:600;color:var(--muted);font-size:10.5px">user_client_env.push_state</span></div>
+              <div class="chips" id="pushStateChips"></div>
+              <div class="env-note" id="pushStateNote"></div>
+              <div class="env-note" id="deviceNote" style="margin-top:10px"></div>
+            </div>
+          </div>
+          <div class="pushlog-strip">
+            <div class="pushlog-head">
+              <b>최근 24시간 푸시 로그 <span style="color:var(--muted);font-weight:600;font-size:11px">private.push_log</span></b>
+              <span id="pushlogTotal"></span>
+            </div>
+            <div class="pushlog-grid" id="pushlogGrid"></div>
+          </div>
+        </section>
+
+        <!-- 6. Teams -->
+        <section class="card c12">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="eyebrow">Team funnel</div>
+              <h2 class="card-title">팀별 퍼널 · 활성도</h2>
+              <p class="card-sub" id="teamSub"></p>
+            </div>
+            <div class="team-tools" id="sortToggle" role="group" aria-label="팀 정렬">
+              <button type="button" data-sort="default" aria-pressed="true">기본</button>
+              <button type="button" data-sort="players" aria-pressed="false">선수 순</button>
+              <button type="button" data-sort="entries" aria-pressed="false">일지 순</button>
+              <button type="button" data-sort="activation" aria-pressed="false">활성화율 순</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="teams" id="teamTable"></table>
+          </div>
+          <div class="team-foot" id="teamFoot"></div>
+        </section>
+
+        <!-- 7. Insights -->
+        <section class="card c12">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="eyebrow">Auto insights</div>
+              <h2 class="card-title">자동 생성 데이터 인사이트 3</h2>
+              <p class="card-sub">지금 실시간 수치로 바로 결정할 수 있는 것</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="insight-grid" id="insightGrid"></div>
+          </div>
+        </section>
+      </div>
 
       <p class="footnote" id="footStamp"></p>
     </div>
@@ -514,20 +595,26 @@
   <script src="../config.js"></script>
   <script>
     (function () {
+      "use strict";
       const cfg = window.ONPOINT_CONFIG || {};
       const key = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
       const nf = new Intl.NumberFormat("ko-KR");
-      const RING_C = 2 * Math.PI * 50;
+      const POS_NAMES = { MF: "미드필더", DF: "수비수", FW: "공격수", GK: "골키퍼" };
+      const FIELD_LABELS = [
+        ["todayTraining", "오늘 훈련"],
+        ["receivedFeedback", "받은 피드백"],
+        ["myThought", "수행 소감"],
+        ["selfFeedback", "개선 목표"]
+      ];
       const STATUS_LABEL = { alert: "주의", pending: "대기", healthy: "정상" };
-      const STATUS_RANK = { alert: 0, pending: 1, healthy: 2 };
-      const FUNNEL_COLORS = ["#3182F6", "#4E97F5", "#78B2F9", "#A6CCFB"];
+      const PUSH_STATE_LABEL = { on: "on", install: "install", none: "none", off: "off", denied: "denied" };
 
       let currentDays = 0;
-      let currentChart = "entries";
-      let currentSort = "pending";
+      let currentSort = "default";
       let data = null;
       let loading = false;
       let toastTimer = null;
+      let resizeTimer = null;
 
       const el = (id) => document.getElementById(id);
 
@@ -536,6 +623,11 @@
         return Number.isFinite(n) ? n : (fallback === undefined ? 0 : fallback);
       }
       function nfNum(v) { return nf.format(Math.round(num(v))); }
+      function dec(v, d) {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return "–";
+        return n.toFixed(d === undefined ? 1 : d);
+      }
       function pctText(v) {
         const n = Math.round(num(v) * 10) / 10;
         return (Number.isInteger(n) ? String(n) : n.toFixed(1)) + "%";
@@ -544,6 +636,11 @@
         const n = Math.round(num(v) * 10) / 10;
         return Number.isInteger(n) ? String(n) : n.toFixed(1);
       }
+      function escapeHtml(s) {
+        return String(s === null || s === undefined ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
       function parseDay(iso) {
         if (!iso) return null;
         const p = String(iso).split("-");
@@ -551,48 +648,38 @@
         const t = Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
         return Number.isFinite(t) ? t : null;
       }
-      function fmtDate(iso) {
+      function shortDay(iso) {
         const p = String(iso || "").split("-");
         if (p.length !== 3) return iso || "";
-        return Number(p[1]) + "월 " + Number(p[2]) + "일";
+        return Number(p[1]) + "-" + String(Number(p[2])).padStart(2, "0");
       }
-      function fmtShort(iso) {
+      function dayWeekday(iso) {
+        const t = parseDay(iso);
+        if (t === null) return "";
+        return ["일", "월", "화", "수", "목", "금", "토"][new Date(t).getUTCDay()];
+      }
+      function mmdd(iso) {
         const p = String(iso || "").split("-");
-        if (p.length !== 3) return "";
-        return Number(p[1]) + "/" + Number(p[2]);
+        if (p.length !== 3) return iso || "–";
+        return p[1] + "-" + p[2];
       }
-      function daysBetween(fromIso, toIso) {
-        const a = parseDay(fromIso), b = parseDay(toIso);
-        if (a === null || b === null) return null;
-        return Math.round((b - a) / 86400000);
+      function niceTop(maxVal) {
+        const m = Math.max(1, maxVal);
+        const steps = [1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100];
+        for (let i = 0; i < steps.length; i++) {
+          if (m <= steps[i] * 1.25 && steps[i] >= 4) return { top: steps[i], mid: steps[i] / 2 };
+        }
+        const pow = Math.pow(10, Math.floor(Math.log10(m)));
+        const top = Math.ceil(m / (pow / 2)) * (pow / 2);
+        return { top: top, mid: top / 2 };
       }
-      function relDay(team, todayIso) {
-        if (!team || !team.last_active_day) return "기록 없음";
-        const d = daysBetween(team.last_active_day, todayIso);
-        if (d === null) return "기록 없음";
-        if (d <= 0) return "오늘";
-        if (d === 1) return "어제";
-        return d + "일 전";
-      }
-      function safeTeamLabel(t) { return (t && typeof t.label === "string" && t.label) ? t.label : "팀"; }
-      function teamStatus(t) {
-        const s = t && t.status;
-        return (s === "alert" || s === "pending") ? s : "healthy";
-      }
-
       function showError(title, desc) {
         el("skeleton").hidden = true;
         el("content").hidden = true;
         const box = el("stateCard");
         box.hidden = false;
-        box.textContent = "";
-        const st = document.createElement("strong");
-        st.textContent = title;
-        const p = document.createElement("div");
-        p.textContent = desc;
-        box.append(st, p);
+        box.innerHTML = "<strong>" + escapeHtml(title) + "</strong><div>" + escapeHtml(desc) + "</div>";
       }
-
       function showToast(msg) {
         const t = el("toast");
         t.textContent = msg;
@@ -601,425 +688,603 @@
         toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
       }
 
-      /* ---------- Ring gauges ---------- */
-      function setRing(id, pct) {
-        const arc = el("arc" + id);
-        if (!arc) return;
-        const p = Math.max(0, Math.min(100, num(pct)));
-        arc.style.strokeDasharray = String(RING_C);
-        arc.style.strokeDashoffset = String(RING_C * (1 - p / 100));
-        arc.style.opacity = p > 0 ? "1" : "0";
-      }
-      function setStat(node, dotClass, label, value, extra, danger) {
-        node.textContent = "";
-        const dot = document.createElement("i");
-        dot.className = "sdot " + dotClass;
-        node.append(dot, document.createTextNode(label));
-        const b = document.createElement("b");
-        b.textContent = value;
-        if (danger) b.className = "danger";
-        node.append(b);
-        if (extra) {
-          const s = document.createElement("small");
-          s.textContent = extra;
-          node.append(s);
-        }
-      }
-      function renderRings(d) {
+      /* ================================================================
+         KPI strip
+         ================================================================ */
+      function renderKpis(d) {
         const t = d.totals || {};
-        const act = pctText(t.activation_rate);
-        const fb = pctText(t.feedback_rate);
-        const ms = pctText(t.mission_rate);
-        setRing("Activation", t.activation_rate);
-        setRing("Feedback", t.feedback_rate);
-        setRing("Mission", t.mission_rate);
-        el("valActivation").textContent = act;
-        el("valFeedback").textContent = fb;
-        el("valMission").textContent = ms;
-        el("subActivation").textContent = "첫 일지 " + nfNum(t.activated_players) + " / " + nfNum(t.players) + "명";
-        el("subFeedback").textContent = "평균 " + hoursText(t.avg_response_hours) + "시간";
-        el("subMission").textContent = "완료 " + nfNum(t.missions_done) + " / " + nfNum(t.missions_total) + "건";
-        el("ringActivation").setAttribute("aria-label", "활성화율 " + act);
-        el("ringFeedback").setAttribute("aria-label", "피드백 응답률 " + fb);
-        el("ringMission").setAttribute("aria-label", "미션 완료율 " + ms);
-
-        const over48 = num(t.pending_over_48h);
-        setStat(el("statPending"), over48 > 0 ? "red" : "amber", "대기 피드백",
-          nfNum(t.pending_entries) + "건", "(48h+ " + nfNum(over48) + ")", over48 > 0);
-        setStat(el("statReport"), "green", "주간 리포트",
-          nfNum(t.reports_sent_this_week) + "명", "(" + pctText(t.report_week_rate) + ")");
-        setStat(el("statPush"), "blue", "알림 구독",
-          nfNum(num(t.push_players) + num(t.push_coaches)) + "명", "(" + pctText(t.push_coverage_rate) + ")");
-      }
-
-      /* ---------- Client environment (v45) ---------- */
-      function renderClientEnv(d) {
-        const e = (d && d.client_env && typeof d.client_env === "object") ? d.client_env : {};
-        const tracked = num(e.tracked_users);
-        const standalone = num(e.standalone_users);
-        const browser = num(e.browser_users);
-        const ios = num(e.ios_users);
-        const android = num(e.android_users);
-        const rate = tracked > 0 ? Math.max(0, Math.min(100, num(e.standalone_rate))) : 0;
-        const bar = el("envBar");
-        const legend = el("envLegend");
-        const empty = el("envEmpty");
-        const foot = el("envFoot");
-        bar.textContent = "";
-        foot.textContent = "";
-        foot.hidden = false;
-        el("envTracked").textContent = tracked > 0 ? "집계 " + nfNum(tracked) + "명" : "";
-
-        if (tracked === 0) {
-          legend.hidden = true;
-          empty.hidden = false;
-          foot.hidden = true;
-          const seg = document.createElement("span");
-          seg.className = "env-seg empty-full";
-          seg.style.flex = "1 1 100%";
-          bar.appendChild(seg);
-          bar.setAttribute("aria-label", "접속 환경 집계 전");
-          empty.textContent = "적용 이후 접속부터 집계돼요";
-          return;
-        }
-
-        legend.hidden = false;
-        empty.hidden = true;
-        const browserRate = Math.max(0, 100 - rate);
-
-        function seg(cls, count, p, label) {
-          const s = document.createElement("span");
-          s.className = "env-seg " + cls;
-          s.style.flex = (count > 0 ? p : 0) + " 1 0px";
-          if (count > 0 && p >= 18) {
-            const t = document.createElement("span");
-            t.className = "env-seg-label";
-            t.textContent = label + " " + Math.round(p) + "%";
-            s.appendChild(t);
-          }
-          return s;
-        }
-        bar.appendChild(seg("standalone", standalone, rate, "홈 화면 추가"));
-        bar.appendChild(seg("browser", browser, browserRate, "웹 브라우저"));
-        bar.setAttribute("aria-label", "홈 화면 추가 " + pctText(rate) + ", 웹 브라우저 " + pctText(browserRate));
-
-        el("envStandaloneCount").textContent = nfNum(standalone) + "명";
-        el("envStandalonePct").textContent = pctText(rate);
-        el("envBrowserCount").textContent = nfNum(browser) + "명";
-        el("envBrowserPct").textContent = pctText(browserRate);
-
-        const bits = ["iOS " + nfNum(ios) + "명", "Android " + nfNum(android) + "명"];
-        const other = Math.max(0, tracked - ios - android);
-        if (other > 0) bits.push("기타 " + nfNum(other) + "명");
-        bits.forEach((txt) => {
-          const s = document.createElement("span");
-          s.textContent = txt;
-          foot.appendChild(s);
-        });
-      }
-
-      /* ---------- Funnel ---------- */
-      function renderFunnel(d) {
-        const t = d.totals || {};
-        const players = num(t.players);
-        const steps = [
-          { name: "가입 선수", value: players },
-          { name: "첫 일지 작성", value: num(t.activated_players) },
-          { name: "최근 7일 기록", value: num(t.wau_players) },
-          { name: "피드백 수령", value: num(t.feedback_received_players) }
+        const e = d.env_push_cross || {};
+        const ep = (e.role_push || []).find((r) => r.role === "player") || {};
+        const epc = (e.role_push || []).find((r) => r.role === "coach") || {};
+        const fbGood = num(t.feedback_rate) >= 90;
+        const actGood = num(t.activation_rate) >= 80;
+        const cards = [
+          { label: "실사용자 팀", num: nfNum(t.teams), unit: "팀", sub: "테스트 팀 3곳 제외", badge: "실시간", tone: "blue" },
+          { label: "코치", num: nfNum(t.coaches), unit: "명", sub: "알림 ON " + nfNum(t.push_coaches) + "명 · 활성 코치", badge: pctText(epc.rate_pct || 0) + " 알림", tone: "green" },
+          { label: "선수", num: nfNum(t.players), unit: "명", sub: "일지 작성 " + nfNum(t.activated_players) + "명 · 등록 선수", badge: pctText(t.activation_rate) + " 활성", tone: "blue" },
+          { label: "일지", num: nfNum(t.entries), unit: "건", sub: (num(d.days) > 0 ? "최근 " + num(d.days) + "일 · " : "1인당 ") + (num(d.days) > 0 ? "작성 " + nfNum(t.joined_today) + "명 가입" : numberOrDash(t.avg_entries_per_player) + "건"), badge: "작성 선수당 " + numberOrDash(d.entries_per_active_player) + "건", tone: "gray" },
+          { label: "피드백 응답률", num: pctText(t.feedback_rate), unit: "", sub: "평균 응답 " + hoursText(t.avg_response_hours) + "h · " + nfNum(t.feedback) + "건", badge: fbGood ? "루프 가동" : "확인 필요", tone: fbGood ? "green" : "amber" },
+          { label: "활성화율", num: pctText(t.activation_rate), unit: "", sub: nfNum(t.activated_players) + "/" + nfNum(t.players) + "명 · WAU " + pctText(t.wau_rate), badge: actGood ? "양호" : "확인 필요", tone: actGood ? "green" : "amber" }
         ];
-        const box = el("funnel");
-        box.textContent = "";
-        steps.forEach((s, i) => {
-          const row = document.createElement("div");
-          row.className = "fstep";
-          const head = document.createElement("div");
-          head.className = "fstep-head";
-          const name = document.createElement("span");
-          name.className = "fname";
-          name.textContent = s.name;
-          const val = document.createElement("span");
-          val.className = "fval";
-          const cnt = document.createElement("b");
-          cnt.textContent = nfNum(s.value) + "명";
-          const pct = document.createElement("span");
-          pct.textContent = " · " + (players > 0 ? Math.round(s.value / players * 100) : 0) + "%";
-          val.append(cnt, pct);
-          head.append(name, val);
-          const track = document.createElement("div");
-          track.className = "ftrack";
-          const fill = document.createElement("div");
-          fill.className = "ffill";
-          fill.style.background = FUNNEL_COLORS[i] || "#3182F6";
-          const w = players > 0 ? Math.max(s.value > 0 ? 3 : 0, Math.min(100, (s.value / players) * 100)) : 0;
-          fill.style.width = "0%";
-          track.appendChild(fill);
-          row.append(head, track);
-          box.appendChild(row);
-          requestAnimationFrame(() => { fill.style.width = w + "%"; });
-        });
+        el("kpiStrip").innerHTML = cards.map((c) =>
+          '<article class="kpi">' +
+            '<div class="kpi-top"><span class="kpi-label">' + escapeHtml(c.label) + '</span>' +
+            '<span class="badge ' + c.tone + '">' + escapeHtml(c.badge) + '</span></div>' +
+            '<div class="kpi-value"><span class="kpi-num">' + escapeHtml(c.num) + '</span>' +
+            (c.unit ? '<span class="kpi-unit">' + escapeHtml(c.unit) + '</span>' : '') + '</div>' +
+            '<div class="kpi-sub">' + escapeHtml(c.sub) + '</div>' +
+          '</article>'
+        ).join("");
+      }
+      function numberOrDash(v) {
+        if (v === null || v === undefined || v === "") return "–";
+        return escapeHtml(String(Math.round(num(v) * 100) / 100));
       }
 
-      /* ---------- Trend ---------- */
-      function renderTrend(d) {
-        const isEntries = currentChart === "entries";
-        const rows = isEntries
-          ? (Array.isArray(d.daily_entries) ? d.daily_entries : [])
-          : (Array.isArray(d.daily_signups) ? d.daily_signups : []);
-        const key = isEntries ? "entries" : "new_total";
-        const unit = isEntries ? "건" : "명";
-        const word = isEntries ? "일지" : "신규";
-        const barsBox = el("trendBars");
-        const axisBox = el("trendAxis");
-        const caption = el("trendCaption");
-        const totalEl = el("trendTotal");
-        barsBox.textContent = "";
-        axisBox.textContent = "";
+      /* ================================================================
+         1. Hourly activity
+         ================================================================ */
+      function drawHourly() {
+        const box = el("hourlyChart");
+        if (!box || !data) return;
+        const h = data.hourly || {};
+        const ent = Array.isArray(h.entries_by_hour) && h.entries_by_hour.length === 24 ? h.entries_by_hour.map((v) => num(v)) : new Array(24).fill(0);
+        const fb = Array.isArray(h.feedback_by_hour) && h.feedback_by_hour.length === 24 ? h.feedback_by_hour.map((v) => num(v)) : new Array(24).fill(0);
+        const totalEnt = ent.reduce((a, b) => a + b, 0);
+        const totalFb = fb.reduce((a, b) => a + b, 0);
 
-        const total = rows.reduce((a, r) => a + num(r[key]), 0);
-        totalEl.textContent = "합계 " + nfNum(total) + unit;
+        const W = Math.max(300, Math.floor(box.clientWidth || 600));
+        const narrow = W < 480;
+        const H = narrow ? 214 : 252;
+        const padL = narrow ? 26 : 32, padR = 8, padT = 24, padB = 26;
+        const cw = W - padL - padR;
+        const ch = H - padT - padB;
+        const slot = cw / 24;
+        const bw = Math.max(3, Math.min(11, slot * 0.34));
+        const maxVal = Math.max(1, ...ent, ...fb);
+        const scale = niceTop(maxVal);
+        const top = scale.top;
+        const y = (v) => padT + ch - (v / top) * ch;
+        const cx = (hr) => padL + slot * (hr + 0.5);
 
-        if (!rows.length) {
-          caption.textContent = "표시할 기간 데이터가 없습니다";
+        let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="presentation">';
+        // peak band 19:30 ~ 24:00
+        const bandX1 = padL + slot * 19.5;
+        const bandX2 = padL + cw;
+        s += '<rect x="' + bandX1.toFixed(1) + '" y="' + padT + '" width="' + Math.max(0, bandX2 - bandX1).toFixed(1) + '" height="' + ch + '" rx="6" fill="#2563EB" opacity="0.05"/>';
+        // grid
+        [0, scale.mid, top].forEach((val) => {
+          const yy = y(val);
+          s += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="' + (val === 0 ? '#DDE4EC' : '#EDF1F6') + '" stroke-width="1"/>';
+          s += '<text x="' + (padL - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#94A3B8" font-weight="600">' + val + '</text>';
+        });
+        // 17:00 reminder line
+        const lineX = padL + slot * 17;
+        s += '<line x1="' + lineX.toFixed(1) + '" x2="' + lineX.toFixed(1) + '" y1="' + (padT - 2) + '" y2="' + (padT + ch) + '" stroke="#EF4444" stroke-width="1.4" stroke-dasharray="4 3"/>';
+        s += '<text x="' + (lineX - 4).toFixed(1) + '" y="' + (padT - 9) + '" text-anchor="end" font-size="10" fill="#EF4444" font-weight="700">17:00 리마인드</text>';
+        // bars
+        for (let hr = 0; hr < 24; hr++) {
+          const x0 = cx(hr);
+          const ev = ent[hr], fv = fb[hr];
+          const showVal = !narrow || ev === maxVal || fv === maxVal;
+          if (ev > 0) {
+            const bh = Math.max(2, (ev / top) * ch);
+            s += '<rect x="' + (x0 - bw - 0.8).toFixed(1) + '" y="' + (padT + ch - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2.5" fill="#2563EB"/>';
+            if (showVal) s += '<text x="' + (x0 - bw / 2 - 0.8).toFixed(1) + '" y="' + (padT + ch - bh - 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">' + ev + '</text>';
+          }
+          if (fv > 0) {
+            const bh = Math.max(2, (fv / top) * ch);
+            s += '<rect x="' + (x0 + 0.8).toFixed(1) + '" y="' + (padT + ch - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2.5" fill="#F59E0B"/>';
+            if (showVal) s += '<text x="' + (x0 + bw / 2 + 0.8).toFixed(1) + '" y="' + (padT + ch - bh - 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">' + fv + '</text>';
+          }
+        }
+        // x labels
+        const every = narrow ? 6 : 3;
+        for (let hr = 0; hr < 24; hr += every) {
+          s += '<text x="' + cx(hr).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="#94A3B8" font-weight="600">' + hr + '</text>';
+        }
+        s += '<text x="' + (W - padR) + '" y="' + (H - 8) + '" text-anchor="end" font-size="9" fill="#CBD5E1" font-weight="600">시 (KST)</text>';
+        if (totalEnt === 0 && totalFb === 0) {
+          s += '<text x="' + (padL + cw / 2) + '" y="' + (padT + ch / 2) + '" text-anchor="middle" font-size="12" fill="#94A3B8" font-weight="600">이 기간에 기록된 활동이 없습니다</text>';
+        }
+        s += '</svg>';
+        box.innerHTML = s;
+      }
+
+      function renderHourly(d) {
+        const h = d.hourly || {};
+        const ent = Array.isArray(h.entries_by_hour) ? h.entries_by_hour.map((v) => num(v)) : new Array(24).fill(0);
+        const fb = Array.isArray(h.feedback_by_hour) ? h.feedback_by_hour.map((v) => num(v)) : new Array(24).fill(0);
+        const totalEnt = ent.reduce((a, b) => a + b, 0);
+        const totalFb = fb.reduce((a, b) => a + b, 0);
+        el("hourlyEntN").textContent = nfNum(totalEnt) + "건";
+        el("hourlyFbN").textContent = nfNum(totalFb) + "건";
+
+        const peakE = ent.indexOf(Math.max.apply(null, ent));
+        const peakF = fb.indexOf(Math.max.apply(null, fb));
+        let sub = "";
+        if (totalEnt > 0) {
+          const late = ent.slice(19).reduce((a, b) => a + b, 0);
+          sub = "일지 작성은 " + peakE + "시대 피크, 코치 피드백은 " + (fb[peakF] > 0 ? peakF + "시대(" + fb[peakF] + "건)" : "기록 없음") + "에 몰려 있음 · 19~23시 작성 " + Math.round((late / totalEnt) * 100) + "%";
+        } else {
+          sub = "선택한 기간에 작성된 일지가 없습니다";
+        }
+        el("hourlySub").textContent = sub;
+        el("hourlyNote").textContent = totalEnt === 0 ? "※ 기간 내 활동 기록이 없습니다" : "※ 최근 7일 추이와 함께 시간대별 작성·피드백 리듬을 실시간 집계합니다";
+
+        drawHourly();
+
+        // last 7 days table
+        const signMap = {}, entMap = {}, fbMap = {};
+        (Array.isArray(d.daily_signups) ? d.daily_signups : []).forEach((r) => { signMap[r.day] = num(r.new_total); });
+        (Array.isArray(d.daily_entries) ? d.daily_entries : []).forEach((r) => { entMap[r.day] = num(r.entries); });
+        (Array.isArray(d.daily_feedback) ? d.daily_feedback : []).forEach((r) => { fbMap[r.day] = num(r.feedback); });
+        const allDays = Array.from(new Set([].concat(Object.keys(signMap), Object.keys(entMap), Object.keys(fbMap)))).sort();
+        const days = allDays.slice(-7);
+        el("miniSub").textContent = (days.length ? shortDay(days[0]) + " ~ " + shortDay(days[days.length - 1]) + " · " : "") + "가입 / 일지 / 피드백";
+        const rows = days.map((day) => ({ day: day, s: signMap[day] || 0, e: entMap[day] || 0, f: fbMap[day] || 0 }));
+        const maxE = Math.max(1, ...rows.map((r) => r.e));
+        let html = '<thead><tr><th>날짜</th><th>가입</th><th>일지</th><th>피드백</th></tr></thead><tbody>';
+        rows.forEach((r) => {
+          const cls = r.f > 0 ? "hl-fb" : (r.e > 0 ? "hl-ent" : "");
+          html += '<tr class="' + cls + '"><td>' + shortDay(r.day) + ' (' + dayWeekday(r.day) + ')</td>' +
+            '<td class="' + (r.s ? '' : 'zero') + '">' + nfNum(r.s) + '</td>' +
+            '<td class="' + (r.e ? '' : 'zero') + '">' + nfNum(r.e) + '</td>' +
+            '<td class="' + (r.f ? '' : 'zero') + '">' + nfNum(r.f) + '</td></tr>';
+        });
+        html += '</tbody>';
+        el("miniTable").innerHTML = rows.length ? html : '<tbody><tr><td colspan="4" style="text-align:center;color:#94A3B8;padding:14px 0">표시할 일별 데이터가 없습니다</td></tr></tbody>';
+
+        // sparkline (entries)
+        if (rows.length >= 2) {
+          const w = 200, hgt = 42, pad = 5;
+          const step = (w - pad * 2) / (rows.length - 1);
+          const pts = rows.map((r, i) => (pad + i * step).toFixed(1) + "," + (hgt - pad - (r.e / maxE) * (hgt - pad * 2)).toFixed(1)).join(" ");
+          const area = pad + "," + (hgt - pad) + " " + pts + " " + (pad + (rows.length - 1) * step).toFixed(1) + "," + (hgt - pad);
+          el("miniSpark").innerHTML = '<svg viewBox="0 0 ' + w + ' ' + hgt + '" preserveAspectRatio="none" role="presentation">' +
+            '<polygon points="' + area + '" fill="#DBEAFE" opacity="0.7"/>' +
+            '<polyline points="' + pts + '" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+        } else {
+          el("miniSpark").innerHTML = "";
+        }
+        const sumS = rows.reduce((a, r) => a + r.s, 0), sumE = rows.reduce((a, r) => a + r.e, 0), sumF = rows.reduce((a, r) => a + r.f, 0);
+        el("miniFoot").textContent = "최근 7일 합계 · 가입 " + nfNum(sumS) + "명 · 일지 " + nfNum(sumE) + "건 · 피드백 " + nfNum(sumF) + "건";
+      }
+
+      /* ================================================================
+         2. Response speed
+         ================================================================ */
+      function renderResponse(d) {
+        const r = d.response_speed || {};
+        const t = d.totals || {};
+        const buckets = Array.isArray(r.buckets) ? r.buckets : [];
+        el("responseSub").textContent = "일지 작성 → 첫 피드백까지 경과 시간 (" + (num(r.n) > 0 ? "대상 " + nfNum(r.n) + "건" : "집계 전") + ")";
+        const tiles = [
+          ["최소", r.min_h, "h"],
+          ["중앙값", r.p50_h, "h"],
+          ["평균", r.avg_h, "h"],
+          ["최대", r.max_h, "h"]
+        ];
+        el("respTiles").innerHTML = tiles.map((it) =>
+          '<div class="tile"><div class="tile-label">' + it[0] + '</div><div class="tile-value">' +
+          (num(r.n) > 0 ? hoursText(it[1]) : "–") + '<small>' + (num(r.n) > 0 ? it[2] : '') + '</small></div></div>'
+        ).join("");
+
+        const maxN = Math.max(1, ...buckets.map((b) => num(b.n)));
+        el("respBuckets").innerHTML = buckets.length ? buckets.map((b) => {
+          const n = num(b.n), p = num(b.pct);
+          const w = n > 0 ? Math.max(4, Math.round((n / maxN) * 100)) : 0;
+          return '<div class="hbar-row"><span class="hbar-label">' + escapeHtml(b.label) + '</span>' +
+            '<div class="hbar-track"><div class="hbar-fill' + (n === maxN && n > 0 ? '' : ' dim') + '" style="width:' + w + '%"></div></div>' +
+            '<span class="hbar-val' + (n ? '' : ' zero') + '">' + nfNum(n) + '건 · ' + pctText(p) + '</span></div>';
+        }).join("") : '<div class="empty-msg">응답 속도 데이터가 없습니다</div>';
+
+        const counts = Array.isArray(r.per_coach_counts) ? r.per_coach_counts : [];
+        let foot = '응답률 <b>' + pctText(t.feedback_rate) + '</b> (' + nfNum(r.n) + '/' + nfNum(t.entries) + ') · 피드백 작성 코치 <b>' + nfNum(r.active_coaches) + '명</b>';
+        if (counts.length) foot += ' · 코치별 처리 ' + counts.map((c) => nfNum(c) + '건').join(' / ');
+        if (num(r.active_coaches) <= 1 && num(r.n) > 0) foot += '<span class="warn-chip">1인 전담</span>';
+        if (num(r.negative_raw) > 0) foot += '<br>※ 음수 원시값 ' + nfNum(r.negative_raw) + '건은 0으로 보정';
+        el("respFoot").innerHTML = foot;
+      }
+
+      /* ================================================================
+         3. Quality & condition
+         ================================================================ */
+      function renderQuality(d) {
+        const q = d.quality || {};
+        const n = num(q.n);
+        el("qualitySub").textContent = "훈련 일지 " + nfNum(q.kind_training) + "건 (경기 복기 " + nfNum(q.kind_match) + "건) · 4대 역량 자가평가 n=" + nfNum((q.scores_avg || {}).n);
+        el("condAvg").textContent = "평균 " + dec(q.condition_avg, 2);
+
+        const dist = q.condition_dist || {};
+        const vals = [1, 2, 3, 4, 5].map((k) => num(dist[String(k)]));
+        const maxV = Math.max(1, ...vals);
+        const cw = 280, ch = 150, padL = 26, padR = 6, padT = 16, padB = 22;
+        const iw = cw - padL - padR, ih = ch - padT - padB;
+        const maxAxis = Math.max(4, Math.ceil(maxV / 4) * 4);
+        let svg = '<svg viewBox="0 0 ' + cw + ' ' + ch + '" width="100%" height="auto" role="presentation">';
+        [0, maxAxis / 2, maxAxis].forEach((v) => {
+          const yy = padT + ih - (v / maxAxis) * ih;
+          svg += '<line x1="' + padL + '" x2="' + (cw - padR) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="' + (v === 0 ? '#DDE4EC' : '#EDF1F6') + '"/>';
+          svg += '<text x="' + (padL - 5) + '" y="' + (yy + 3) + '" text-anchor="end" font-size="8.5" fill="#94A3B8" font-weight="600">' + v + '</text>';
+        });
+        const slot = iw / 5;
+        vals.forEach((v, i) => {
+          const bw = Math.min(26, slot * 0.52);
+          const x = padL + slot * (i + 0.5) - bw / 2;
+          const bh = v > 0 ? Math.max(2, (v / maxAxis) * ih) : 0;
+          const yy = padT + ih - bh;
+          if (v > 0) svg += '<rect x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4" fill="' + (i + 1 >= 3 ? '#2563EB' : '#A5C8FB') + '"/>';
+          svg += '<text x="' + (padL + slot * (i + 0.5)).toFixed(1) + '" y="' + (yy - 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + (v ? '#1E40AF' : '#CBD5E1') + '">' + v + '</text>';
+          svg += '<text x="' + (padL + slot * (i + 0.5)).toFixed(1) + '" y="' + (ch - 6) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#94A3B8">' + (i + 1) + '점</text>';
+        });
+        if (n === 0) svg += '<text x="' + (cw / 2) + '" y="' + (padT + ih / 2) + '" text-anchor="middle" font-size="11" fill="#94A3B8">컨디션 데이터가 없습니다</text>';
+        svg += '</svg>';
+        el("condChart").innerHTML = svg;
+
+        const fields = q.fields || {};
+        el("emptyRows").innerHTML = FIELD_LABELS.map((f) => {
+          const info = fields[f[0]] || {};
+          const p = num(info.empty_pct);
+          return '<div class="empty-row"><span>' + f[1] + '</span><div class="track"><i style="width:' + Math.max(0, Math.min(100, p)) + '%"></i></div><span class="pct">' + pctText(p) + '</span></div>';
+        }).join("");
+
+        const sc = q.scores_avg || {};
+        el("skillsN").textContent = "5점 · n=" + nfNum(sc.n);
+        const skills = [["피지컬", sc.phys], ["멘탈", sc.mental], ["기술", sc.tech], ["전술", sc.tact]];
+        el("skillBars").innerHTML = skills.map((sk) => {
+          const v = num(sk[1]);
+          const w = Math.max(0, Math.min(100, (v / 5) * 100));
+          return '<div class="skill-row"><span class="skill-name">' + sk[0] + '</span>' +
+            '<div class="skill-track"><div class="skill-fill' + (v >= 3.7 ? ' green' : '') + '" style="width:' + w + '%"></div></div>' +
+            '<span class="skill-val">' + (num(sc.n) > 0 ? dec(v, 2) : '–') + '</span></div>';
+        }).join("");
+
+        const all3 = num(q.all3_reflection_empty_and_no_scores);
+        el("qualityMeta").innerHTML =
+          '<div class="meta-tile"><div class="meta-k">평균 본문 글자</div><div class="meta-v">' + dec(q.avg_chars, 1) + '자<small>최소 ' + nfNum(q.min_chars) + ' · 최대 ' + nfNum(q.max_chars) + '</small></div></div>' +
+          '<div class="meta-tile"><div class="meta-k">평균 훈련 시간</div><div class="meta-v">' + dec(q.avg_minutes, 1) + '분</div></div>' +
+          '<div class="meta-tile"><div class="meta-k">전술보드 첨부</div><div class="meta-v">' + nfNum(q.board_count) + '건<small>' + (n > 0 ? pctText(Math.round((num(q.board_count) / n) * 1000) / 10) : '0%') + '</small></div></div>' +
+          '<div class="meta-tile"><div class="meta-k">회고·역량 모두 비어 있음</div><div class="meta-v">' + nfNum(all3) + '건<small>' + (n > 0 ? pctText(Math.round((all3 / n) * 1000) / 10) : '0%') + '</small></div></div>';
+
+        const tags = Array.isArray(q.top_tags) ? q.top_tags : [];
+        el("tagChips").innerHTML = tags.length
+          ? tags.map((t) => '<span class="tag-chip">' + escapeHtml(t.tag) + ' <b>' + nfNum(t.n) + '</b></span>').join("")
+          : '<span class="empty-msg" style="padding:0">집중 포인트 태그가 없습니다</span>';
+      }
+
+      /* ================================================================
+         4. Positions
+         ================================================================ */
+      function renderPositions(d) {
+        const list = Array.isArray(d.positions) ? d.positions : [];
+        const t = d.totals || {};
+        el("positionSub").textContent = "선수 " + nfNum(t.players) + "명 · 일지 작성 선수 " + nfNum(t.activated_players) + "명 · 일지 " + nfNum(t.entries) + "건";
+        if (!list.length) {
+          el("posGrid").innerHTML = '<div class="empty-msg" style="grid-column:span 2">포지션 데이터가 없습니다</div>';
+          el("posFoot").textContent = "";
           return;
         }
+        el("posGrid").innerHTML = list.map((p) => {
+          const rate = num(p.activation_pct);
+          const cls = rate >= 90 ? "" : (rate >= 75 ? " amber" : " red");
+          const hasPlayers = num(p.players) > 0;
+          return '<div class="pos-card">' +
+            '<div class="pos-head"><span class="pos-code">' + escapeHtml(p.pos) + '</span><span class="pos-name">' + escapeHtml(POS_NAMES[p.pos] || "") + '</span></div>' +
+            '<div class="pos-players">선수 ' + nfNum(p.players) + '명</div>' +
+            '<div class="pos-line">일지 작성 ' + (hasPlayers ? nfNum(p.active_players) + '명 · ' + pctText(rate) : '–') + '</div>' +
+            '<div class="pos-line">일지 ' + nfNum(p.entries) + '건 · 작성 선수당 ' + dec(p.avg_entries, 1) + '건</div>' +
+            '<div class="pos-track"><div class="pos-fill' + cls + '" style="width:' + Math.max(0, Math.min(100, rate)) + '%"></div></div>' +
+            '<div class="pos-pct">활성화율 ' + (hasPlayers ? pctText(rate) : '–') + '</div>' +
+          '</div>';
+        }).join("");
 
-        const gap = rows.length > 14 ? "3px" : "8px";
-        barsBox.style.gap = gap;
-        axisBox.style.gap = gap;
-        const maxVal = rows.reduce((m, r) => Math.max(m, num(r[key])), 0);
-        const selectedIdx = rows.length - 1;
-
-        function setCaption(r) {
-          caption.textContent = fmtDate(r.day) + " · " + word + " " + nfNum(r[key]) + unit;
-        }
-        function ariaText(r) {
-          let s = fmtDate(r.day) + " · " + word + " " + nfNum(r[key]) + unit;
-          if (!isEntries && r.cum_total !== undefined && r.cum_total !== null) {
-            s += " (누적 " + nfNum(r.cum_total) + "명)";
-          }
-          return s;
-        }
-
-        const barEls = [];
-        rows.forEach((r, idx) => {
-          const v = num(r[key]);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "bar-btn";
-          btn.setAttribute("aria-label", ariaText(r));
-          btn.setAttribute("aria-pressed", idx === selectedIdx ? "true" : "false");
-          const fill = document.createElement("span");
-          fill.className = "bar-fill";
-          const pct = maxVal > 0 ? (v / maxVal) * 100 : 0;
-          fill.style.height = v > 0 ? Math.max(2, pct) + "%" : "4px";
-          btn.appendChild(fill);
-          function pick() {
-            barEls.forEach((b, i) => b.setAttribute("aria-pressed", i === idx ? "true" : "false"));
-            setCaption(r);
-          }
-          btn.addEventListener("click", pick);
-          btn.addEventListener("mouseenter", pick);
-          btn.addEventListener("focus", pick);
-          barEls.push(btn);
-          barsBox.appendChild(btn);
-        });
-
-        const labelIdx = rows.length <= 7
-          ? rows.map((_, i) => i)
-          : [0, Math.floor((rows.length - 1) / 2), rows.length - 1];
-        rows.forEach((r, idx) => {
-          const cell = document.createElement("div");
-          cell.className = "axis-cell";
-          if (labelIdx.indexOf(idx) !== -1) {
-            const s = document.createElement("span");
-            s.textContent = fmtShort(r.day);
-            cell.appendChild(s);
-          }
-          axisBox.appendChild(cell);
-        });
-
-        setCaption(rows[selectedIdx]);
+        const hist = Array.isArray(d.entries_per_player_hist) ? d.entries_per_player_hist : [];
+        const totalActive = hist.reduce((a, h) => a + num(h.players), 0);
+        let foot = "작성 선수(" + nfNum(totalActive || t.activated_players) + "명) 기준 1인당 평균 일지 " + numberOrDash(d.entries_per_active_player) + "건";
+        if (hist.length) foot += " · " + hist.map((h) => nfNum(h.players) + "명 " + nfNum(h.entries) + "건").join(" / ");
+        el("posFoot").textContent = foot;
       }
 
-      /* ---------- Teams ---------- */
-      function teamFigure(tm) {
-        const pending = num(tm.pending_entries);
-        const over48 = num(tm.pending_over_48h);
-        const activated = num(tm.activated_players);
-        const rate = num(tm.feedback_rate);
-        if (pending > 0) {
-          return { text: "대기 " + nfNum(pending), cls: over48 > 0 ? "fig-red" : "fig-amber" };
+      /* ================================================================
+         5. Env × Push
+         ================================================================ */
+      function renderEnv(d) {
+        const e = d.env_push_cross || {};
+        const ce = d.client_env || {};
+        const tracked = num(e.env_total || ce.tracked_users);
+        const standalone = num(ce.standalone_users);
+        const browser = num(ce.browser_users);
+        const br = e.by_role || {};
+        el("envSub").textContent = "user_client_env " + nfNum(tracked) + "명(코치 " + nfNum(br.coach) + " · 선수 " + nfNum(br.player) + ") · private.push_devices " + nfNum(e.devices_total) + "대/" + nfNum(e.device_users) + "명 · v45 이후 접속환경 기록분";
+
+        // split bar
+        const bar = el("splitBar");
+        bar.innerHTML = "";
+        if (tracked === 0) {
+          bar.innerHTML = '<span class="split-seg browser" style="flex:1 1 100%">적용 이후 접속부터 집계돼요</span>';
+        } else {
+          const sp = Math.max(0, Math.min(100, num(ce.standalone_rate)));
+          const bp = 100 - sp;
+          const s1 = document.createElement("span");
+          s1.className = "split-seg standalone";
+          s1.style.flex = (standalone > 0 ? sp : 0) + " 1 0px";
+          if (standalone > 0 && sp >= 16) s1.textContent = "홈 화면 추가 " + Math.round(sp) + "%";
+          const s2 = document.createElement("span");
+          s2.className = "split-seg browser";
+          s2.style.flex = (browser > 0 ? bp : 0) + " 1 0px";
+          if (browser > 0 && bp >= 16) s2.textContent = "웹 브라우저 " + Math.round(bp) + "%";
+          bar.append(s1, s2);
         }
-        if (activated > 0 || rate > 0) {
-          return { text: "응답 " + pctText(rate), cls: rate >= 80 ? "fig-green" : "fig-ink" };
+        el("splitLegend").innerHTML =
+          '<span><i class="dot round blue"></i>홈 화면 추가 <b>' + nfNum(standalone) + '명</b><em>' + (tracked ? pctText(ce.standalone_rate) : "–") + '</em></span>' +
+          '<span><i class="dot round" style="background:#CBD5E1"></i>웹 브라우저 <b>' + nfNum(browser) + '명</b><em>' + (tracked ? pctText(100 - num(ce.standalone_rate)) : "–") + '</em></span>';
+
+        // matrix
+        const m = Array.isArray(e.matrix) ? e.matrix : [];
+        function modeRow(mode) {
+          const rows = m.filter((x) => x.install_mode === mode);
+          const ios = rows.filter((x) => x.os === "ios").reduce((a, x) => a + num(x.users), 0);
+          const android = rows.filter((x) => x.os === "android").reduce((a, x) => a + num(x.users), 0);
+          const users = rows.reduce((a, x) => a + num(x.users), 0);
+          const on = rows.reduce((a, x) => a + num(x.push_on), 0);
+          return { ios: ios, android: android, users: users, on: on, iosOn: rows.filter((x) => x.os === "ios").reduce((a, x) => a + num(x.push_on), 0), androidOn: rows.filter((x) => x.os === "android").reduce((a, x) => a + num(x.push_on), 0) };
         }
-        return { text: "기록 없음", cls: "fig-muted" };
+        const st = modeRow("standalone"), bw = modeRow("browser");
+        const untracked = e.untracked || {};
+        const totIos = st.ios + bw.ios, totAnd = st.android + bw.android, totOn = st.on + bw.on;
+        function cell(v, on) {
+          return nfNum(v) + (num(on) > 0 ? '<small>(ON ' + nfNum(on) + ')</small>' : '');
+        }
+        function rateCell(on, tot) {
+          if (!tot) return '<span class="rate-mut">–</span>';
+          const r = Math.round((on / tot) * 1000) / 10;
+          const cls = r >= 50 ? "rate-good" : (r === 0 ? "rate-bad" : "");
+          return '<span class="' + cls + '">' + pctText(r) + '</span>';
+        }
+        el("envMatrix").innerHTML =
+          '<thead><tr><th>접속 환경</th><th>iOS</th><th>Android</th><th>합계</th><th>알림 ON</th><th>ON율</th></tr></thead><tbody>' +
+          '<tr><td>홈 화면 추가 <span style="color:var(--muted);font-weight:600">(standalone)</span></td>' +
+            '<td>' + cell(st.ios, st.iosOn) + '</td><td>' + cell(st.android, st.androidOn) + '</td><td>' + nfNum(st.users) + '명</td><td>' + nfNum(st.on) + '명</td><td>' + rateCell(st.on, st.users) + '</td></tr>' +
+          '<tr><td>웹 브라우저 <span style="color:var(--muted);font-weight:600">(browser)</span></td>' +
+            '<td>' + cell(bw.ios, bw.iosOn) + '</td><td>' + cell(bw.android, bw.androidOn) + '</td><td>' + nfNum(bw.users) + '명</td><td>' + nfNum(bw.on) + '명</td><td>' + rateCell(bw.on, bw.users) + '</td></tr>' +
+          '<tr><td>기록 없음 <span style="color:var(--muted);font-weight:600">(v45 이전 가입)</span></td><td>–</td><td>–</td><td>' + nfNum(untracked.total) + '명</td><td>–</td><td>–</td></tr>' +
+          '<tr class="total"><td>합계 (기록된 ' + nfNum(tracked) + '명)</td><td>' + nfNum(totIos) + '명</td><td>' + nfNum(totAnd) + '명</td><td>' + nfNum(tracked) + '명</td><td>' + nfNum(totOn) + '명</td><td>' + rateCell(totOn, tracked) + '</td></tr>' +
+          '</tbody>';
+        el("envNote").textContent = "※ 알림 ON = private.push_devices 기기 등록 사용자 · 기록 없음 " + nfNum(untracked.total) + "명(선수 " + nfNum(untracked.players) + " · 코치 " + nfNum(untracked.coaches) + ")";
+
+        // role push
+        const roles = Array.isArray(e.role_push) ? e.role_push : [];
+        const roleNames = { player: "선수", coach: "코치" };
+        el("rolePush").innerHTML = roles.length ? roles.map((r) => {
+          const p = Math.max(0, Math.min(100, num(r.rate_pct)));
+          return '<div class="role-row"><div class="role-head"><span style="color:var(--ink)">' + (roleNames[r.role] || r.role) + ' <span style="font-weight:600;color:var(--muted)">(미기록 ' + nfNum(r.untracked) + '명)</span></span>' +
+            '<span style="color:var(--ink);font-weight:800;font-size:12px">' + nfNum(r.push_on) + '/' + nfNum(r.users) + ' · ' + pctText(r.rate_pct) + '</span></div>' +
+            '<div class="role-track"><div class="role-fill" style="width:' + Math.max(p > 0 ? 3 : 0, p) + '%"></div></div></div>';
+        }).join("") : '<div class="empty-msg" style="padding:8px 0">역할별 구독률 데이터가 없습니다</div>';
+
+        // push state chips
+        const ps = e.push_state || {};
+        const order = ["on", "install", "none", "off", "denied"];
+        el("pushStateChips").innerHTML = order.map((k) =>
+          '<span class="chip ' + k + '">' + PUSH_STATE_LABEL[k] + ' <b>' + nfNum(ps[k]) + '</b></span>'
+        ).join("");
+        el("pushStateNote").textContent = "install " + nfNum(ps.install) + "명 = iOS 브라우저(홈 화면 미추가) · on " + nfNum(ps.on) + "명 = standalone 알림 ON";
+        el("deviceNote").textContent = "기기 " + nfNum(e.devices_total) + "대 · 등록 사용자 " + nfNum(e.device_users) + "명 · 멀티기기 " + nfNum(e.multi_device_users) + "명 · 활동 선수 중 알림 ON " + nfNum(e.active_players_with_push) + "명";
+
+        // push log 24h
+        const pl = d.push_log_24h || {};
+        const plItems = [["entry", "entry", "blue"], ["feedback", "feedback", "amber"], ["test", "test", "green"], ["join", "join", "slate"]];
+        el("pushlogTotal").textContent = "총 " + nfNum(pl.total) + "건";
+        el("pushlogGrid").innerHTML = plItems.map((it) =>
+          '<div class="pushlog-tile"><span class="pl-name"><i class="dot ' + it[2] + '"></i>' + it[1] + '</span><b>' + nfNum(pl[it[0]]) + '<small>건</small></b></div>'
+        ).join("");
       }
 
+      /* ================================================================
+         6. Teams
+         ================================================================ */
       function sortTeams(list) {
         const arr = list.slice();
         if (currentSort === "players") {
-          arr.sort((a, b) => (num(b.players) - num(a.players)) || safeTeamLabel(a).localeCompare(safeTeamLabel(b), "ko"));
-        } else if (currentSort === "recent") {
-          arr.sort((a, b) => {
-            const da = a.last_active_day || "";
-            const db = b.last_active_day || "";
-            if (da !== db) return da < db ? 1 : -1;
-            return safeTeamLabel(a).localeCompare(safeTeamLabel(b), "ko");
-          });
-        } else {
-          arr.sort((a, b) =>
-            (STATUS_RANK[teamStatus(a)] - STATUS_RANK[teamStatus(b)]) ||
-            (num(b.pending_over_48h) - num(a.pending_over_48h)) ||
-            (num(b.pending_entries) - num(a.pending_entries)) ||
-            (num(b.players) - num(a.players)) ||
-            safeTeamLabel(a).localeCompare(safeTeamLabel(b), "ko")
-          );
+          arr.sort((a, b) => (num(b.players) - num(a.players)) || String(a.label || "").localeCompare(String(b.label || ""), "ko"));
+        } else if (currentSort === "entries") {
+          arr.sort((a, b) => (num(b.entries) - num(a.entries)) || (num(b.players) - num(a.players)));
+        } else if (currentSort === "activation") {
+          arr.sort((a, b) => (num(b.activation_pct) - num(a.activation_pct)) || (num(b.players) - num(a.players)));
         }
         return arr;
       }
-
       function renderTeams(d) {
-        const box = el("teamList");
-        box.textContent = "";
         const teams = sortTeams(Array.isArray(d.teams) ? d.teams : []);
+        const t = d.totals || {};
+        el("teamSub").textContent = "실사용자 " + nfNum(t.teams) + "팀 · 팀명 가운데 한 글자만 ○ 마스킹 · ONP041·ONP583·ONP977 제외";
         if (!teams.length) {
-          const empty = document.createElement("div");
-          empty.className = "team-empty";
-          empty.textContent = "아직 등록된 팀이 없습니다";
-          box.appendChild(empty);
+          el("teamTable").innerHTML = "";
+          el("teamFoot").textContent = "등록된 팀이 없습니다";
           return;
         }
-        const today = d.today || "";
+        const leadLabel = teams.slice().sort((a, b) => num(b.players) - num(a.players))[0];
+        let html = '<thead><tr>' +
+          '<th>팀</th><th>개설일</th><th>코치</th><th>선수</th><th>일지 작성 선수</th><th>일지</th><th>피드백</th><th>알림 ON 선수</th><th>1인당 일지</th>' +
+          '</tr></thead><tbody>';
         teams.forEach((tm) => {
-          const status = teamStatus(tm);
-          const figInfo = teamFigure(tm);
-          const row = document.createElement("div");
-          row.className = "team-row";
-
-          const main = document.createElement("div");
-          main.className = "team-main";
-          const dot = document.createElement("span");
-          dot.className = "sdot " + status;
-          dot.setAttribute("aria-label", "상태 " + STATUS_LABEL[status]);
-          const text = document.createElement("div");
-          text.className = "team-text";
-          const nm = document.createElement("div");
-          nm.className = "team-name";
-          nm.textContent = safeTeamLabel(tm);
-          const meta = document.createElement("div");
-          meta.className = "team-meta";
-          meta.textContent = "선수 " + nfNum(tm.players) + "명 · " + relDay(tm, today);
-          text.append(nm, meta);
-          main.append(dot, text);
-
-          const barWrap = document.createElement("div");
-          barWrap.className = "team-bar";
-          barWrap.setAttribute("aria-hidden", "true");
-          const bar = document.createElement("i");
-          bar.style.width = Math.max(0, Math.min(100, num(tm.feedback_rate))) + "%";
-          barWrap.appendChild(bar);
-
-          const fig = document.createElement("div");
-          fig.className = "team-fig " + figInfo.cls;
-          fig.textContent = figInfo.text;
-
-          row.append(main, barWrap, fig);
-          box.appendChild(row);
+          const isLead = leadLabel && tm.label === leadLabel.label && num(tm.players) > 0;
+          const pctAct = tm.activation_pct === null || tm.activation_pct === undefined ? null : num(tm.activation_pct);
+          const hasPlayers = num(tm.players) > 0;
+          html += '<tr' + (isLead ? ' class="lead"' : '') + '>' +
+            '<td>' + escapeHtml(tm.label || "팀") + '</td>' +
+            '<td>' + escapeHtml(mmdd(tm.created_date)) + '</td>' +
+            '<td>' + (num(tm.coaches) ? nfNum(tm.coaches) : '<span class="td-muted">0</span>') + '</td>' +
+            '<td class="' + (hasPlayers ? 'td-strong' : 'td-muted') + '">' + nfNum(tm.players) + '</td>' +
+            '<td>' + (hasPlayers
+              ? '<span class="mini-bar-cell"><span class="td-strong">' + nfNum(tm.active_players) + ' <small style="color:var(--muted);font-weight:600">(' + pctText(pctAct || 0) + ')</small></span><span class="mini-bar"><i style="width:' + Math.max(0, Math.min(100, pctAct || 0)) + '%"></i></span></span>'
+              : '<span class="td-muted">0</span>') + '</td>' +
+            '<td class="' + (num(tm.entries) ? 'td-strong' : 'td-muted') + '">' + nfNum(tm.entries) + '</td>' +
+            '<td class="' + (num(tm.feedback) ? 'td-strong' : 'td-muted') + '">' + nfNum(tm.feedback) + '</td>' +
+            '<td class="' + (num(tm.push_on_players) ? 'td-strong' : 'td-muted') + '">' + nfNum(tm.push_on_players) + '</td>' +
+            '<td class="' + (tm.avg_entries === null || tm.avg_entries === undefined ? 'td-muted' : 'td-strong') + '">' + (tm.avg_entries === null || tm.avg_entries === undefined ? '–' : dec(tm.avg_entries, 2)) + '</td>' +
+          '</tr>';
         });
+        const sum = (k) => teams.reduce((a, x) => a + num(x[k]), 0);
+        const sumActive = sum("active_players");
+        const totPlayers = sum("players");
+        const totActPct = totPlayers > 0 ? Math.round((sumActive / totPlayers) * 1000) / 10 : 0;
+        html += '<tr class="totals"><td>합계 (' + teams.length + '팀)</td><td>–</td><td>' + nfNum(sum("coaches")) + '</td><td>' + nfNum(totPlayers) + '</td>' +
+          '<td>' + nfNum(sumActive) + (totPlayers > 0 ? ' (' + pctText(totActPct) + ')' : '') + '</td>' +
+          '<td>' + nfNum(sum("entries")) + '</td><td>' + nfNum(sum("feedback")) + '</td>' +
+          '<td>' + nfNum(sum("push_on_players")) + ' <small style="font-weight:600;color:var(--muted)">(코치 ' + nfNum(sum("push_on_coaches")) + ')</small></td>' +
+          '<td>' + (num(d.entries_per_active_player) ? numberOrDash(d.entries_per_active_player) : '–') + '</td></tr>';
+        html += '</tbody>';
+        el("teamTable").innerHTML = html;
+        const nonEmpty = teams.filter((x) => num(x.entries) > 0).length;
+        el("teamFoot").textContent = "실사용자 선수 " + nfNum(totPlayers) + "명 · 활동 팀 " + nonEmpty + "/" + teams.length + " · 나머지 팀은 선수 0~1명, 일지 0건일 수 있음 · 알림 ON 코치 " + nfNum(sum("push_on_coaches")) + "명";
       }
 
-      /* ---------- Period control ---------- */
-      function syncPeriodButtons() {
-        document.querySelectorAll(".seg-btn").forEach((b) => {
-          b.setAttribute("aria-pressed", Number(b.dataset.days || 0) === currentDays ? "true" : "false");
+      /* ================================================================
+         7. Auto insights
+         ================================================================ */
+      function buildInsights(d) {
+        const t = d.totals || {};
+        const h = d.hourly || {};
+        const rs = d.response_speed || {};
+        const md = d.mission_detail || {};
+        const e = d.env_push_cross || {};
+        const ent = Array.isArray(h.entries_by_hour) ? h.entries_by_hour.map((v) => num(v)) : new Array(24).fill(0);
+        const fb = Array.isArray(h.feedback_by_hour) ? h.feedback_by_hour.map((v) => num(v)) : new Array(24).fill(0);
+        const entTotal = ent.reduce((a, b) => a + b, 0);
+        const fbTotal = fb.reduce((a, b) => a + b, 0);
+        const peakE = ent.slice().reduce((mi, v, i, arr) => (v > arr[mi] ? i : mi), 0);
+        const peakF = fb.slice().reduce((mi, v, i, arr) => (v > arr[mi] ? i : mi), 0);
+        const late = ent.slice(19).reduce((a, b) => a + b, 0);
+        const before17 = ent.slice(0, 17).reduce((a, b) => a + b, 0);
+        const players = (e.role_push || []).find((r) => r.role === "player") || {};
+        const matrix = Array.isArray(e.matrix) ? e.matrix : [];
+        const sumMode = (mode) => {
+          const rows = matrix.filter((x) => x.install_mode === mode);
+          return { users: rows.reduce((a, x) => a + num(x.users), 0), on: rows.reduce((a, x) => a + num(x.push_on), 0) };
+        };
+        const st = sumMode("standalone"), bw = sumMode("browser");
+        const untracked = e.untracked || {};
+        const out = [];
+
+        // 1. Reminder timing
+        if (entTotal > 0) {
+          const diff = peakE - 17;
+          const title = diff > 0
+            ? "17:00 리마인드,\n작성 피크보다 " + diff + "시간 이르다"
+            : (diff < 0 ? "17:00 리마인드가\n작성 피크보다 " + Math.abs(diff) + "시간 늦다" : "17:00 리마인드가\n작성 피크와 맞는다");
+          const b1 = "일지 " + nfNum(entTotal) + "건 중 " + Math.round((late / entTotal) * 100) + "%가 19~23시 작성 · 피크 " + peakE + "시대 " + ent[peakE] + "건(" + Math.round((ent[peakE] / entTotal) * 100) + "%)";
+          const b2 = before17 === 0
+            ? "17:00까지 작성된 일지는 0건 — 리마인드 시점엔 아직 작성 전"
+            : "17:00까지 작성된 일지는 " + before17 + "건(" + Math.round((before17 / entTotal) * 100) + "%)";
+          const b3 = "코치 피드백은 " + (fb[peakF] > 0 ? peakF + "시대 " + fb[peakF] + "건 집중" : "기록 없음") + " · 알림 ON 선수 " + nfNum(players.push_on) + "/" + nfNum(players.users) + "(" + pctText(players.rate_pct) + ")";
+          const action = diff > 0
+            ? "→ 발송 시각을 " + Math.max(18, Math.min(21, peakE - 1)) + "~" + Math.min(23, peakE) + "시로 옮기고 알림 ON 유도 우선"
+            : "→ 현재 리마인드 시각 유지 또는 알림 ON 유도 우선";
+          out.push({ tone: "", num: "1", title: escapeHtml(title), bullets: [b1, b2, b3], action: action });
+        } else {
+          out.push({ tone: "", num: "1", title: "시간대 데이터 부족", bullets: ["선택한 기간에 작성된 일지가 없어 작성 리듬을 아직 계산하지 못했습니다."], action: "→ 일지 작성이 쌓이면 피크 시간대를 자동 분석" });
+        }
+
+        // 2. Feedback loop
+        const oneCoach = num(rs.active_coaches) <= 1 && num(rs.n) > 0;
+        const title2 = "피드백 루프 " + pctText(t.feedback_rate) + " 가동" + (oneCoach ? ",\n그러나 코치 1명이 전담" : (num(rs.active_coaches) > 0 ? ",\n" + nfNum(rs.active_coaches) + "명 코치가 분담" : ""));
+        const per = Array.isArray(rs.per_coach_counts) ? rs.per_coach_counts : [];
+        const b21 = "응답률 " + pctText(t.feedback_rate) + " (" + nfNum(t.feedback) + "/" + nfNum(t.entries) + ") · 중앙값 " + hoursText(rs.p50_h) + "시간 · 평균 " + hoursText(rs.avg_h) + "시간";
+        const b22 = num(rs.n) > 0
+          ? "피드백 " + nfNum(rs.n) + "건을 코치 " + nfNum(rs.active_coaches) + "명이 처리" + (per.length ? " (코치별 " + per.map(nfNum).join("·") + "건)" : "")
+          : "아직 응답 속도를 계산할 피드백이 없습니다";
+        const b23 = "미션 포함 " + nfNum(md.mission_nonempty) + "/" + nfNum(md.feedback_total) + "(" + pctText(md.mission_pct) + ") · 미션 완료 " + nfNum(md.mission_done) + "건 · 드릴 " + nfNum(md.drill_nonempty) + "건";
+        out.push({
+          tone: "amber", num: "2", title: escapeHtml(title2), bullets: [b21, b22, b23],
+          action: oneCoach ? "→ 코치 분담 + 미션 완료 체크 루프 활성화" : "→ 코치별 응답 시간 모니터링 유지"
         });
+
+        // 3. Notification gate
+        const stRate = st.users > 0 ? Math.round((st.on / st.users) * 1000) / 10 : 0;
+        const bwRate = bw.users > 0 ? Math.round((bw.on / bw.users) * 1000) / 10 : 0;
+        const title3 = "알림의 관문은\n'홈 화면 추가'";
+        out.push({
+          tone: "green", num: "3", title: escapeHtml(title3),
+          bullets: [
+            "홈 화면 추가 " + nfNum(st.users) + "명 중 알림 ON " + nfNum(st.on) + "명(" + pctText(stRate) + ")",
+            "웹 브라우저 " + nfNum(bw.users) + "명 중 알림 ON " + nfNum(bw.on) + "명(" + pctText(bwRate) + ")",
+            "접속환경 미기록 " + nfNum(untracked.total) + "명(선수 " + nfNum(untracked.players) + "·코치 " + nfNum(untracked.coaches) + ") · 선수 알림 ON " + nfNum(players.push_on) + "/" + nfNum(players.users) + "(" + pctText(players.rate_pct) + ")"
+          ],
+          action: "→ 설치(홈 화면 추가) 유도 UI를 알림 커버리지 1순위로"
+        });
+        return out;
       }
-      function movePeriodThumb() {
-        const seg = el("periodSeg");
-        if (!seg) return;
-        const thumb = seg.querySelector(".seg-thumb");
-        const active = seg.querySelector('.seg-btn[aria-pressed="true"]');
-        if (!thumb || !active) return;
-        const w = active.offsetWidth;
-        if (!w) return;
-        thumb.style.width = w + "px";
-        thumb.style.transform = "translateX(" + active.offsetLeft + "px)";
+      function renderInsights(d) {
+        const list = buildInsights(d);
+        el("insightGrid").innerHTML = list.map((it) =>
+          '<article class="insight ' + it.tone + '">' +
+            '<div class="insight-head"><span class="insight-num">' + it.num + '</span><h3 class="insight-title">' + it.title + '</h3></div>' +
+            '<ul class="insight-list">' + it.bullets.map((b) => '<li>' + escapeHtml(b) + '</li>').join("") + '</ul>' +
+            '<div class="insight-action">' + escapeHtml(it.action) + '</div>' +
+          '</article>'
+        ).join("");
       }
 
-      /* ---------- Render all ---------- */
+      /* ================================================================
+         Render all
+         ================================================================ */
       function render(d) {
         data = d;
-        const t = d.totals || {};
-        const p = d.period || {};
-        const days = num(d.days);
-        const stamp = (d.generated_at_kst || d.today || "");
-
         el("stateCard").hidden = true;
         el("skeleton").hidden = true;
         el("content").hidden = false;
 
-        el("metaStamp").textContent = "기준 " + stamp + " KST";
-        el("heroUsers").textContent = nfNum(t.users);
-        el("heroSub").textContent =
-          "오늘 +" + nfNum(t.joined_today) + "명 · 팀 " + nfNum(t.teams) +
-          " · 코치 " + nfNum(t.coaches) + " · 선수 " + nfNum(t.players);
+        const stamp = (d.generated_at_kst || d.today || "");
+        el("metaStamp").textContent = "익명 운영 통계 · 기준 " + stamp + " KST";
+        el("footStamp").textContent = "익명 집계 · 개인정보(실명·연락처·일지/피드백 원문) 미포함 · 기준 " + stamp + " KST · SQL 실시간 집계";
 
-        const deltaBox = el("heroDelta");
-        deltaBox.textContent = "";
-        if (days > 0 && p.prev_new_users !== null && p.prev_new_users !== undefined) {
-          const cur = num(p.new_users);
-          const prev = num(p.prev_new_users);
-          const diff = cur - prev;
-          const chip = document.createElement("span");
-          chip.className = "delta " + (diff > 0 ? "up" : (diff < 0 ? "down" : "flat"));
-          chip.textContent = diff > 0 ? "▲ " + nfNum(diff) : (diff < 0 ? "▼ " + nfNum(-diff) : "－ 0");
-          chip.title = "직전 " + days + "일 " + nfNum(prev) + "명 → 최근 " + days + "일 " + nfNum(cur) + "명";
-          chip.setAttribute("aria-label", "최근 " + days + "일 신규 사용자, 직전 기간 대비 " + nfNum(diff) + "명");
-          deltaBox.appendChild(chip);
-        }
-
-        renderRings(d);
-        renderClientEnv(d);
-        renderFunnel(d);
-        renderTrend(d);
+        renderKpis(d);
+        renderHourly(d);
+        renderResponse(d);
+        renderQuality(d);
+        renderPositions(d);
+        renderEnv(d);
         renderTeams(d);
-
-        el("footStamp").textContent = "익명 집계 · 개인정보 미포함 · 기준 " + stamp + " KST";
-        movePeriodThumb();
+        renderInsights(d);
       }
 
-      /* ---------- Summary text & CSV ---------- */
+      /* ================================================================
+         Summary text & CSV
+         ================================================================ */
       function buildSummary(d) {
         const t = d.totals || {};
         const p = d.period || {};
-        const teams = sortTeams(Array.isArray(d.teams) ? d.teams : []);
         const days = num(d.days);
         const winLabel = days === 7 ? "최근 7일" : (days === 30 ? "최근 30일" : "전체 기간");
+        const h = d.hourly || {};
+        const rs = d.response_speed || {};
+        const q = d.quality || {};
+        const md = d.mission_detail || {};
+        const e = d.env_push_cross || {};
+        const pl = d.push_log_24h || {};
+        const ent = Array.isArray(h.entries_by_hour) ? h.entries_by_hour.map((v) => num(v)) : [];
+        const entTotal = ent.reduce((a, b) => a + b, 0);
+        const peakE = ent.length ? ent.indexOf(Math.max.apply(null, ent)) : 0;
         const lines = [];
 
-        lines.push("[ONPOINT 통계] " + (d.generated_at_kst || d.today || "") + " KST · " + winLabel);
-        lines.push("• 사용자 " + nfNum(t.users) + "명 (코치 " + nfNum(t.coaches) + " · 선수 " + nfNum(t.players) + " · 팀 " + nfNum(t.teams) + ") · 오늘 +" + nfNum(t.joined_today) + "명");
-        lines.push("• 핵심 건강도: 활성화율 " + pctText(t.activation_rate) + " (" + nfNum(t.activated_players) + "/" + nfNum(t.players) + ") · 피드백 응답률 " + pctText(t.feedback_rate) + " (평균 " + hoursText(t.avg_response_hours) + "시간) · 미션 완료율 " + pctText(t.mission_rate) + " (" + nfNum(t.missions_done) + "/" + nfNum(t.missions_total) + ")");
-        lines.push("• 대기 피드백 " + nfNum(t.pending_entries) + "건 (48h+ " + nfNum(t.pending_over_48h) + ") · 주간 리포트 " + nfNum(t.reports_sent_this_week) + "명 (" + pctText(t.report_week_rate) + ") · 알림 구독 " + nfNum(num(t.push_players) + num(t.push_coaches)) + "명 (" + pctText(t.push_coverage_rate) + ")");
-        const ce = (d.client_env && typeof d.client_env === "object") ? d.client_env : {};
-        if (num(ce.tracked_users) > 0) {
-          lines.push("• 접속 환경: 홈 화면 추가 " + nfNum(ce.standalone_users) + "명 (" + pctText(ce.standalone_rate) + ") · 웹 브라우저 " + nfNum(ce.browser_users) + "명 (집계 " + nfNum(ce.tracked_users) + "명 · iOS " + nfNum(ce.ios_users) + " · Android " + nfNum(ce.android_users) + ")");
-        }
-        lines.push("• 선수 여정: 가입 " + nfNum(t.players) + "명 → 첫 일지 " + nfNum(t.activated_players) + "명 → 최근 7일 " + nfNum(t.wau_players) + "명 → 피드백 수령 " + nfNum(t.feedback_received_players) + "명");
+        lines.push("[ONPOINT Analytics] " + (d.generated_at_kst || d.today || "") + " KST · " + winLabel);
+        lines.push("• 팀 " + nfNum(t.teams) + " · 코치 " + nfNum(t.coaches) + " · 선수 " + nfNum(t.players) + " · 일지 " + nfNum(t.entries) + "건 · 피드백 응답률 " + pctText(t.feedback_rate) + " · 활성화율 " + pctText(t.activation_rate));
+        if (entTotal > 0) lines.push("• 시간대: 작성 피크 " + peakE + "시대 · 19~23시 작성 " + Math.round((ent.slice(19).reduce((a, b) => a + b, 0) / entTotal) * 100) + "% · 17:00 리마인드 기준");
+        lines.push("• 응답 속도: 중앙값 " + hoursText(rs.p50_h) + "h · 평균 " + hoursText(rs.avg_h) + "h · 최대 " + hoursText(rs.max_h) + "h · 작성 코치 " + nfNum(rs.active_coaches) + "명");
+        lines.push("• 일지 품질: 평균 " + dec(q.avg_chars, 1) + "자 · 컨디션 평균 " + dec(q.condition_avg, 2) + " · 역량(피지컬 " + dec((q.scores_avg || {}).phys, 2) + " / 멘탈 " + dec((q.scores_avg || {}).mental, 2) + " / 기술 " + dec((q.scores_avg || {}).tech, 2) + " / 전술 " + dec((q.scores_avg || {}).tact, 2) + ") · 전술보드 " + nfNum(q.board_count) + "건");
+        lines.push("• 미션: 포함 " + nfNum(md.mission_nonempty) + "/" + nfNum(md.feedback_total) + "(" + pctText(md.mission_pct) + ") · 완료 " + nfNum(md.mission_done) + "건");
+        lines.push("• 접속환경 " + nfNum(e.env_total) + "명 중 홈 화면 추가 " + nfNum((d.client_env || {}).standalone_users) + "명 · 알림 ON " + nfNum(e.device_users) + "명 · 선수 구독률 " + pctText((e.role_push || []).find((r) => r.role === "player") ? (e.role_push || []).find((r) => r.role === "player").rate_pct : 0));
+        lines.push("• 최근 24시간 푸시 로그: entry " + nfNum(pl.entry) + " · feedback " + nfNum(pl.feedback) + " · test " + nfNum(pl.test) + " · join " + nfNum(pl.join) + " (총 " + nfNum(pl.total) + ")");
         if (days > 0) {
-          let extra = "• " + winLabel + ": 신규 +" + nfNum(p.new_users) + "명 · 일지 " + nfNum(p.entries) + "건 · 활동 선수 " + nfNum(p.active_players) + "명 · 피드백 " + nfNum(p.feedback) + "건 · 응답률 " + pctText(p.period_feedback_rate);
-          if (p.prev_new_users !== null && p.prev_new_users !== undefined) {
-            const diff = num(p.new_users) - num(p.prev_new_users);
-            extra += " (직전 기간 대비 " + (diff > 0 ? "+" : "") + nfNum(diff) + "명)";
-          }
-          lines.push(extra);
+          lines.push("• " + winLabel + ": 신규 +" + nfNum(p.new_users) + "명 · 일지 " + nfNum(p.entries) + "건 · 활동 선수 " + nfNum(p.active_players) + "명 · 피드백 " + nfNum(p.feedback) + "건");
         }
         lines.push("");
+        const teams = sortTeams(Array.isArray(d.teams) ? d.teams : []);
         lines.push("팀 현황 (" + teams.length + "팀):");
         teams.forEach((tm) => {
-          lines.push("- " + safeTeamLabel(tm) + " [" + STATUS_LABEL[teamStatus(tm)] + "] 선수 " + nfNum(tm.players) + "명 · " + teamFigure(tm).text + " · 최근 활동 " + relDay(tm, d.today || ""));
+          lines.push("- " + (tm.label || "팀") + " · 코치 " + nfNum(tm.coaches) + " · 선수 " + nfNum(tm.players) + " · 일지 작성 " + nfNum(tm.active_players) + (tm.activation_pct !== null && tm.activation_pct !== undefined ? "(" + pctText(tm.activation_pct) + ")" : "") + " · 일지 " + nfNum(tm.entries) + " · 피드백 " + nfNum(tm.feedback) + " · 알림 ON " + nfNum(tm.push_on_players) + " · 1인당 " + (tm.avg_entries === null || tm.avg_entries === undefined ? "–" : dec(tm.avg_entries, 2)));
         });
         return lines.join("\n");
       }
@@ -1042,11 +1307,8 @@
           const ok = document.execCommand("copy");
           document.body.removeChild(ta);
           return ok;
-        } catch (e) {
-          return false;
-        }
+        } catch (e) { return false; }
       }
-
       function csvCell(v) {
         const s = String(v === null || v === undefined ? "" : v);
         return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
@@ -1054,20 +1316,20 @@
       function downloadCsv() {
         if (!data) return;
         const teams = sortTeams(Array.isArray(data.teams) ? data.teams : []);
-        const header = ["팀", "상태", "코치", "선수", "활성선수", "활성률(%)", "7일일지", "피드백응답률(%)", "대기건수", "48시간초과대기", "최근활동일", "최근활동경과일"];
+        const header = ["팀", "개설일", "코치", "선수", "일지작성선수", "활성률(%)", "일지", "피드백", "알림ON선수", "알림ON코치", "1인당일지", "최근활동일"];
         const rows = teams.map((tm) => [
-          safeTeamLabel(tm),
-          STATUS_LABEL[teamStatus(tm)],
+          tm.label || "팀",
+          tm.created_date || "",
           num(tm.coaches),
           num(tm.players),
-          num(tm.activated_players),
-          num(tm.activation_rate),
-          num(tm.entries_7d),
-          num(tm.feedback_rate),
-          num(tm.pending_entries),
-          num(tm.pending_over_48h),
-          tm.last_active_day || "",
-          tm.last_active_day ? num(tm.days_since_active) : ""
+          num(tm.active_players),
+          tm.activation_pct === null || tm.activation_pct === undefined ? "" : num(tm.activation_pct),
+          num(tm.entries),
+          num(tm.feedback),
+          num(tm.push_on_players),
+          num(tm.push_on_coaches),
+          tm.avg_entries === null || tm.avg_entries === undefined ? "" : num(tm.avg_entries),
+          tm.last_active_day || ""
         ]);
         const csv = "\uFEFF" + [header].concat(rows).map((r) => r.map(csvCell).join(",")).join("\r\n");
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
@@ -1082,7 +1344,14 @@
         showToast("팀 현황 CSV를 저장했습니다");
       }
 
-      /* ---------- Load ---------- */
+      /* ================================================================
+         Load
+         ================================================================ */
+      function syncPeriodButtons() {
+        document.querySelectorAll(".seg-btn").forEach((b) => {
+          b.setAttribute("aria-pressed", Number(b.dataset.days || 0) === currentDays ? "true" : "false");
+        });
+      }
       async function load() {
         if (!key) {
           showError("전용 링크가 필요합니다", "링크 뒤의 #키가 포함된 전체 주소로 열어 주세요.");
@@ -1130,7 +1399,6 @@
             showToast("통계를 불러오지 못했습니다");
             currentDays = num(data.days);
             syncPeriodButtons();
-            movePeriodThumb();
           }
         } finally {
           loading = false;
@@ -1141,27 +1409,16 @@
         return ok;
       }
 
-      /* ---------- Events ---------- */
+      /* ================================================================
+         Events
+         ================================================================ */
       document.querySelectorAll(".seg-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const nextDays = Number(btn.dataset.days || 0);
           if (nextDays === currentDays) return;
           currentDays = nextDays;
           syncPeriodButtons();
-          movePeriodThumb();
           load();
-        });
-      });
-
-      document.querySelectorAll("#chartToggle button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const next = btn.dataset.chart;
-          if (next === currentChart) return;
-          currentChart = next;
-          document.querySelectorAll("#chartToggle button").forEach((b) => {
-            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-          });
-          if (data) renderTrend(data);
         });
       });
 
@@ -1191,10 +1448,10 @@
 
       el("csvBtn").addEventListener("click", downloadCsv);
 
-      window.addEventListener("resize", movePeriodThumb);
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(movePeriodThumb).catch(() => {});
-      }
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { if (data) drawHourly(); }, 140);
+      });
 
       load();
     })();
