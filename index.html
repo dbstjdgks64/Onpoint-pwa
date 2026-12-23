@@ -3244,6 +3244,7 @@
   .adm-search::placeholder { color: #94A3B8; }
   .adm-search:focus, .adm-sel:focus { outline: 2px solid #3B82F6; outline-offset: 1px; }
   .adm-filter-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .adm-filter-foot:has(.adm-player-chip.hidden) { display: none; } /* v47: 토글을 위로 옮겨 선수 칩이 없을 때 빈 줄이 남지 않게 */
   .adm-top-option { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 8px 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
   .adm-test-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #64748B; cursor: pointer; min-height: 32px; }
   .adm-test-toggle input { width: 16px; height: 16px; accent-color: #1D4ED8; }
