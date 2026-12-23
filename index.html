@@ -8820,7 +8820,8 @@
         loadBoardBase(boardInitialImage).then((img) => {
           if (session !== boardSession) return;
           if (img && img.naturalWidth && img.naturalHeight) {
-            const isFull = img.naturalWidth > img.naturalHeight * 1.25;
+            /* v49: 풀 코트 저장 이미지는 세로형(720×1112), 하프 코트는 가로형(720×556)이므로 세로형을 풀로 판별한다. */
+            const isFull = img.naturalHeight > img.naturalWidth * 1.25;
             const nextField = isFull ? 'full' : 'half';
             if (nextField !== boardField) {
               boardField = nextField;
