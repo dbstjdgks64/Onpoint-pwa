@@ -613,6 +613,7 @@
       let currentSort = "default";
       let data = null;
       let loading = false;
+      let pendingReload = false;
       let toastTimer = null;
       let resizeTimer = null;
 
@@ -1361,7 +1362,7 @@
           showError("설정 파일 오류", "Supabase 연결 정보를 불러오지 못했습니다.");
           return false;
         }
-        if (loading) return false;
+        if (loading) { pendingReload = true; return false; }
         loading = true;
         const reqDays = currentDays;
         const hadData = !!data;
@@ -1405,7 +1406,10 @@
           el("refreshBtn").disabled = false;
           el("content").classList.remove("is-loading");
         }
-        if (reqDays !== currentDays && key) load();
+        if ((reqDays !== currentDays || pendingReload) && key) {
+          pendingReload = false;
+          load();
+        }
         return ok;
       }
 
