@@ -1919,7 +1919,7 @@
     padding: 0 10px;
   }
 
-  .sheet.board-sheet { max-height: 96dvh; }
+  .sheet.board-sheet { max-height: 96dvh; padding-bottom: 0; } /* v48: 하단 안전영역 여백은 .board-body가 이미 포함하므로 이중 여백 제거 */
   .board-body {
     padding: 0 16px calc(14px + env(safe-area-inset-bottom));
     display: flex;
@@ -8722,6 +8722,32 @@
     drawBoardScene(ctx, c._w, c._h, boardField, boardBase, boardItems, preview);
   }
 
+  /* v48: 풀코트처럼 캔버스가 커질 때 시트에 남은 실제 높이를 재서, 캔버스가 상단 코트 전환·하단 도구 버튼의 글자를 가리지 않게 한다. */
+  function boardCanvasAvailableHeight(wrap) {
+    const sheet = wrap.closest('.sheet');
+    const body = wrap.parentElement;
+    if (sheet && body) {
+      const sheetMax = parseFloat(getComputedStyle(sheet).maxHeight);
+      if (sheetMax > 0) {
+        const head = sheet.querySelector('.sheet-head');
+        const cb = getComputedStyle(body);
+        const cs = getComputedStyle(sheet);
+        let used = 0;
+        let siblings = 0;
+        [...body.children].forEach((el) => {
+          if (el === wrap) return;
+          used += el.offsetHeight;
+          siblings += 1;
+        });
+        const gap = parseFloat(cb.rowGap) || 0;
+        const chrome = (head ? head.offsetHeight : 0) + (parseFloat(cs.paddingBottom) || 0)
+          + used + gap * siblings + (parseFloat(cb.paddingTop) || 0) + (parseFloat(cb.paddingBottom) || 0);
+        return Math.floor(sheetMax - chrome);
+      }
+    }
+    return Math.floor(window.innerHeight - 440);
+  }
+
   function layoutBoardCanvas() {
     const wrap = $('board-canvas-wrap');
     const c = $('board-canvas');
@@ -8729,7 +8755,8 @@
     const wrapW = wrap.clientWidth || (Math.min(window.innerWidth, 720) - 32);
     if (wrapW <= 0) return;
     const ratio = BOARD_RATIOS[boardField] || BOARD_RATIOS.half;
-    const maxH = Math.max(150, Math.min(window.innerHeight * 0.46, window.innerHeight - 440));
+    const availH = boardCanvasAvailableHeight(wrap);
+    const maxH = Math.max(120, Math.min(window.innerHeight * 0.46, availH > 0 ? availH : window.innerHeight - 440));
     let w = wrapW;
     let h = w * ratio;
     if (h > maxH) { h = maxH; w = h / ratio; }
